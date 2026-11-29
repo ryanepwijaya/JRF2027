@@ -1014,6 +1014,72 @@ footer #footTxt{line-height:1.7}
   .pg-guide .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
 }
+
+/* ===== Visual refresh: background peta Jakarta + warna ===== */
+:root{--bg:#f6f4ef;--tint-o:#ff5a1f;--tint-t:#14b8a6;--tint-s:#0ea5e9;--tint-v:#8b5cf6;--tint-p:#ec4899;--tint-g:#16a34a}
+body{background:radial-gradient(1100px 620px at 100% -5%,#ffc6a3 0%,rgba(255,198,163,0) 62%),radial-gradient(900px 620px at -5% 105%,#bde5ff 0%,rgba(189,229,255,0) 60%),radial-gradient(800px 520px at -10% 25%,#e0d2ff 0%,rgba(224,210,255,0) 60%),radial-gradient(700px 500px at 105% 80%,#c3efe0 0%,rgba(195,239,224,0) 60%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%231b2130%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M0%2070%20C120%2040%20220%2095%20340%2062%20S560%2030%20700%2070%20S930%20110%201060%2066%20S1320%2028%201460%2072%20S1560%2090%201600%2080%22%20stroke-width%3D%222.2%22%20opacity%3D%22.9%22/%3E%20%3Cpath%20d%3D%22M0%2092%20C140%2066%20230%20118%20350%2086%20S570%2056%20710%2094%20S940%20132%201070%2090%20S1330%2054%201470%2096%20S1570%20112%201600%20104%22%20stroke-width%3D%221%22%20opacity%3D%22.6%22/%3E%20%3Cpath%20d%3D%22M860%200%20C842%20120%20900%20210%20874%20330%20S820%20520%20868%20650%20S930%20860%20902%201000%22%20stroke-width%3D%221.6%22%20opacity%3D%22.55%22/%3E%20%3Cpath%20d%3D%22M610%201000%20L700%20760%20L760%20600%20L800%20470%20L830%20360%20L850%20250%20L862%20120%22%20stroke-width%3D%225%22/%3E%20%3Cpath%20d%3D%22M240%20520%20C420%20560%20600%20600%20760%20600%20S1080%20560%201290%20470%22%20stroke-width%3D%223.2%22/%3E%20%3Cpath%20d%3D%22M180%20300%20C380%20250%20600%20230%20830%20240%20S1200%20280%201420%20360%22%20stroke-width%3D%222.6%22/%3E%20%3Cellipse%20cx%3D%22820%22%20cy%3D%22520%22%20rx%3D%22640%22%20ry%3D%22390%22%20stroke-width%3D%222.4%22%20stroke-dasharray%3D%222%209%22%20opacity%3D%22.8%22/%3E%20%3Cpath%20d%3D%22M1000%201000%20C1010%20860%201040%20720%201110%20600%20S1260%20380%201300%20200%22%20stroke-width%3D%222%22/%3E%20%3Cpath%20d%3D%22M300%201000%20C350%20860%20420%20760%20520%20680%20S700%20560%20780%20470%22%20stroke-width%3D%221.6%22/%3E%20%3Cpath%20d%3D%22M60%20640%20L380%20640%20M80%20700%20L360%20700%20M120%20760%20L340%20760%20M140%20580%20L140%20820%20M220%20560%20L220%20840%20M300%20570%20L300%20830%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M1180%20700%20L1520%20700%20M1200%20760%20L1500%20760%20M1220%20820%20L1480%20820%20M1260%20660%20L1260%20900%20M1340%20650%20L1340%20910%20M1420%20660%20L1420%20900%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M940%20150%20L1180%20150%20M940%20200%20L1180%20200%20M980%20110%20L980%20250%20M1060%20110%20L1060%20250%20M1140%20110%20L1140%20250%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M430%20160%20L640%20160%20M430%20210%20L640%20210%20M470%20120%20L470%20260%20M550%20120%20L550%20260%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%20%3Crect%20x%3D%22842%22%20y%3D%2296%22%20width%3D%2246%22%20height%3D%2246%22%20rx%3D%223%22%20stroke-width%3D%221.4%22/%3E%3Ccircle%20cx%3D%22865%22%20cy%3D%22119%22%20r%3D%227%22%20stroke-width%3D%221.4%22/%3E%20%3Cellipse%20cx%3D%22640%22%20cy%3D%22690%22%20rx%3D%2258%22%20ry%3D%2240%22%20stroke-width%3D%222%22/%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22690%22%20rx%3D%2238%22%20ry%3D%2224%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22740%22%20cy%3D%22640%22%20r%3D%2212%22%20stroke-width%3D%221.2%22/%3E%20%3C/g%3E%20%3Cpath%20d%3D%22M640%20650%20C700%20640%20720%20610%20742%20570%20L790%20470%20L822%20380%20L846%20270%20L858%20160%22%20fill%3D%22none%22%20stroke%3D%22%23ff5a1f%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%221%2012%22/%3E%20%3Cpath%20d%3D%22M582%20690%20a58%2040%200%201%200%20116%200%20a58%2040%200%201%200%20-116%200%22%20fill%3D%22none%22%20stroke%3D%22%23ff5a1f%22%20stroke-width%3D%223.2%22%20stroke-dasharray%3D%221%2012%22%20stroke-linecap%3D%22round%22/%3E%20%3Ccircle%20cx%3D%22858%22%20cy%3D%22160%22%20r%3D%226%22%20fill%3D%22%23ff5a1f%22/%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22650%22%20r%3D%225%22%20fill%3D%22%23ff5a1f%22/%3E%20%3C/svg%3E") center/cover no-repeat;opacity:.09}
+[data-theme="dark"] body{background:radial-gradient(1100px 620px at 100% -5%,rgba(255,90,31,.20) 0%,rgba(255,90,31,0) 62%),radial-gradient(900px 620px at -5% 105%,rgba(14,165,233,.16) 0%,rgba(14,165,233,0) 60%),radial-gradient(800px 520px at -10% 25%,rgba(139,92,246,.14) 0%,rgba(139,92,246,0) 60%),radial-gradient(700px 500px at 105% 80%,rgba(20,184,166,.12) 0%,rgba(20,184,166,0) 60%),var(--bg);background-attachment:fixed}
+[data-theme="dark"] body::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M0%2070%20C120%2040%20220%2095%20340%2062%20S560%2030%20700%2070%20S930%20110%201060%2066%20S1320%2028%201460%2072%20S1560%2090%201600%2080%22%20stroke-width%3D%222.2%22%20opacity%3D%22.9%22/%3E%20%3Cpath%20d%3D%22M0%2092%20C140%2066%20230%20118%20350%2086%20S570%2056%20710%2094%20S940%20132%201070%2090%20S1330%2054%201470%2096%20S1570%20112%201600%20104%22%20stroke-width%3D%221%22%20opacity%3D%22.6%22/%3E%20%3Cpath%20d%3D%22M860%200%20C842%20120%20900%20210%20874%20330%20S820%20520%20868%20650%20S930%20860%20902%201000%22%20stroke-width%3D%221.6%22%20opacity%3D%22.55%22/%3E%20%3Cpath%20d%3D%22M610%201000%20L700%20760%20L760%20600%20L800%20470%20L830%20360%20L850%20250%20L862%20120%22%20stroke-width%3D%225%22/%3E%20%3Cpath%20d%3D%22M240%20520%20C420%20560%20600%20600%20760%20600%20S1080%20560%201290%20470%22%20stroke-width%3D%223.2%22/%3E%20%3Cpath%20d%3D%22M180%20300%20C380%20250%20600%20230%20830%20240%20S1200%20280%201420%20360%22%20stroke-width%3D%222.6%22/%3E%20%3Cellipse%20cx%3D%22820%22%20cy%3D%22520%22%20rx%3D%22640%22%20ry%3D%22390%22%20stroke-width%3D%222.4%22%20stroke-dasharray%3D%222%209%22%20opacity%3D%22.8%22/%3E%20%3Cpath%20d%3D%22M1000%201000%20C1010%20860%201040%20720%201110%20600%20S1260%20380%201300%20200%22%20stroke-width%3D%222%22/%3E%20%3Cpath%20d%3D%22M300%201000%20C350%20860%20420%20760%20520%20680%20S700%20560%20780%20470%22%20stroke-width%3D%221.6%22/%3E%20%3Cpath%20d%3D%22M60%20640%20L380%20640%20M80%20700%20L360%20700%20M120%20760%20L340%20760%20M140%20580%20L140%20820%20M220%20560%20L220%20840%20M300%20570%20L300%20830%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M1180%20700%20L1520%20700%20M1200%20760%20L1500%20760%20M1220%20820%20L1480%20820%20M1260%20660%20L1260%20900%20M1340%20650%20L1340%20910%20M1420%20660%20L1420%20900%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M940%20150%20L1180%20150%20M940%20200%20L1180%20200%20M980%20110%20L980%20250%20M1060%20110%20L1060%20250%20M1140%20110%20L1140%20250%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%20%3Cpath%20d%3D%22M430%20160%20L640%20160%20M430%20210%20L640%20210%20M470%20120%20L470%20260%20M550%20120%20L550%20260%22%20stroke-width%3D%22.9%22%20opacity%3D%22.7%22/%3E%20%3Crect%20x%3D%22842%22%20y%3D%2296%22%20width%3D%2246%22%20height%3D%2246%22%20rx%3D%223%22%20stroke-width%3D%221.4%22/%3E%3Ccircle%20cx%3D%22865%22%20cy%3D%22119%22%20r%3D%227%22%20stroke-width%3D%221.4%22/%3E%20%3Cellipse%20cx%3D%22640%22%20cy%3D%22690%22%20rx%3D%2258%22%20ry%3D%2240%22%20stroke-width%3D%222%22/%3E%3Cellipse%20cx%3D%22640%22%20cy%3D%22690%22%20rx%3D%2238%22%20ry%3D%2224%22%20stroke-width%3D%221.2%22/%3E%20%3Ccircle%20cx%3D%22740%22%20cy%3D%22640%22%20r%3D%2212%22%20stroke-width%3D%221.2%22/%3E%20%3C/g%3E%20%3Cpath%20d%3D%22M640%20650%20C700%20640%20720%20610%20742%20570%20L790%20470%20L822%20380%20L846%20270%20L858%20160%22%20fill%3D%22none%22%20stroke%3D%22%23ff5a1f%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%221%2012%22/%3E%20%3Cpath%20d%3D%22M582%20690%20a58%2040%200%201%200%20116%200%20a58%2040%200%201%200%20-116%200%22%20fill%3D%22none%22%20stroke%3D%22%23ff5a1f%22%20stroke-width%3D%223.2%22%20stroke-dasharray%3D%221%2012%22%20stroke-linecap%3D%22round%22/%3E%20%3Ccircle%20cx%3D%22858%22%20cy%3D%22160%22%20r%3D%226%22%20fill%3D%22%23ff5a1f%22/%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22650%22%20r%3D%225%22%20fill%3D%22%23ff5a1f%22/%3E%20%3C/svg%3E");opacity:.07}
+.hero,[data-theme="dark"] .hero{background:transparent;border-bottom:0}
+.toolbar{background:rgba(246,244,239,.82)}
+/* kartu berwarna lembut */
+.d-card{box-shadow:0 1px 2px rgba(20,22,28,.04),0 8px 24px -12px rgba(20,22,28,.14)}
+[data-theme="dark"] .d-card{box-shadow:0 10px 30px -14px rgba(0,0,0,.6)}
+.d-races{background:linear-gradient(160deg,color-mix(in srgb,var(--tint-o) 9%,var(--paper)) 0%,var(--paper) 55%)}
+.d-races .d-lbl > span:first-child{color:var(--tint-o)}
+.d-next{background:linear-gradient(120deg,color-mix(in srgb,var(--kc) 12%,var(--paper)) 0%,var(--paper) 70%)}
+.d-kpi{background:linear-gradient(160deg,color-mix(in srgb,var(--tint-v) 7%,var(--paper)) 0%,var(--paper) 60%)}
+.d-kpi .d-lbl > span:first-child{color:var(--tint-v)}
+.kpi:nth-child(1){background:color-mix(in srgb,var(--tint-s) 12%,var(--paper))} .kpi:nth-child(1) .v{color:color-mix(in srgb,var(--tint-s) 80%,var(--ink))}
+.kpi:nth-child(2){background:color-mix(in srgb,var(--tint-g) 12%,var(--paper))} .kpi:nth-child(2) .v{color:color-mix(in srgb,var(--tint-g) 80%,var(--ink))}
+.kpi:nth-child(3){background:color-mix(in srgb,var(--tint-v) 12%,var(--paper))} .kpi:nth-child(3) .v{color:color-mix(in srgb,var(--tint-v) 80%,var(--ink))}
+.kpi:nth-child(4){background:color-mix(in srgb,var(--tint-o) 12%,var(--paper))} .kpi:nth-child(4) .v{color:color-mix(in srgb,var(--tint-o) 85%,var(--ink))}
+.kpi .v small{color:var(--ink2)}
+.kpi:nth-child(1) .pg-bar i{background:var(--tint-s)} .kpi:nth-child(2) .pg-bar i{background:var(--tint-g)} .kpi:nth-child(3) .pg-bar i{background:var(--tint-v)}
+.d-journey{background:linear-gradient(160deg,color-mix(in srgb,var(--tint-t) 9%,var(--paper)) 0%,var(--paper) 60%)}
+.d-journey .d-lbl > span:first-child{color:var(--tint-t)}
+.d-week{background:linear-gradient(160deg,color-mix(in srgb,var(--tint-p) 7%,var(--paper)) 0%,var(--paper) 60%)}
+.d-week .d-lbl > span:first-child{color:var(--tint-p)}
+.d-wx{background:linear-gradient(160deg,color-mix(in srgb,var(--tint-s) 11%,var(--paper)) 0%,var(--paper) 65%)}
+.wx-h b{color:var(--tint-s)}
+.wd{background:color-mix(in srgb,var(--paper) 55%,var(--soft))}
+.rrow .ri{background:color-mix(in srgb,var(--tint-o) 12%,var(--paper));border-radius:10px;height:36px;width:36px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.rrow.main .ri{background:var(--tint-o)}
+/* progres & halaman lain */
+.pg-card{box-shadow:0 8px 24px -14px rgba(20,22,28,.18)}
+.pg-grid .pg-card:nth-child(1){background:color-mix(in srgb,var(--tint-s) 9%,var(--paper))}
+.pg-grid .pg-card:nth-child(2){background:color-mix(in srgb,var(--tint-g) 9%,var(--paper))}
+.pg-grid .pg-card:nth-child(3){background:color-mix(in srgb,var(--tint-v) 9%,var(--paper))}
+.pg-grid .pg-card:nth-child(4){background:color-mix(in srgb,var(--tint-o) 9%,var(--paper))}
+.vsec > h3{color:color-mix(in srgb,var(--tint-o) 70%,var(--ink3))}
+.pg-group .panel h3,#v-moredetail .panel h3{background:linear-gradient(90deg,var(--tint-o),var(--tint-p));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.view .vhead h2,.prog-head .vhead h2{background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 55%,var(--tint-o) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cm{background:color-mix(in srgb,var(--tint-s) 7%,var(--soft))}
+/* scrollbar halus */
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink3) 35%,transparent) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink3) 30%,transparent);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--ink3) 55%,transparent)}
+.d-races .rlist.scroll{scrollbar-color:transparent transparent}
+.d-races .rlist.scroll:hover{scrollbar-color:color-mix(in srgb,var(--tint-o) 45%,transparent) transparent}
+.d-races .rlist.scroll::-webkit-scrollbar{width:5px}
+.d-races .rlist.scroll::-webkit-scrollbar-thumb{background:transparent}
+.d-races .rlist.scroll:hover::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--tint-o) 45%,transparent)}
+/* kartu blok bisa dilipat */
+.blocks{align-items:start}
+.blk{padding:0;border-left:4px solid var(--bc);background:color-mix(in srgb,var(--bc) 7%,var(--paper));cursor:default}
+.blk-h{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:12px 14px;cursor:pointer}
+.bh-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.bchev{color:var(--ink3);transition:transform .25s}
+.blk.open .bchev{transform:rotate(180deg)}
+.blk-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;padding:0 14px}
+.blk-b > *{overflow:hidden}
+.blk.open .blk-b{grid-template-rows:1fr;padding-bottom:12px}
+.blk-b{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s}
+.blk.open .blk-b{max-height:520px}
+.blk-go{margin-top:10px;border:0;background:var(--bc);color:#fff;font:inherit;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1261,11 +1327,14 @@ document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click
 
 document.getElementById("blocks").innerHTML = blockOrder.map(id => {
   const i = bInfo(id);
-  return `<div class="blk" data-blk="${id}"><div class="t"><span class="sw" style="background:${B[id].color}"></span>${BL(id)} · ${esc(B[id].name)}</div>
-    <div class="m">${i.first.label} – ${i.last.label} · ${fd(bS(i))} – ${fd(i.last.end)} · ${i.ws.length} mgg · ${fmt(i.km)} km</div>
-    <div class="d">${esc(B[id].desc)}</div>${B[id].fuel ? `<div class="bfuel"><b>${L("Nutrisi", "Nutrition")}:</b> ${esc(B[id].fuel)}</div>` : ""}</div>`;
+  return `<div class="blk" data-blk="${id}" style="--bc:${B[id].color}"><button type="button" class="blk-h"><span class="bh-txt"><span class="t"><span class="sw" style="background:${B[id].color}"></span>${BL(id)} · ${esc(B[id].name)}</span>
+    <span class="m">${i.first.label} – ${i.last.label} · ${fd(bS(i))} – ${fd(i.last.end)} · ${i.ws.length} mgg · ${fmt(i.km)} km</span></span><span class="bchev" aria-hidden="true">▾</span></button>
+    <div class="blk-b"><div class="d">${esc(B[id].desc)}</div>${B[id].fuel ? `<div class="bfuel"><b>${L("Nutrisi", "Nutrition")}:</b> ${esc(B[id].fuel)}</div>` : ""}<button type="button" class="blk-go">${L("Buka minggu-minggunya", "Open its weeks")} →</button></div></div>`;
 }).join("");
-document.querySelectorAll(".blk").forEach(el => el.addEventListener("click", () => { togglePanel(null); selectBlock(el.dataset.blk, true); }));
+document.querySelectorAll(".blk").forEach(el => {
+  el.querySelector(".blk-h").addEventListener("click", () => el.classList.toggle("open"));
+  el.querySelector(".blk-go").addEventListener("click", () => { togglePanel(null); selectBlock(el.dataset.blk, true); });
+});
 
 document.getElementById("zones").innerHTML = DATA.zones.map(z => `<tr>
   <td><div class="zname"><i style="background:${z.color}"></i>${esc(z.name)}</div></td>
