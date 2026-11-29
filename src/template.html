@@ -18,7 +18,7 @@
 <meta name="apple-mobile-web-app-title" content="JRF 2027">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="color-scheme" content="light dark">
-<script>(function(){var m="auto";try{m=localStorage.getItem("jrf-theme")||"auto"}catch(e){}var d=m==="dark"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");document.documentElement.setAttribute("data-theme-mode",m);var l="en";try{l=localStorage.getItem("jrf-lang")||"en"}catch(e){}document.documentElement.setAttribute("lang",l);})();</script>
+<script>(function(){try{if(localStorage.getItem("jrf-pref-v")!=="2"){localStorage.removeItem("jrf-lang");localStorage.removeItem("jrf-theme");localStorage.setItem("jrf-pref-v","2")}}catch(e){}var m="auto";try{m=localStorage.getItem("jrf-theme")||"auto"}catch(e){}var d=m==="dark"||(m==="auto"&&window.matchMedia&&matchMedia("(max-width: 900px)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light");document.documentElement.setAttribute("data-theme-mode",m);var l="en";try{l=localStorage.getItem("jrf-lang")||"en"}catch(e){}document.documentElement.setAttribute("lang",l);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -997,6 +997,23 @@ footer #footTxt{line-height:1.7}
 /* confetti */
 .cf{position:fixed;top:45%;left:50%;width:8px;height:12px;border-radius:2px;z-index:400;pointer-events:none;animation:cf 1.3s cubic-bezier(.15,.7,.3,1) forwards}
 @keyframes cf{0%{transform:translate(-50%,-50%) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
+
+/* ===== Halaman gabungan + lebar penuh ===== */
+.pg-group .panel{display:block!important;margin:0 0 18px}
+.pg-group .panel h3{font-size:18px}
+@media (min-width: 901px){
+  .wrap{max-width:none;padding-left:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px)}
+  #v-today,#v-more{max-width:none}
+  .pg-group{display:grid;gap:18px;align-items:start}
+  .pg-group .grp-head{grid-column:1/-1}
+  .pg-group .panel{margin:0;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px;padding:20px 22px!important}
+  .pg-overview{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .pg-overview #p-chart{grid-column:1/-1}
+  .pg-guide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+  .pg-guide #p-zones{grid-column:1/-1}
+  .pg-guide .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -1032,15 +1049,9 @@ footer #footTxt{line-height:1.7}
     <div class="tlinks">
       <a href="#home" data-go="home">Dashboard</a>
       <a href="#program" data-go="program">Program</a>
-      <a href="#today" data-go="today">Hari ini</a>
       <a href="#progress" data-go="progress">Progres</a>
-      <a href="#more/p-race" data-go="more/p-race">Race</a>
-      <a href="#more/p-blocks" data-go="more/p-blocks">Blok</a>
-      <a href="#more/p-chart" data-go="more/p-chart">Volume</a>
-      <a href="#more/p-zones" data-go="more/p-zones">Zona</a>
-      <a href="#more/p-rules" data-go="more/p-rules">Aturan</a>
-      <a href="#more/p-hols" data-go="more/p-hols">Libur</a>
-      <a href="#more" data-go="more">More</a>
+      <a href="#more/overview" data-go="more/overview">Overview</a>
+      <a href="#more/guide" data-go="more/guide">Panduan</a>
     </div>
   </div>
 </nav>
@@ -1542,8 +1553,8 @@ function setLang(l){ try { localStorage.setItem("jrf-lang", l); } catch(e) {} lo
 (function(){ const b = document.getElementById("langBtn"); b.textContent = LANG.toUpperCase(); b.addEventListener("click", e => { e.stopPropagation(); setLang(LANG === "en" ? "id" : "en"); }); })();
 
 // ---------- TEMA TERANG / GELAP ----------
-const THEME_LABEL = LANG === "en" ? {auto: "Auto (follow device)", light: "Light", dark: "Dark"} : {auto: "Otomatis (ikut HP/laptop)", light: "Terang", dark: "Gelap"}, THEME_ICON = {auto: "🌗", light: "☀️", dark: "🌙"};
-const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+const THEME_LABEL = LANG === "en" ? {auto: "Auto (dark on phone, light on desktop)", light: "Light", dark: "Dark"} : {auto: "Otomatis (HP gelap, laptop terang)", light: "Terang", dark: "Gelap"}, THEME_ICON = {auto: "🌗", light: "☀️", dark: "🌙"};
+const mqDark = window.matchMedia("(max-width: 900px)");
 function themeMode(){ return document.documentElement.getAttribute("data-theme-mode") || "auto"; }
 function applyTheme(mode){
   const dark = mode === "dark" || (mode === "auto" && mqDark.matches);
@@ -1606,9 +1617,13 @@ function setNav(k, full){
 const isoToday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
 const LONGDAY = d => `${DAYS[(d.getDay()+6)%7]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
 
+const PAGE_GROUPS = {overview: ["p-race", "p-blocks", "p-chart"], guide: ["p-zones", "p-rules", "p-hols"]};
+const GROUP_TITLE = {overview: [L("Overview", "Overview"), L("Race & benchmark, blok, dan volume mingguan dalam satu halaman", "Races & benchmarks, blocks and weekly volume on one page")],
+                     guide: [L("Panduan", "Guide"), L("Zona HR & pace, aturan main, dan libur yang dikosongkan", "HR & pace zones, ground rules and the holidays left blank")]};
 function restorePage(){
   if (!movedPage) return;
-  const {el, parent, next} = movedPage; el.classList.remove("show"); parent.insertBefore(el, next); movedPage = null;
+  (Array.isArray(movedPage) ? movedPage : [movedPage]).reverse().forEach(({el, parent, next}) => { el.classList.remove("show"); parent.insertBefore(el, next); });
+  movedPage = null;
 }
 function applyView(hash){
   hash = hash || DEFAULT_VIEW();
@@ -1625,12 +1640,13 @@ function applyView(hash){
   if (v === "progress") renderProgress(document.getElementById("v-progress"), true);
   if (v === "more") renderMore();
   if (v === "moredetail") {
-    const el = document.getElementById(sub);
-    if (el && el.classList.contains("panel")) {
-      movedPage = {el, parent: el.parentNode, next: el.nextSibling};
-      el.classList.add("show"); document.getElementById("moreSlot").appendChild(el);
-      fillPanel(sub);
-    }
+    const ids = PAGE_GROUPS[sub] || [sub], slot = document.getElementById("moreSlot");
+    slot.className = PAGE_GROUPS[sub] ? "pg-group pg-" + sub : "";
+    slot.querySelector(".grp-head") && slot.querySelector(".grp-head").remove();
+    if (PAGE_GROUPS[sub]) slot.insertAdjacentHTML("afterbegin", `<div class="vhead grp-head"><h2>${GROUP_TITLE[sub][0]}</h2><p>${GROUP_TITLE[sub][1]}</p></div>`);
+    movedPage = [];
+    ids.forEach(id => { const el = document.getElementById(id);
+      if (el && el.classList.contains("panel")) { movedPage.push({el, parent: el.parentNode, next: el.nextSibling}); el.classList.add("show"); slot.appendChild(el); fillPanel(id); } });
   }
   window.scrollTo(0, (v === "home" || v === "program") ? (scrollMem[v] || 0) : 0);
   animIn(...viewRoots(v));
@@ -2043,6 +2059,10 @@ function renderProgress(el, page){
 
 function renderMore(){
   const items = [
+    ["overview", "🗺️", "Overview", L("Race & benchmark, blok, dan volume — satu halaman", "Races, blocks and volume — one page")],
+    ["guide", "📘", L("Panduan", "Guide"), L("Zona, aturan main, dan libur — satu halaman", "Zones, rules and holidays — one page")],
+  ];
+  const _old = [
     ["p-race", "🏁", "Race & Benchmark", RACES.map(r => r.short).join(", ") + ", time trial & dress rehearsal"],
     ["p-blocks", "🧭", "Penjelasan Blok", `${blockOrder.length} blok, periode, dan fokus tiap blok`],
     ["p-chart", "📊", "Volume Mingguan", "Grafik km per minggu dari Des–Okt"],
