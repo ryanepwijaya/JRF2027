@@ -1009,9 +1009,15 @@ footer #footTxt{line-height:1.7}
   .pg-group .panel{margin:0;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:18px;padding:20px 22px!important}
   .pg-overview{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
   .pg-overview #p-chart{grid-column:1/-1}
+  .pg-overview #p-race,.pg-overview #p-blocks{align-self:stretch}
   .pg-guide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
   .pg-guide #p-zones{grid-column:1/-1}
   .pg-guide .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Libur: tinggi ikut kartu Aturan Main, isinya di-scroll di dalam */
+  .pg-guide #p-rules,.pg-guide #p-hols{align-self:stretch}
+  .pg-guide #p-hols{contain:size;display:flex!important;flex-direction:column;overflow:hidden}
+  .pg-guide #p-hols .hols{flex:1;min-height:0;overflow-y:auto;align-content:start;padding:2px 6px 18px 0;
+    -webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
   .dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
 }
 

@@ -1,5 +1,5 @@
-// Service worker Road to JRF 2027 — dibuat otomatis oleh build.py (versi: f897feecda)
-const CACHE = "jrf2027-f897feecda";
+// Service worker Road to JRF 2027 — dibuat otomatis oleh build.py (versi: 2a6e4751b7)
+const CACHE = "jrf2027-2a6e4751b7";
 const CORE = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png"];
 
 self.addEventListener("install", e => {
