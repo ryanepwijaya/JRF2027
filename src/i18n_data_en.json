@@ -486,5 +486,17 @@
  "Km 9–10: habiskan": "Km 9–10: empty the tank",
  "Catat waktu & HR rata-rata. Pace HM ≈ pace 10K + 15–20 dtk/km; MP ≈ pace 10K + 40–45 dtk/km.": "Record time & average HR. HM pace ≈ 10K pace + 15–20 s/km; MP ≈ 10K pace + 40–45 s/km.",
  "Pilih rute datar dan minim lampu merah (atau treadmill 1%).": "Pick a flat route with few traffic lights (or a 1% treadmill).",
- "Steady santai, 2 hari setelah time trial. Jangan dikejar.": "Relaxed steady, 2 days after the time trial. Don't chase it."
+ "Steady santai, 2 hari setelah time trial. Jangan dikejar.": "Relaxed steady, 2 days after the time trial. Don't chase it.",
+ "3 × 1,5 km @ T (5:50–6:05 /km)": "3 × 1.5 km @ T (5:50–6:05 /km)",
+ "Catat waktu & HR rata-rata. Pace HM ≈ pace 10K + 15–20 dtk/km; MP ≈ pace 10K + 45–50 dtk/km (sudah koreksi panas Jakarta).": "Log time & average HR. HM pace ≈ 10K pace + 15–20 s/km; MP ≈ 10K pace + 45–50 s/km (already corrected for Jakarta heat).",
+ "Catat waktu & HR rata-rata. Patokan pace T dari hasil 5K: ≤ 25:00 → 5:35–5:50; 25:01–26:00 → 5:45–6:00; 26:01–27:00 → tetap 5:50–6:05; > 27:00 → 5:55–6:10.": "Log time & average HR. T pace from your 5K: ≤ 25:00 → 5:35–5:50; 25:01–26:00 → 5:45–6:00; 26:01–27:00 → keep 5:50–6:05; > 27:00 → 5:55–6:10.",
+ "Cruise interval, tempo. HR guard ≤ 178. Disetel ulang dari TT 5K": "Cruise intervals, tempo. HR guard ≤ 178. Reset from the 5K TT",
+ "Easy run Selasa. Pace saat ini ± 7:20–7:50 /km (data Okt–Nov 2026: HR 145 ≈ 7:29/km), akan makin cepat seiring BB turun": "Tuesday easy run. Current pace ± 7:20–7:50 /km (Oct–Nov 2026 data: HR 145 ≈ 7:29/km), gets faster as your weight drops",
+ "Km 0–5: 6:35–6:40 /km (sengaja lebih lambat, HR ≤ 155)": "Km 0–5: 6:35–6:40 /km (deliberately slower, HR ≤ 155)",
+ "Km 21–30: tahan 6:24, HR ≤ 166": "Km 21–30: hold 6:24, HR ≤ 166",
+ "Km 5–21: 6:22–6:26 /km, HR ≤ 162. Lewat 162? Pelankan 10 dtk/km. Di Bormar HR sudah 160+ sejak km 4 dan mulai jalan di km 27": "Km 5–21: 6:22–6:26 /km, HR ≤ 162. Above 162? Slow by 10 s/km. At Bormar HR was already 160+ from km 4 and the walking started at km 27",
+ "Pace utama, HR guard 155–163. Kalau HR > 165 sebelum separuh sesi, turunkan 5–10 dtk/km.": "Main pace, HR guard 155–163. If HR > 165 before halfway, drop 5–10 s/km.",
+ "Rep 200–400 m, fokus form. Rep 400 m Sep 2026: ± 5:00–5:08/km": "200–400 m reps, focus on form. 400 m reps in Sep 2026: ± 5:00–5:08/km",
+ "Sesi MP Kamis. HR guard 155–163. Saat ini HR 155–158 ≈ 7:00–7:10/km. Dikalibrasi ulang setelah JAKIM & HM TT": "Thursday MP sessions. HR guard 155–163. Right now HR 155–158 ≈ 7:00–7:10/km. Recalibrated after JAKIM & the HM TT",
+ "Target 6:00–6:10 realistis kalau BB sudah ± 66 kg dan TT 10K ≤ 56:00. Kalau belum, pakai 6:10–6:20 /km. Catat: waktu, HR rata-rata, rasa di km 15–21.": "6:00–6:10 is realistic if you're around 66 kg and the 10K TT was ≤ 56:00. If not, run 6:10–6:20 /km. Log: time, average HR, how km 15–21 felt."
 }
