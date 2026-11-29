@@ -917,6 +917,9 @@ body[data-view="program"] .toolbar{margin-top:0}
   #v-moredetail{padding-top:18px}
   .ptabs{top:62px}
 }
+
+footer a,.more-foot a{color:inherit;text-decoration:underline}
+footer #footTxt{line-height:1.7}
 </style>
 </head>
 <body>
@@ -1062,7 +1065,7 @@ body[data-view="program"] .toolbar{margin-top:0}
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<footer><div class="wrap"><span id="footRace">Program lari</span> · disusun 28 Okt 2026 dari data Coros & Strava (Jan–Okt 2026). Nutrisi di luar program ini. Gerakan gym diambil dari log latihan Ryan.</div></footer>
+<footer><div class="wrap" id="footTxt"></div></footer>
 
 <script>
 const DATA = __DATA__;
@@ -1939,7 +1942,7 @@ function renderMore(){
   html += `<button class="more-item" data-act="lang"><span class="mi">🌐</span><span><div class="mt">${LANG === "en" ? "Language" : "Bahasa"}</div><div style="font-size:12px;color:var(--ink3)">${LANG === "en" ? "English · tap for Bahasa Indonesia" : "Bahasa Indonesia · tap untuk English"}</div></span><span class="mc">›</span></button>`;
   html += `<button class="more-item" data-act="theme"><span class="mi">${THEME_ICON[themeMode()]}</span><span><div class="mt">Tampilan</div><div style="font-size:12px;color:var(--ink3)">${THEME_LABEL[themeMode()]} · ${L("tap untuk ganti", "tap to change")}</div></span><span class="mc">›</span></button>`;
   html += `<button class="more-item" data-act="about"><span class="mi">ℹ️</span><span><div class="mt">Tentang program ini</div><div style="font-size:12px;color:var(--ink3)">Dipersonalisasi untuk @ryanepwijaya, disusun dengan AI</div></span><span class="mc">›</span></button></div>`;
-  html += `<p class="more-foot">Program lari ${esc(MAIN.short)} ${rYear(MAIN)} · disusun 28 Okt 2026 dari data Coros & Strava. Nutrisi di luar program. Gerakan gym diambil dari log latihan Ryan.</p>`;
+  html += `<p class="more-foot">${footHTML()}</p>`;
   const el = document.getElementById("v-more"); el.innerHTML = html;
   el.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => navigate("more/" + b.dataset.page)));
   const inst = el.querySelector('[data-act="install"]'); if (inst) inst.addEventListener("click", () => window.__install());
@@ -2100,8 +2103,13 @@ function kpiHTML(){
     ${tile("tubuh", L("Berat badan", "Body weight"), lastE ? `${fmt(lastE.weight)}<small> kg</small>` : `–<small> kg</small>`, lastE ? `${L("target", "target")} ${tgt} kg · ${L("sisa", "to go")} ${fmt(Math.max(0, lastE.weight - tgt))} kg` : `${L("target", "target")} ${tgt} kg · ${L("belum ada data", "no data yet")}`, null)}
   </div>`;
 }
+function footHTML(){
+  return `© 2026 Ryan · <a href="https://www.threads.net/@ryanepwijaya" target="_blank" rel="noopener">@ryanepwijaya</a>. ${L("Hak cipta dilindungi.", "All rights reserved.")}<br>
+    ${L("Program pribadi yang disusun dengan bantuan AI (Claude). Bukan saran medis atau pengganti pelatih — konsultasikan dengan coach atau dokter sebelum mengikuti.", "A personal program built with the help of AI (Claude). Not medical advice or a substitute for a coach — check with a coach or doctor before following it.")}<br>
+    ${L("Data aktivitas: Coros & Strava · Cuaca: Open-Meteo. Nama race milik penyelenggaranya masing-masing.", "Activity data: Coros & Strava · Weather: Open-Meteo. Race names belong to their respective organisers.")}`;
+}
 function renderDash(){
-  const fr = document.getElementById("footRace"); if (fr) fr.textContent = `Program lari ${MAIN.short} ${rYear(MAIN)}`;
+  const ft = document.getElementById("footTxt"); if (ft) ft.innerHTML = footHTML();
   // countdown
   // sesi berikutnya
   const all = []; weeks.forEach(w => w.days.forEach(d => { if (d.session) all.push({w, d}); }));
