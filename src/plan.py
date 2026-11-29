@@ -98,41 +98,40 @@ def p1(block, tue=None, thu=None, sat=None, note=""):
     P1.append(dict(block=block, tue=tue, thu=thu, sat=sat, note=note))
 
 
-# ---------------- BLOK 0: Post-Bormar Reset (1–27 Des 2026) ----------------
+# ---------------- BLOK 0: Base Awal (1–27 Des 2026) ----------------
 P0 = []
 def p0(block, tue=None, thu=None, sat=None, note=""):
     P0.append(dict(block=block, tue=tue, thu=thu, sat=sat, note=note))
 
-p0("pasca",
-   tue=easy("Easy Pemulihan — Balik ke Jalan", 3.0, "Lari pertama pasca-Bormar. Pelan, rileks, dengarkan kaki. Jalan sebentar kalau perlu, tidak apa-apa.",
-            notes="Habis lembur? Treadmill di gym juga oke."),
-   thu=easy("Easy Santai + Cek Kaki", 3.0, "Easy rata. Perhatikan betis, lutut, dan telapak: kalau ada nyeri tajam (bukan pegal), stop dan istirahatkan.",
-            hr="135–145 bpm"),
-   sat=longrun("Long Run Santai Pertama Pasca-Bormar", 8, "Steady paling santai, HR di batas bawah. Anggap jalan-jalan pagi sambil lari.", LR1_HR,
-               "Minggu ini volume sengaja kecil: tubuh masih memulihkan diri dari marathon."),
-   note="16 hari pasca-Bormar. Semua sesi easy, tanpa kecepatan. Mulai Senin depan baru ada strides.")
-p0("pasca",
-   tue=easy("Easy Konstan Malam", 4.0, "Easy rata dari awal sampai akhir. Cocok dijalankan pulang kantor.",
-            notes="Kalau pulang larut, treadmill incline 1% juga dihitung."),
-   thu=quality("Easy + Strides Pertama", W(1.0, "Jog pelan HR ≤ 135."), 4.0,
-        "Easy run dengan strides pendek untuk membangunkan lagi kaki cepat.",
-        ["3,4 km easy (HR 135–148)", "4 × 100 m strides (± 80% effort, rileks)", "Recovery: jalan/jog 100 m tiap strides"],
-        W(1.0, "Jog santai HR ≤ 135."), HR_T(EZ_HR, "Strides dirasakan, bukan dikejar angka pace.")),
-   sat=longrun("Long Run Steady — Rute Sudirman Pagi", 10, "Steady konstan, jalur lurus dan rata.", LR1_HR),
-   note="Masih pemulihan, mulai ada strides. Kaki pegal itu normal; nyeri tajam tidak.")
 p0("reset",
-   tue=easy("Easy Progresif Ringan", 4.0, "Mulai di HR 135, naik pelan sampai HR 145 di km terakhir.",
-            ["Km 1–2: HR 135–140", "Km 3–4: HR 141–147"]),
-   thu=quality("Fartlek Ringan 6 × 300 m", WU_Q, 3.6, "Quality ringan pertama: potongan cepat pendek, bukan tes.",
-        ["6 × (300 m cepat @ 5:50–6:05 /km + 300 m easy)", "Bagian easy tetap jalan terus"],
-        CD_Q, PACE_T("5:50–6:05 /km (bagian cepat)", "Harus terasa bisa ditambah 2 rep lagi. HR ≤ 172.")),
-   sat=longrun("Long Run Steady — Loop Senayan", 12, "Steady konstan, loop Senayan. Bawa minum.", LR1_HR),
-   note="Pemulihan selesai, mulai bangun ulang base. Quality pertama dibuat ringan.")
+   tue=easy("Easy Konstan Pulang Kantor", 4.5, "Easy rata dari awal sampai akhir. Cocok dijalankan malam sepulang kerja.",
+            notes="Kalau pulang larut, treadmill di gym juga dihitung."),
+   thu=quality("Progression Run 5 km", WU_Q, 5.0, "Mulai santai, makin cepat tiap segmen. Selesai dengan perasaan masih bisa lanjut.",
+        ["2 km steady HR 140–148", "2 km @ 6:20–6:35 /km", "1 km @ 5:55–6:05 /km"],
+        CD_Q, PACE_T("6:35 → 5:55 /km (makin cepat)", "Segmen terakhir kontrol, bukan sprint. HR ≤ 172.")),
+   sat=longrun("Long Run Steady — Rute Sudirman–Thamrin", 12, "Steady konstan, jalur lurus dan rata.", LR1_HR),
+   note="Minggu pertama program. Volume normal, 3 lari: easy, progression, long run.")
+p0("reset",
+   tue=easy("Easy + Strides", 5.0, "Easy run lalu strides di akhir supaya kaki tetap lincah.",
+            ["4,4 km easy (HR 135–148)", "6 × 100 m strides (± 85% effort, rileks), jalan/jog 100 m di antaranya"]),
+   thu=quality("Fartlek 6 × 400 m", WU_Q, 4.8, "Potongan cepat 400 m, bagian easy tetap jalan terus.",
+        ["6 × (400 m @ 5:20–5:35 /km + 400 m easy jog)"],
+        CD_Q, PACE_T("5:20–5:35 /km (bagian cepat)", "Rep terakhir harus sama cepat dengan rep pertama.")),
+   sat=longrun("Long Run Steady — Loop Senayan", 13, "Steady konstan, loop Senayan. Bawa minum.", LR1_HR),
+   note="Ada fartlek pertama. Long run naik 1 km.")
+p0("reset",
+   tue=easy("Easy Progresif Ringan", 5.0, "Mulai di HR 135, naik pelan sampai HR 147 di km terakhir.",
+            ["Km 1–2: HR 135–140", "Km 3–4: HR 141–145", "Km 5: HR 145–148"]),
+   thu=quality("Tempo 2 × 2 km", WU_Q, 4.4, "Tempo pendek: nyaman tapi kerja. Bisa ngomong sepatah-dua kata.",
+        ["2 × 2 km @ " + T1, "Recovery: jog 400 m di antaranya"],
+        CD_Q, PACE_T(T1, "Kalau HR > 175 di tengah rep, turunkan 10 dtk/km.")),
+   sat=longrun("Long Run Steady — Rute Baru", 14, "Steady santai, pilih rute yang belum pernah dilewati supaya tidak bosan.", LR1_HR, LONG_FUEL),
+   note="Minggu terberat blok ini: tempo pertama dan long run 14 km.")
 p0("reset",
    tue=easy("Easy + Drills Lari", 5.0, "Drills di km pertama main set, lalu easy biasa.",
             ["2 × 30 m A-skip, B-skip, high knees, butt kicks (jalan balik sebagai recovery)", "Sisanya easy HR 135–148"]),
-   sat=longrun("Long Run Steady — Rute Bebas Libur Natal", 12, "Steady santai, pilih rute baru supaya tidak bosan.", LR1_HR),
-   note="Kamis cuti bersama dan Jumat Natal dikosongkan (sesuai aturan libur). Kalau mau, isi easy sendiri.")
+   sat=longrun("Long Run Steady — Rute Bebas Libur Natal", 12, "Steady santai, rute bebas.", LR1_HR),
+   note="Minggu lebih ringan. Kamis cuti bersama dan Jumat Natal dikosongkan (sesuai aturan libur). Kalau mau, isi easy sendiri.")
 
 # W0 (1–3 Jan)
 p1("pembuka",
@@ -457,7 +456,7 @@ p2("taper",
 
 # ---------------- Rakit kalender ----------------
 STAGE = {
-  "pasca":"Post-Bormar Recovery", "reset":"Base Reset",
+  "reset":"Base Awal",
   "pembuka":"Pembuka", "base_maint":"Base Maintenance", "ramadan":"Ramadhan Deload", "lebaran":"Lebaran",
   "rebuild":"Rebuild", "aerobic":"Aerobic Build", "prejakim":"Pre-JAKIM", "jakim":"JAKIM & Recovery",
   "base":"Base Building", "build":"Build", "peak":"Peak", "taper":"Taper & Race",
@@ -466,8 +465,8 @@ REMAP = {"pasca":"b0","reset":"b0","pembuka":"b1","base_maint":"b1","ramadan":"b
          "rebuild":"b2","aerobic":"b2","prejakim":"b2",
          "jakim":"b3","base":"b3","build":"b4","peak":"b5","taper":"b6"}
 BLOCKS = {
-  "b0": dict(fuel="Defisit · diet dimulai, lari dibangun pelan", no=0, name="Post-Bormar Reset", phase=1, color="#14b8a6",
-             desc="1 – 27 Des. Pemulihan pasca-Bormar (15 Nov) lalu bangun ulang kebiasaan: 3 lari/minggu, easy dulu, strides di minggu ke-2, quality ringan pertama di minggu ke-3. Long run 8 → 12 km. Diet mulai jalan."),
+  "b0": dict(fuel="Defisit · diet dimulai", no=0, name="Base Awal", phase=1, color="#14b8a6",
+             desc="1 – 27 Des. Langsung ke ritme normal: 3 lari/minggu (easy, quality, long run). Quality bergantian progression, fartlek, tempo. Long run 12 → 14 km, minggu ke-4 lebih ringan karena libur Natal. Diet mulai jalan."),
   "b1": dict(fuel="Defisit · minggu Ramadhan: puasa saja, tanpa defisit tambahan", no=1, name="Base & Diet", phase=1, color="#0ea5e9",
              desc="1 Jan – 14 Mar. Jaga base pasca-Bormar sambil fokus diet & gym: 3 lari/minggu, long run steady 12–16 km. Di dalamnya ada Ramadhan deload (± 20 km/minggu, lari setelah tarawih) dan minggu Lebaran."),
   "b2": dict(fuel="Defisit · minggu menjelang JAKIM: jaga", no=2, name="Aerobic Rebuild", phase=1, color="#22c55e",
@@ -538,7 +537,6 @@ def gym_sets(base, mode, dow):
 
 # override per minggu-blok (label, dow) -> mode
 GYM_OVERRIDE = {
-  ("P1",2):"pasca", ("P1",4):"pasca", ("P2",0):"pasca", ("P2",2):"pasca", ("P2",4):"pasca",   # pasca-Bormar
   ("B01",0):"light", ("B01",2):"f2", ("B01",4):"light",      # minggu JAKIM
   ("B02",0):"skip",                                         # sehari setelah JAKIM HM
   ("B13",0):"light", ("B13",4):"light",                     # minggu HM Time Trial
