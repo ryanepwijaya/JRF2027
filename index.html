@@ -508,15 +508,14 @@ body.sheet-open{overflow:hidden}
 .ms.jk{box-shadow:inset 3px 0 0 #db2777}
 #v-moredetail .panel{display:block!important;margin-top:0}
 #v-moredetail .panel .x{display:none}
-@media (max-width: 900px){
-  body:not([data-view="home"]) .hero{display:none}
-  body:not([data-view="program"]) .toolbar, body:not([data-view="program"]) #weeks{display:none}
-  body:not([data-view="home"]):not([data-view="more"]) footer{display:none}
-  body[data-view="today"] #v-today, body[data-view="race"] #v-race, body[data-view="more"] #v-more, body[data-view="moredetail"] #v-moredetail{display:block}
-  body[data-view="program"] .prog-head{display:block}
-  body[data-view="program"] .toolbar{margin-top:0}
-  #weeks{margin-top:12px}
-}
+body:not([data-view="home"]) .hero{display:none}
+body:not([data-view="program"]) .toolbar, body:not([data-view="program"]) #weeks{display:none}
+body:not([data-view="home"]):not([data-view="more"]) footer{display:none}
+body[data-view="today"] #v-today, body[data-view="race"] #v-race, body[data-view="more"] #v-more, body[data-view="moredetail"] #v-moredetail, body[data-view="progress"] #v-progress{display:block}
+body[data-view="program"] .prog-head{display:block}
+body[data-view="program"] .toolbar{margin-top:0}
+.pills{display:none!important}
+@media (max-width: 900px){ #weeks{margin-top:12px} }
 
 /* VOLUME MINGGUAN versi HP: batang horizontal mengalir ke bawah */
 .hchart{display:none}
@@ -892,6 +891,32 @@ body.sheet-open{overflow:hidden}
 .xact .rv{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
 .xact .rv span{font-family:var(--mono);font-weight:700;font-size:17px}
 .xact .rv small{display:block;font-family:var(--font);font-size:10.5px;color:var(--ink3);font-weight:600}
+
+/* ===== Desktop: menu atas, tiap menu = halaman ===== */
+.tnav{display:none}
+@media (min-width: 901px){
+  .tnav{display:block;position:sticky;top:0;z-index:60;background:rgba(247,245,240,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  [data-theme="dark"] .tnav{background:rgba(15,17,21,.9)}
+  .tnav .wrap{display:flex;align-items:center;gap:18px;height:54px}
+  .tbrand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none;white-space:nowrap}
+  .tbrand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .tlinks{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .tlinks::-webkit-scrollbar{display:none}
+  .tlinks a{font-size:13.5px;font-weight:700;color:var(--ink2);text-decoration:none;padding:7px 11px;border-radius:999px;white-space:nowrap}
+  .tlinks a:hover{background:var(--soft);color:var(--ink)}
+  .tlinks a.on{background:var(--accent);color:#fff}
+  .hero .eyerow{display:none}
+  .m-only{display:none!important}
+  .tnav .eyerow-r{display:flex;gap:6px;margin-left:8px}
+  .toolbar{top:54px}
+  body[data-view="program"] .prog-head .vhead,.view .vhead{padding-top:22px}
+  #v-today{max-width:760px}
+  #v-more{max-width:760px}
+  #v-moredetail .vhead .back{display:none}
+  #v-moredetail .panel{border:0;padding:0;background:none;box-shadow:none}
+  #v-moredetail{padding-top:18px}
+  .ptabs{top:62px}
+}
 </style>
 </head>
 <body>
@@ -921,6 +946,24 @@ body.sheet-open{overflow:hidden}
 })();
 </script>
 
+<nav class="tnav" id="tnav" aria-label="Menu">
+  <div class="wrap">
+    <a class="tbrand" href="#home" data-go="home"><span class="dot"></span>Training Block · Ryan</a>
+    <div class="tlinks">
+      <a href="#home" data-go="home">Dashboard</a>
+      <a href="#program" data-go="program">Program</a>
+      <a href="#today" data-go="today">Hari ini</a>
+      <a href="#progress" data-go="progress">Progres</a>
+      <a href="#more/p-race" data-go="more/p-race">Race</a>
+      <a href="#more/p-blocks" data-go="more/p-blocks">Blok</a>
+      <a href="#more/p-chart" data-go="more/p-chart">Volume</a>
+      <a href="#more/p-zones" data-go="more/p-zones">Zona</a>
+      <a href="#more/p-rules" data-go="more/p-rules">Aturan</a>
+      <a href="#more/p-hols" data-go="more/p-hols">Libur</a>
+      <a href="#more" data-go="more">More</a>
+    </div>
+  </div>
+</nav>
 <header class="hero">
   <div class="wrap">
     <div class="eyerow"><div class="eyebrow"><span class="dot"></span>Training Block · Ryan</div>
@@ -986,7 +1029,7 @@ body.sheet-open{overflow:hidden}
   </div>
 </header>
 
-<div class="wrap prog-head"><div class="vhead"><h2>Program</h2><p>Geser kiri/kanan untuk ganti blok · buka minggu, tap sesi untuk detail</p></div></div>
+<div class="wrap prog-head"><div class="vhead"><h2>Program</h2><p><span class="m-only">Geser kiri/kanan untuk ganti blok · buka minggu, tap sesi untuk detail</span><span class="desk-only">Pilih blok, buka minggu, klik sesi untuk detail</span></p></div></div>
 <div class="toolbar" id="toolbar">
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
@@ -1095,7 +1138,7 @@ const UI_EN = {
  "Panduan Zona": "Zone Guide",
  "Setiap menu menyebut jelas: main pakai": "Every session states clearly whether it's run by",
  "atau": "or",
- "Zona": "Zone",
+ "Zona": "Zones",
  "Main pakai": "Run by",
  "Fase A": "Phase A",
  "Fase B": "Phase B",
@@ -1367,7 +1410,11 @@ const UI_EN = {
  "Grafik km per minggu dari Des–Okt": "Weekly km chart from Dec to Oct",
  "Geser kiri/kanan untuk ganti blok · buka minggu, tap sesi untuk detail": "Swipe left/right to change block · open a week, tap a session for details",
  "Pilih kartu di bawah, tab di bar bawah, atau geser kiri/kanan.": "Pick a card below, a tab in the bottom bar, or swipe left/right.",
- "Geser kiri/kanan untuk lihat hari lain": "Swipe left/right to see other days"
+ "Geser kiri/kanan untuk lihat hari lain": "Swipe left/right to see other days",
+ "Blok": "Blocks",
+ "Aturan": "Rules",
+ "Libur": "Holidays",
+ "Pilih blok, buka minggu, klik sesi untuk detail": "Pick a block, open a week, click a session for details"
 };
 const UI_PAT = (UI_EN.__patterns || []).map(([re, to]) => [new RegExp("^" + re + "$"), to]);
 function trText(s){
@@ -1690,11 +1737,11 @@ function selectBlock(id, scroll){
   if (id !== selBlock) { openWeeks.clear(); for (const k in openSess) delete openSess[k]; }
   selBlock = id;
   render();
-  if (scroll) { if (isMobile()) { navigate("program"); window.scrollTo(0, 0); } else document.getElementById("toolbar").scrollIntoView({behavior:"smooth"}); }
+  if (scroll) { navigate("program"); window.scrollTo(0, 0); }
 }
 
 function jump(label){
-  if (isMobile()) navigate("program");
+  navigate("program");
   const w = weeks.find(x => x.label === label);
   if (selBlock !== "all" && selBlock !== w.block) selBlock = w.block;
   openWeeks.clear(); openWeeks.add(label);
@@ -1772,7 +1819,11 @@ const VIEWS = ["home", "program", "today", "progress", "more", "moredetail"];
 let curView = "today", movedPage = null, progTab = "lari";
 const scrollMem = {};
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
-function setNav(k){ bnav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.nav === k)); }
+const DEFAULT_VIEW = () => isMobile() ? "today" : "home";
+function setNav(k, full){
+  bnav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.nav === k));
+  document.querySelectorAll("#tnav .tlinks a").forEach(a => a.classList.toggle("on", a.dataset.go === full || (a.dataset.go === k && !full.includes("/"))  || (k === "progress" && a.dataset.go === "progress")));
+}
 const isoToday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
 const LONGDAY = d => `${DAYS[(d.getDay()+6)%7]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
 
@@ -1781,15 +1832,16 @@ function restorePage(){
   const {el, parent, next} = movedPage; el.classList.remove("show"); parent.insertBefore(el, next); movedPage = null;
 }
 function applyView(hash){
-  let [v, sub] = (hash || "today").split("/");
+  hash = hash || DEFAULT_VIEW();
+  let [v, sub] = hash.split("/");
   if (v === "race") { v = "more"; sub = "p-race"; }
-  if (!VIEWS.includes(v)) v = "today";
+  if (!VIEWS.includes(v)) { v = DEFAULT_VIEW(); sub = undefined; }
   if (v === "progress" && sub) progTab = sub;
   if (v === "more" && sub) v = "moredetail";
   scrollMem[curView] = window.scrollY;
   closeSheet(); restorePage();
   curView = v; document.body.dataset.view = v;
-  setNav(v === "moredetail" ? "more" : v);
+  setNav(v === "moredetail" ? "more" : v, v === "moredetail" ? "more/" + sub : v);
   if (v === "today") { todayOff = 0; renderToday(); }
   if (v === "progress") renderProgress(document.getElementById("v-progress"), true);
   if (v === "more") renderMore();
@@ -1804,7 +1856,7 @@ function applyView(hash){
   window.scrollTo(0, (v === "home" || v === "program") ? (scrollMem[v] || 0) : 0);
 }
 function navigate(v){
-  const cur = (location.hash || "#today").slice(1);
+  const cur = (location.hash || "#" + DEFAULT_VIEW()).slice(1);
   if (cur === v && document.body.dataset.view) { if (v.split("/")[0] === curView || (v.startsWith("more/") && curView === "moredetail")) return; }
   history.pushState(null, "", "#" + v);
   applyView(v);
@@ -2355,8 +2407,8 @@ function bindStrip(root){ root.querySelectorAll(".wd.tap").forEach(b => b.addEve
 const stripWeek = () => cur || weeks.find(w => w.days.filter(d => d.type === "run").length >= 3) || weeks[0];
 function goProgress(tab){
   progTab = tab;
-  if (isMobile()) navigate("progress/" + tab);
-  else { const pn = document.getElementById("p-progress"); if (!pn.classList.contains("show")) togglePanel("p-progress"); else renderProgress(pn, false); pn.scrollIntoView({behavior: "smooth"}); }
+  if (curView === "progress") { renderProgress(document.getElementById("v-progress"), true); history.replaceState(null, "", "#progress/" + tab); }
+  else navigate("progress/" + tab);
 }
 function kpiHTML(){
   const pc = (x, y) => y ? Math.round(x / y * 100) : 0;
@@ -2422,7 +2474,7 @@ function renderDash(){
     <div class="jbar">${segs}<span class="jdot" style="left:${jkPos}%"></span>${pos > 0 && pos < 1 ? `<span class="jmark" style="left:${pos*100}%"></span>` : ""}</div>
     <div class="jlabels">${labels}</div>
     <div class="jcap"><span>${TUNE ? `<b>●</b> ${esc(TUNE.short)} ${fd(TUNE.date)}` : ""}</span><span>🏁 ${esc(MAIN.short)} ${fd(MAIN.date)}</span></div>`;
-  jb.onclick = () => { if (isMobile()) { navigate("program"); window.scrollTo(0, 0); } else document.getElementById("toolbar").scrollIntoView({behavior: "smooth"}); };
+  jb.onclick = () => { navigate("program"); window.scrollTo(0, 0); };
   // minggu ini (strip 7 hari, desktop)
   const wk = stripWeek();
   const wEl = document.getElementById("dWeek");
@@ -2472,7 +2524,14 @@ renderDash(); loadWx();
 
 
 render(); fitLabels();
-if (isMobile()) applyView(location.hash.slice(1) || "today");
+// tombol bahasa/tema: di menu atas (desktop) atau di baris atas beranda (HP)
+(function(){
+  const r = document.querySelector(".eyerow-r"), home = document.querySelector(".hero .eyerow"), top = document.querySelector("#tnav .wrap");
+  const place = () => { const t = isMobile() ? home : top; if (r && t && r.parentNode !== t) t.appendChild(r); };
+  place(); window.matchMedia("(max-width: 900px)").addEventListener("change", () => { place(); applyView(location.hash.slice(1) || DEFAULT_VIEW()); });
+})();
+applyView(location.hash.slice(1) || DEFAULT_VIEW());
+document.querySelectorAll("#tnav [data-go]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); navigate(a.dataset.go); }));
 window.addEventListener("resize", () => { clearTimeout(window.__rt); window.__rt = setTimeout(() => { fitLabels(); hidePop(); if (document.getElementById("p-chart").classList.contains("show")) drawChart(); }, 150); });
 document.fonts && document.fonts.ready.then(fitLabels);
 

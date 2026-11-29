@@ -57,7 +57,7 @@
  "Panduan Zona": "Zone Guide",
  "Setiap menu menyebut jelas: main pakai": "Every session states clearly whether it's run by",
  "atau": "or",
- "Zona": "Zone",
+ "Zona": "Zones",
  "Main pakai": "Run by",
  "Fase A": "Phase A",
  "Fase B": "Phase B",
@@ -329,5 +329,9 @@
  "Grafik km per minggu dari Des–Okt": "Weekly km chart from Dec to Oct",
  "Geser kiri/kanan untuk ganti blok · buka minggu, tap sesi untuk detail": "Swipe left/right to change block · open a week, tap a session for details",
  "Pilih kartu di bawah, tab di bar bawah, atau geser kiri/kanan.": "Pick a card below, a tab in the bottom bar, or swipe left/right.",
- "Geser kiri/kanan untuk lihat hari lain": "Swipe left/right to see other days"
+ "Geser kiri/kanan untuk lihat hari lain": "Swipe left/right to see other days",
+ "Blok": "Blocks",
+ "Aturan": "Rules",
+ "Libur": "Holidays",
+ "Pilih blok, buka minggu, klik sesi untuk detail": "Pick a block, open a week, click a session for details"
 }
