@@ -243,9 +243,11 @@ p1("aerobic",
    sat=longrun("Long Run Steady — Sudirman CFD Vibes", 18, "Steady konstan, rute protokol. Long run 18K pertama fase ini.", LR1_HR, LONG_FUEL))
 p1("aerobic",
    tue=easy("Easy Negative Split", 6.0, "3 km pertama HR 135–140, 3 km kedua HR 142–148."),
-   thu=quality("Interval 5 × 800 m", WU_Q, 5.6, "VO2 ringan, rep 800 m.",
-        ["5 × 800 m @ I (5:05–5:20 /km)", "Recovery: 400 m jog"], CD_Q, PACE_T(I1, "Rep 1 jangan terlalu cepat. HR boleh 175–185.")),
-   sat=longrun("Long Run Steady — Loop Senayan–Kebayoran", 19, "Steady, sedikit variasi elevasi ringan.", LR1_HR, LONG_FUEL))
+   thu=quality("Time Trial 10K (Benchmark)", WU_Q, 10.0, "Tes 10K terkontrol di tengah fase A2. Hasilnya dipakai untuk menyetel pace HM menjelang JAKIM.",
+        ["Km 1–2: 5–10 dtk lebih lambat dari target, jangan meledak", "Km 3–8: tahan ritme rata", "Km 9–10: habiskan"],
+        CD_Q, PACE_T("All-out terkontrol", "Catat waktu & HR rata-rata. Pace HM ≈ pace 10K + 15–20 dtk/km; MP ≈ pace 10K + 40–45 dtk/km."),
+        "Pilih rute datar dan minim lampu merah (atau treadmill 1%)."),
+   sat=longrun("Long Run Steady — Loop Senayan–Kebayoran", 16, "Steady santai, 2 hari setelah time trial. Jangan dikejar.", LR1_HR, LONG_FUEL))
 p1("aerobic",
    tue=easy("Easy + Strides (Cutback)", 4.0, "Easy pendek + strides.", ["3,4 km easy", "6 × 100 m strides"]),
    thu=quality("Drills & Strides Session", W(1.0, "Jog pelan HR ≤ 135."), 5.0, "Teknik lari: drills + strides, kaki tetap segar.",
