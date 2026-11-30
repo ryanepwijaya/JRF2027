@@ -1461,6 +1461,27 @@ html[data-theme] body .vbtn.vbtn{background:var(--s3);color:var(--ink)}
 .rall{display:block;width:100%;margin-top:6px;min-height:44px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:13px;font-weight:800;color:var(--brand-text);text-align:left;padding:10px 4px 0;cursor:pointer}
 .hsplit > div{min-width:38px}
 
+
+/* Progres: tab di atas (sticky) + kartu Sync besar */
+.ptabs{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:20;margin:4px 0 12px;background:color-mix(in srgb,var(--s3) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+@media (min-width:901px){ .ptabs{top:78px} }
+body[data-view="progress"] #v-progress{padding-bottom:24px}
+.sync.sync-big{display:grid;grid-template-columns:1fr;gap:14px;padding:18px;margin:0 0 14px;position:relative;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+.sync.sync-big::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.sync-top{display:flex;align-items:center;gap:14px}
+.sync-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--brand-text)}
+.sync-ic svg{width:24px;height:24px}
+.sync-t{font-size:17px;font-weight:800;line-height:1.2}
+.sync-d{font-size:13px;color:var(--ink2);margin-top:2px}
+.sync-d b{color:var(--ink)}
+.sync.sync-big .sync-btn{width:100%;justify-content:center;min-height:56px;font-size:16px;border-radius:16px;gap:10px}
+.sync.sync-big .sync-btn svg{width:20px;height:20px}
+.sync.sync-big .sync-st{min-width:0;font-size:12.5px;color:var(--ink3);text-align:center}
+@media (min-width:901px){
+  .sync.sync-big{grid-template-columns:1fr auto;align-items:center}
+  .sync.sync-big .sync-btn{width:auto;padding:0 28px}
+  .sync.sync-big .sync-st{grid-column:1 / -1;text-align:left}
+}
 /* V2-END */
 </style>
 </head>
@@ -2667,7 +2688,9 @@ function syncBar(){
     const hm = new Date(st.t).toLocaleTimeString(LANG === "en" ? "en-GB" : "id-ID", {hour: "2-digit", minute: "2-digit"});
     msg = `⏳ ${L("Sinkron diminta pukul", "Sync requested at")} ${hm}. ${L("Data muncul ±3–5 menit; buka ulang halaman nanti.", "Data appears in ~3–5 min; reopen the page later.")}${st.url ? ` <a href="${esc(st.url)}" target="_blank" rel="noopener">${L("Lihat proses", "View run")} ›</a>` : ""}`;
   }
-  return `<div class="sync"><button class="sync-btn" type="button" data-sync>${syncIcon}${L("Sinkronkan", "Sync")}</button><div class="sync-st">${msg}</div></div>`;
+  const upd = DATA.actuals && DATA.actuals.updated;
+  return `<div class="sync sync-big"><div class="sync-top"><span class="sync-ic">${syncIcon}</span><div class="sync-tx"><div class="sync-t">Strava & Coros</div><div class="sync-d">${upd ? `${L("Data terakhir", "Latest data")}: <b>${fd(upd, true)}</b>` : L("Belum ada data", "No data yet")}</div></div></div>
+    <button class="sync-btn" type="button" data-sync>${syncIcon}${L("Sinkronkan sekarang", "Sync now")}</button><div class="sync-st">${msg}</div></div>`;
 }
 function openPin(){
   if (document.querySelector(".pin-ov")) return;
@@ -2795,8 +2818,9 @@ function renderProgress(el, page){
   if (!PTABS.some(t => t[0] === progTab)) progTab = "lari";
   const upd = DATA.actuals && DATA.actuals.updated;
   const sub = upd ? `Data Coros/Strava s.d. ${fd(upd, true)}` : L("Realisasi dari Coros/Strava", "Actuals from Coros/Strava");
-  let html = page ? `<div class="vhead"><h2>Progres</h2><p>${sub}</p></div>${syncBar()}` : `<h3>Progres</h3><p class="ph-sub">${sub}</p>${syncBar()}`;
-  html += `<div class="ptabs${page ? " pt-bottom" : ""}">${PTABS.map(([id, lb]) => `<button data-ptab="${id}" class="${id === progTab ? "on" : ""}">${L(lb[0], lb[1])}</button>`).join("")}</div>`;
+  let html = page ? `<div class="vhead"><h2>Progres</h2><p>${sub}</p></div>` : `<h3>Progres</h3><p class="ph-sub">${sub}</p>`;
+  html += `<div class="ptabs">${PTABS.map(([id, lb]) => `<button data-ptab="${id}" class="${id === progTab ? "on" : ""}">${L(lb[0], lb[1])}</button>`).join("")}</div>`;
+  html += syncBar();
   const done = weeks.filter(w => w.days.some(d => hasData(d.date)));
   const noData = !upd || !done.length;
   const empty = (ic, t) => `<div class="pg-empty"><div class="big">${ic}</div><h4>Log dimulai 1 Desember 2026</h4><p>${t}</p></div>`;
