@@ -1540,6 +1540,13 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
   .rh-cmp td.t{word-break:break-word}
 }
 .rh-verdict{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.bm-list .bm-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;padding:12px 0}
+.bm-list .rdate{background:color-mix(in srgb,var(--bc) 14%,var(--soft))}
+.bm-list .bt{font-size:15px;font-weight:800;line-height:1.25}
+.bm-list .bd{font-size:12px;color:var(--ink3);margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.bm-tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:color-mix(in srgb,var(--bc) 16%,transparent);color:color-mix(in srgb,var(--bc) 70%,var(--ink))}
+.bm-cd{font-family:var(--disp);font-size:26px;font-weight:800;line-height:.9;display:block;text-align:right}
+.bm-cd small{display:block;font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-top:2px}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -2781,8 +2788,19 @@ function renderProgress(el, page){
   if (progTab === "bench") {
     const bms = [];
     weeks.forEach(w => w.days.forEach(d => { const s = d.session; if (s && d.type === "run" && (s.kind === "race" || /Time Trial|Dress Rehearsal/i.test(s.title))) bms.push({w, d, s}); }));
-    html += `<div class="pg-card">${bms.map(({w, d, s}) => { const a = actualOn(d.date);
-      return `<div class="bm-row"><div><div class="bt">${esc(s.title.replace(/^🏁\s*/, ""))}</div><div class="bd">${fd(d.date, true)}${WSUF(w)}</div></div><div class="br">${a ? bmResult(a, s) : `<span class="st wait">${pd(d.date) < today ? "–" : "Belum"}</span>`}</div></div>`; }).join("")}</div>`;
+    const bmName = s => {
+      const t = s.title.replace(/^[^A-Za-z0-9]+/, "").replace(/^RACE( DAY)?:\s*/i, "").trim();
+      const dm = t.match(/\b(HM|\d+K)\b/i), dist = dm ? dm[1].toUpperCase() : "";
+      if (/Time Trial/i.test(t)) return {n: `Time Trial ${dist === "HM" ? "Half Marathon" : dist}`, tag: "Benchmark", c: "var(--qual)"};
+      if (/Dress Rehearsal/i.test(t)) return {n: `Dress Rehearsal ${dist}`, tag: "Long run", c: "var(--long)"};
+      const [nm, rest = ""] = t.split(/\s+—\s+/);
+      const tune = /tune-up/i.test(rest);
+      return {n: nm, sub: rest.replace(/\s*\(.*?\)\s*/g, ""), tag: tune ? "Tune-up" : L("Race utama", "Race A"), c: tune ? "var(--race)" : "var(--accent)"};
+    };
+    html += `<div class="pg-card bm-list">${bms.map(({w, d, s}) => { const a = actualOn(d.date), b = bmName(s), dd = pd(d.date), left = Math.round((dd - today) / 86400000);
+      return `<div class="bm-row" style="--bc:${b.c}"><span class="rdate"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]}</span></span>
+        <div class="bm-m"><div class="bt">${esc(b.n)}</div><div class="bd"><span class="bm-tag">${b.tag}</span>${b.sub ? esc(b.sub) + " · " : ""}${fmt(s.km)} km${WSUF(w)}</div></div>
+        <div class="br">${a ? bmResult(a, s) : left >= 0 ? `<span class="bm-cd">${left}<small>${L("hari", "days")}</small></span>` : `<span class="st wait">–</span>`}</div></div>`; }).join("")}</div>`;
   }
 
   el.innerHTML = html;
