@@ -872,11 +872,11 @@ body[data-view="program"] .toolbar{margin-top:0}
 @media (max-width: 900px){
   .ptabs.pt-bottom{position:fixed;top:auto;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));margin:0;z-index:70;background:var(--paper);box-shadow:0 6px 24px rgba(0,0,0,.18)}
   body[data-view="progress"] #v-progress{padding-bottom:84px}
-  body[data-view="program"] .toolbar{position:fixed;top:auto;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:70;border:1px solid var(--line);border-radius:16px;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.18);overflow:hidden}
+  /* tab tahap: menempel di atas saat scroll (dulu melayang di bawah) */
+  body[data-view="program"] .toolbar{position:sticky;top:calc(8px + env(safe-area-inset-top));bottom:auto;z-index:40;border:1px solid var(--line);border-radius:16px;margin:2px 16px 0;box-shadow:0 6px 24px rgba(0,0,0,.18);overflow:hidden}
   body[data-view="program"] .toolbar .wrap{padding-left:8px;padding-right:8px}
   body[data-view="program"] .toolbar .wrap{padding-top:8px;padding-bottom:8px;flex-wrap:nowrap}
   body[data-view="program"] #goNow{display:none!important}
-  body[data-view="program"] #weeks{padding-bottom:84px}
 }
 
 /* ===== Komposisi tubuh ===== */
