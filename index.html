@@ -1488,6 +1488,53 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .hplate circle,.hplate path{fill:none;stroke:var(--kc);stroke-width:2.5}
 .hplate circle:first-child{stroke-width:6}
 .hplate .hole{fill:var(--kc);stroke:none}
+
+/* ===== Races v2 polish ===== */
+.rd-chart .ln{stroke-width:2.2}
+.rd-chart .ln.raw{stroke-width:1;opacity:.22}
+.sp-list{display:grid;grid-template-columns:1fr;gap:2px 28px}
+@media (min-width:901px){ .sp-list{grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(var(--rows),auto);grid-auto-flow:column} .sp-h{grid-row:1} .sp-h2{grid-column:2} }
+@media (max-width:900px){ .sp.sp-h2{display:none} }
+.sp{display:grid;grid-template-columns:30px minmax(0,1fr) 46px 34px 40px;gap:10px;align-items:center;min-height:26px;font-size:12.5px}
+.sp .sk{font-family:var(--mono);font-weight:700;color:var(--ink3);text-align:right}
+.sp .sb{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.sp .sb i{display:block;height:100%;border-radius:5px}
+.sp .spc{font-family:var(--mono);font-weight:700;text-align:right}
+.sp .shr{font-family:var(--mono);color:var(--ink2);text-align:right}
+.sp .swk{font-family:var(--mono);font-size:11px;color:var(--gold-text);text-align:right}
+.sp.fast .spc{color:var(--ok)} .sp.slow .spc{color:var(--race)}
+.sp-h{min-height:22px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);border-bottom:1px solid var(--line);margin-bottom:4px}
+.sp-h span{font-family:var(--font) !important;color:var(--ink3) !important}
+.rd-more{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.rd-more summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--brand-text);min-height:32px;display:flex;align-items:center}
+.rd-more .rd-split-wrap{max-height:none;overflow-x:auto;margin-top:8px}
+.rd-s5{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(112px,1fr)) !important;gap:8px}
+.rd-best{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rd-tag b{font-weight:800}
+.rd-lessons.clamp li.long{cursor:pointer;position:relative;padding-right:28px}
+.rd-lessons.clamp li.long .lt{display:block;max-height:4.4em;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.rd-lessons.clamp li.long::after{content:"＋";position:absolute;right:10px;bottom:6px;font-size:13px;font-weight:800;color:var(--brand-text)}
+.rd-lessons.clamp li.long.open .lt{max-height:none;-webkit-mask-image:none;mask-image:none}
+.rd-lessons.clamp li.long.open::after{content:"－"}
+.ar-vol{min-width:640px}
+.rd-grid > *{min-width:0}
+.rh-scroll{max-width:100%}
+.ar-n{font-style:normal;color:var(--pc,var(--rc))}
+.ar-wk{border:0;box-shadow:inset 0 0 0 1px var(--line)}
+.ar-wk.open{box-shadow:inset 0 0 0 1.5px var(--pc,var(--line)),var(--shadow)}
+.ar-day{border-left:0;padding:12px;overflow:hidden}
+.ar-day::before{content:"";position:absolute;left:12px;right:12px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--tc)}
+.lr-tbl{width:100%;min-width:0 !important}
+@media (max-width:900px){
+  .lr-tbl th:nth-child(2),.lr-tbl td:nth-child(2),.lr-tbl th:nth-child(6),.lr-tbl td:nth-child(6){display:none}
+  .lr-tbl th,.lr-tbl td{padding:8px 4px;font-size:11px;white-space:normal}
+  .lr-tbl .ar-st{font-size:9.5px;padding:2px 5px}
+  .rh-cmp{table-layout:fixed}
+  .rh-cmp tbody th{white-space:normal;width:30%}
+  table.rh-cmp td.n{white-space:normal;word-break:break-word;font-size:12px}
+  .rh-cmp td.t{word-break:break-word}
+}
+.rh-verdict{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -3174,8 +3221,8 @@ function renderRaceDetail(el, slug){
       <div class="rd-big"><div class="rd-time">${fmtDur(st.elapsed)}<small>${L("Waktu jam (Coros)", "Watch time (Coros)")}</small></div></div>
       <div class="rd-stats">${stat(L("Jarak", "Distance"), fmt(st.dist), "km")}${stat("Pace", pc(st.pace), "/km")}${stat("HR", st.hr, "/ " + st.hrmax)}
         ${stat(L("Elevasi", "Elevation"), "+" + st.up, "m")}${stat("Cadence", st.cad, "spm")}${stat(L("Power", "Power"), st.w, "W")}</div>
-      <div class="rd-tags">${r.target ? `<span class="rd-tag">🎯 ${L("Target", "Target")} <b>${esc(r.target)}</b></span>` : ""}${r.verdict ? `<span class="rd-tag">${esc(r.verdict)}</span>` : ""}
-        <span class="rd-tag">👟 <b>${esc(r.shoe)}</b></span>${r.coros ? `<span class="rd-tag">Training Load <b>${r.coros.tl}</b> · Aerobic TE <b>${r.coros.ate}</b></span>` : ""}</div>
+      <div class="rd-tags">${r.target ? `<span class="rd-tag">${L("Target", "Target")} <b>${esc(r.target)}</b></span>` : ""}${r.verdict ? `<span class="rd-tag">${esc(r.verdict)}</span>` : ""}
+        <span class="rd-tag">${L("Sepatu", "Shoes")} <b>${esc(r.shoe)}</b></span>${r.coros ? `<span class="rd-tag">Training Load <b>${r.coros.tl}</b> · Aerobic TE <b>${r.coros.ate}</b></span>` : ""}</div>
     </section>
     <div class="rd-grid" style="--rc:${col}" id="rdBody"><div class="rd-card c12 rd-load">${L("Memuat split & grafik…", "Loading splits & charts…")}</div></div>`;
   el.querySelector("[data-back]").addEventListener("click", () => { if (history.length > 1 && /#races\//.test(location.hash)) history.back(); else navigate("races"); });
@@ -3236,21 +3283,31 @@ function fillRaceBody(r, d){
       <td class="pc" style="--bc:${pcol(x.pace)}"><span class="bar" style="width:${w == null ? 0 : 30 + w * 50}px"></span><span>${pc(x.pace)}</span></td>
       <td>${x.hr}<span style="color:var(--ink3)"> / ${x.hrmax}</span></td><td>${x.cad}</td><td>${x.w}</td><td>+${x.up} / −${x.dn}</td>
       <td>${x.walk ? `<span class="wk" style="width:${Math.max(3, x.walk / maxWalk * 40)}px"></span>${fmtDur(x.walk)}` : "–"}</td></tr>`; }).join("");
-  const splits = `<div class="rd-split-wrap"><table class="rd-split"><thead><tr><th>Km</th><th>Pace</th><th>HR / max</th><th>Cad</th><th>W</th><th>${L("Elev", "Elev")} m</th><th>${L("Jalan", "Walk")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const spRows = d.splits.map((x, i) => { const w = x.km < 0.99 ? 0.4 : 0.35 + 0.65 * (slow - x.pace) / ((slow - fast) || 1);
+    return `<div class="sp${x.pace === fast && x.km >= 0.99 ? " fast" : x.pace === slow && x.km >= 0.99 ? " slow" : ""}"><span class="sk">${x.km < 0.99 ? fmt(x.km) : i + 1}</span><span class="sb"><i style="width:${(w * 100).toFixed(0)}%;background:${pcol(x.pace)}"></i></span><span class="spc">${pc(x.pace)}</span><span class="shr">${x.hr}</span><span class="swk">${x.walk ? fmtDur(x.walk) : ""}</span></div>`; }).join("");
+  const spHead = `<div class="sp sp-h"><span class="sk">Km</span><span></span><span class="spc">Pace</span><span class="shr">HR</span><span class="swk">${L("Jalan", "Walk")}</span></div>`;
+  const splitsTbl = `<div class="rd-split-wrap"><table class="rd-split"><thead><tr><th>Km</th><th>Pace</th><th>HR / max</th><th>Cad</th><th>W</th><th>${L("Elev", "Elev")} m</th><th>${L("Jalan", "Walk")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const splits = `<div class="sp-list" style="--rows:${Math.ceil(d.splits.length / 2)}">${spHead}${spHead.replace('class="sp sp-h"', 'class="sp sp-h sp-h2"')}${spRows}</div>
+    <details class="rd-more"><summary>${L("Tabel lengkap: cadence, power, elevasi", "Full table: cadence, power, elevation")}</summary>${splitsTbl}</details>`;
   b.innerHTML = `
     <div class="rd-card c12"><h4>${L("Pace, HR & elevasi", "Pace, HR & elevation")} <span>${L("geser/arahkan untuk detail", "hover or drag for detail")}</span></h4><div class="rd-chart" id="rdChart"></div></div>
     <div class="rd-card c7"><h4>${L("Rute", "Route")} <span>${L("warna = pace per km", "colour = pace per km")}</span></h4>${map}</div>
-    <div class="rd-card c5"><h4>${L("Paruh pertama vs kedua", "First vs second half")}</h4>${halves}</div>
-    <div class="rd-card c8"><h4>${L("Split per km", "Splits per km")} <span>${L("hijau tercepat · merah terlambat", "green fastest · red slowest")}</span></h4>${splits}</div>
-    <div class="rd-card c4"><h4>${L("Zona HR", "HR zones")}</h4>${zones}<h4 style="margin-top:18px">${L("Best effort di race ini", "Best efforts in this race")}</h4>${best}</div>
-    <div class="rd-card c12"><h4>${L("Split per 5 km", "5 km splits")} <span>${L("pace rata-rata · HR · waktu kumulatif", "avg pace · HR · cumulative time")}</span></h4>${s5}</div>
+    <div class="rd-card c5"><h4>${L("Paruh pertama vs kedua", "First vs second half")}</h4>${halves}<h4 style="margin-top:20px">${L("Zona HR", "HR zones")}</h4>${zones}</div>
+    <div class="rd-card c12"><h4>${L("Split per km", "Splits per km")} <span>${L("batang lebih panjang = lebih cepat", "longer bar = faster")}</span></h4>${splits}</div>
+    <div class="rd-card c8"><h4>${L("Split per 5 km", "5 km splits")} <span>${L("pace · HR · waktu kumulatif", "pace · HR · cumulative")}</span></h4>${s5}</div>
+    <div class="rd-card c4"><h4>${L("Best effort di race ini", "Best efforts in this race")}</h4>${best}</div>
     ${r.lessons && r.lessons.length ? `<div class="rd-card c12"><h4>${L("Catatan & pelajaran", "Notes & lessons")}</h4><ol class="rd-lessons">${r.lessons.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : ""}`;
   raceChart(document.getElementById("rdChart"), d.series, st);
   clearTimeout(window.__rcT); window.onresize = () => { clearTimeout(window.__rcT); window.__rcT = setTimeout(() => { const h = document.getElementById("rdChart"); if (h && curView === "races") raceChart(h, d.series, st); }, 200); };
   animIn(b);
 }
 function raceChart(host, S, st){
-  const W = Math.max(340, Math.round(host.clientWidth || 1000)), padL = 44, padR = 12, panel = [[L("PACE /km", "PACE /km"), 150], ["HR bpm", 120], [L("ELEVASI m", "ELEVATION m"), 80]], gap = 22;
+  const W = Math.max(340, Math.round(host.clientWidth || 1000)), padL = 44, padR = 12, panel = [[L("PACE /km", "PACE /km"), 120], ["HR bpm", 96], [L("ELEVASI m", "ELEVATION m"), 56]], gap = 22;
+  const sm = (arr, k) => { const n = arr.length, o = new Array(n); let acc = 0, cnt = 0; const q = [];
+    for (let i = 0; i < n; i++) { const v = arr[i]; if (v) { acc += v; cnt++; } q.push(v);
+      if (q.length > k) { const u = q.shift(); if (u) { acc -= u; cnt--; } } o[i] = cnt ? acc / cnt : v; } return o.map((v, i) => o[Math.min(n - 1, i + (k >> 1))]); };
+  const win = Math.max(5, Math.round(S.length / Math.max(24, W / 12)));
+  const pS = sm(S.map(s => s[3] && s[3] < 1500 ? s[3] : 0), win), hS = sm(S.map(s => s[2]), Math.max(3, win >> 1));
   const H = panel.reduce((s, p) => s + p[1] + gap, 0) + 18;
   const maxD = S[S.length - 1][0], X = dd => padL + dd / maxD * (W - padL - padR);
   const pacesAll = S.map(s => s[3]).filter(p => p && p < 1500).sort((a, c) => a - c);
@@ -3265,23 +3322,25 @@ function raceChart(host, S, st){
   let top = 14; tops.push(top);
   out += `<text class="lbl" x="${padL}" y="${top - 4}">${panel[0][0]}</text>` + grid(top, panel[0][1], pMin, pMax, pMax - pMin > 240 ? 60 : 30, v => pc(v), true);
   const tP = top, pY = p => tP + (Math.min(Math.max(p, pMin), pMax) - pMin) / (pMax - pMin) * panel[0][1];
-  out += `<path class="ln" stroke="var(--accent)" d="${S.filter(s => s[3]).map((s, i) => (i ? "L" : "M") + X(s[0]).toFixed(1) + " " + pY(s[3]).toFixed(1)).join("")}"/>`;
-  out += `<line class="gl" style="stroke:var(--accent);stroke-dasharray:4 4;opacity:.6" x1="${padL}" x2="${W - padR}" y1="${pY(st.pace).toFixed(1)}" y2="${pY(st.pace).toFixed(1)}"/>`;
+  out += `<path class="ln raw" stroke="var(--long)" d="${S.filter(s => s[3]).map((s, i) => (i ? "L" : "M") + X(s[0]).toFixed(1) + " " + pY(s[3]).toFixed(1)).join("")}"/>`;
+  out += `<path class="ln" stroke="var(--long)" d="${S.map((s, i) => (i ? "L" : "M") + X(s[0]).toFixed(1) + " " + pY(pS[i] || st.pace).toFixed(1)).join("")}"/>`;
+  out += `<line class="gl" style="stroke:var(--long);stroke-dasharray:4 4;opacity:.6" x1="${padL}" x2="${W - padR}" y1="${pY(st.pace).toFixed(1)}" y2="${pY(st.pace).toFixed(1)}"/>`;
   // HR + pita zona
   top += panel[0][1] + gap + 8; tops.push(top);
   const tH = top, hY = v => tH + (1 - (Math.min(Math.max(v, hMin), hMax) - hMin) / (hMax - hMin)) * panel[1][1];
   [[171, 185, "var(--qual)"], [186, 240, "var(--race)"]].forEach(([a, c, k]) => { const y1 = hY(Math.min(c, hMax)), y2 = hY(Math.max(a, hMin)); if (y2 > y1) out += `<rect x="${padL}" width="${W - padL - padR}" y="${y1.toFixed(1)}" height="${(y2 - y1).toFixed(1)}" fill="${k}" opacity=".08"/>`; });
   out += `<text class="lbl" x="${padL}" y="${top - 4}">${panel[1][0]}</text>` + grid(top, panel[1][1], hMin, hMax, 10, v => v);
-  out += `<path class="ln" stroke="var(--race)" d="${S.map((s, i) => (i ? "L" : "M") + X(s[0]).toFixed(1) + " " + hY(s[2]).toFixed(1)).join("")}"/>`;
+  out += `<path class="ln raw" stroke="var(--race)" d="${S.map((s, i) => (i ? "L" : "M") + X(s[0]).toFixed(1) + " " + hY(s[2]).toFixed(1)).join("")}"/>`;
+  out += `<path class="ln" stroke="var(--race)" d="${S.map((s, i) => (i ? "L" : "M") + X(s[0]).toFixed(1) + " " + hY(hS[i]).toFixed(1)).join("")}"/>`;
   // elevasi
   top += panel[1][1] + gap + 8; tops.push(top);
   const tA = top, aY = v => tA + (1 - (v - aMin) / ((aMax - aMin) || 1)) * panel[2][1];
   out += `<text class="lbl" x="${padL}" y="${top - 4}">${panel[2][0]}</text>` + grid(top, panel[2][1], aMin, aMax, Math.max(10, Math.round((aMax - aMin) / 20) * 10), v => v);
   const ap = S.map((s, i) => (i ? "L" : "M") + X(s[0]).toFixed(1) + " " + aY(s[4]).toFixed(1)).join("");
-  out += `<path d="${ap}L${X(maxD)} ${top + panel[2][1]}L${padL} ${top + panel[2][1]}Z" fill="var(--long)" opacity=".16"/><path class="ln" stroke="var(--long)" d="${ap}"/>`;
+  out += `<path d="${ap}L${X(maxD)} ${top + panel[2][1]}L${padL} ${top + panel[2][1]}Z" fill="var(--ink3)" opacity=".16"/><path class="ln" stroke="var(--ink3)" d="${ap}"/>`;
   const bottom = top + panel[2][1];
   for (let k = 0; k <= maxD; k += (maxD > 30 ? 5 : 2)) out += `<text class="ax" x="${X(k).toFixed(1)}" y="${bottom + 14}" text-anchor="middle">${k}</text>`;
-  out += `<g id="rdX" style="display:none"><line class="xh" x1="0" x2="0" y1="10" y2="${bottom}"/><circle class="dot" r="4" fill="var(--accent)"/><circle class="dot" r="4" fill="var(--race)"/><circle class="dot" r="4" fill="var(--long)"/></g>`;
+  out += `<g id="rdX" style="display:none"><line class="xh" x1="0" x2="0" y1="10" y2="${bottom}"/><circle class="dot" r="4" fill="var(--long)"/><circle class="dot" r="4" fill="var(--race)"/><circle class="dot" r="4" fill="var(--ink3)"/></g>`;
   host.innerHTML = `<svg viewBox="0 0 ${W} ${bottom + 20}" role="img" aria-label="${L("Grafik pace, HR dan elevasi sepanjang race", "Pace, HR and elevation across the race")}">${out}</svg><div class="rd-tip"></div>`;
   const svg = host.querySelector("svg"), g = host.querySelector("#rdX"), tip = host.querySelector(".rd-tip"), cs = g.querySelectorAll("circle");
   const move = ev => {
@@ -3330,13 +3389,13 @@ function fillArchive(el, s, a){
       <rect x="${(x + cw * .14).toFixed(1)}" y="${(180 - ph).toFixed(1)}" width="${(cw * .72).toFixed(1)}" height="${ph.toFixed(1)}" rx="4" fill="none" stroke="var(--ink3)" stroke-dasharray="3 3"/>
       <rect x="${(x + cw * .24).toFixed(1)}" y="${(180 - rh).toFixed(1)}" width="${(cw * .52).toFixed(1)}" height="${Math.max(rh, 0).toFixed(1)}" rx="4" fill="${phc(w.phase)}"/>
       <text class="ax" x="${(x + cw / 2).toFixed(1)}" y="196" text-anchor="middle">${w.n}</text></g>`; });
-  const vol = `<div class="rd-chart"><svg viewBox="-30 0 1040 205" role="img" aria-label="${L("Volume mingguan plan vs realisasi", "Weekly volume plan vs actual")}">${bars}</svg></div>
+  const vol = `<div class="rh-scroll"><div class="rd-chart ar-vol"><svg viewBox="-30 0 1040 205" role="img" aria-label="${L("Volume mingguan plan vs realisasi", "Weekly volume plan vs actual")}">${bars}</svg></div></div>
     <div class="rd-leg"><span><i style="background:none;border:1px dashed var(--ink3);height:8px"></i>Plan</span>${phases.map(p => `<span><i style="background:${phc(p)}"></i>${esc(p)}</span>`).join("")}</div>`;
   // long run
-  const lr = `<div class="rh-scroll"><table class="rd-split" style="min-width:520px"><thead><tr><th>Wk</th><th>${L("Tanggal", "Date")}</th><th>Plan</th><th>${L("Realisasi", "Actual")}</th><th>Pace</th><th>HR</th><th>Status</th></tr></thead><tbody>` +
+  const lr = `<div><table class="rd-split lr-tbl"><thead><tr><th>Wk</th><th>${L("Tanggal", "Date")}</th><th>Plan</th><th>${L("Realisasi", "Actual")}</th><th>Pace</th><th>HR</th><th>Status</th></tr></thead><tbody>` +
     a.longruns.map(r => `<tr><td>${r.Wk}</td><td>${esc(r.Tanggal)}</td><td>${esc(r.Plan)}</td><td>${esc(r.Realisasi)}</td><td>${esc(r.Pace)}</td><td>${esc(r.HR)}</td><td>${stChip(r.Status)}</td></tr>`).join("") + `</tbody></table></div>`;
   // minggu
-  const weeks = W.map(w => `<div class="ar-wk" data-wk="${w.n}"><button class="ar-wh"><span class="ar-n">W${w.n}</span><span class="ar-t"><b>${esc(w.phase)}</b><span>${esc(w.range || "")}</span></span>
+  const weeks = W.map(w => `<div class="ar-wk" data-wk="${w.n}" style="--pc:${phc(w.phase)}"><button class="ar-wh"><span class="ar-n">W${w.n}</span><span class="ar-t"><b>${esc(w.phase)}</b><span>${esc(w.range || "")}</span></span>
       <span class="ar-km"><b>${w.real_km ?? "–"}</b><span>/ ${esc(w.plan_txt || "–")} km</span></span><span class="ar-ct">${L("Lari", "Runs")} ${esc(w.runs || "–")} · Gym ${esc(w.gym || "–")}</span><span class="bchev">▾</span></button>
       <div class="ar-wb">${w.note ? `<p class="ar-note">${mdb(w.note)}</p>` : ""}<div class="ar-days">${w.days.map(dayCard).join("")}</div></div></div>`).join("");
   el.innerHTML = `<button class="rd-back" data-back>‹ Races</button>
@@ -3352,8 +3411,8 @@ function fillArchive(el, s, a){
     ${LANG === "en" ? `<p class="ar-lang">Archive notes are in Indonesian, as written during the block.</p>` : ""}
     <div class="rd-grid" style="--rc:${s.color}">
       <div class="rd-card c12"><h4>${L("Volume mingguan", "Weekly volume")} <span>${L("garis putus = plan · batang = realisasi", "dashed = plan · bar = actual")}</span></h4>${vol}</div>
-      <div class="rd-card c7"><h4>${L("Hasil utama", "Key results")}</h4><ol class="rd-lessons">${a.highlights.map(x => `<li>${mdb(x)}</li>`).join("")}</ol></div>
-      <div class="rd-card c5"><h4>${L("Pola yang terlihat", "Patterns in the data")}</h4><ol class="rd-lessons">${a.patterns.map(x => `<li>${mdb(x)}</li>`).join("")}</ol></div>
+      <div class="rd-card c7"><h4>${L("Hasil utama", "Key results")} <span>${L("ketuk untuk baca lengkap", "tap to read in full")}</span></h4><ol class="rd-lessons clamp">${a.highlights.map(x => `<li class="${x.length > 170 ? "long" : ""}"><span class="lt">${mdb(x)}</span></li>`).join("")}</ol></div>
+      <div class="rd-card c5"><h4>${L("Pola yang terlihat", "Patterns in the data")} <span>${L("ketuk untuk baca lengkap", "tap to read in full")}</span></h4><ol class="rd-lessons clamp">${a.patterns.map(x => `<li class="${x.length > 170 ? "long" : ""}"><span class="lt">${mdb(x)}</span></li>`).join("")}</ol></div>
       <div class="rd-card c12"><h4>${L("Long run: plan vs realisasi", "Long runs: plan vs actual")}</h4>${lr}</div>
       <div class="rd-card c12"><h4>${L("20 minggu, sesi per sesi", "20 weeks, session by session")} <span>${L("ketuk minggu untuk membuka", "tap a week to open")}</span></h4><div class="ar-wks">${weeks}</div></div>
       <div class="rd-card c12"><details class="ar-src"><summary>${L("Catatan sumber data & keterbatasan", "Data sources & limitations")}</summary><ul>${a.sources.map(x => `<li>${mdb(x)}</li>`).join("")}</ul></details></div>
@@ -3361,6 +3420,7 @@ function fillArchive(el, s, a){
   el.querySelector("[data-back]").addEventListener("click", () => navigate("races"));
   el.querySelectorAll("[data-race]").forEach(b => b.addEventListener("click", () => navigate("races/" + b.dataset.race)));
   el.querySelectorAll(".ar-wh").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+  el.querySelectorAll(".rd-lessons.clamp li.long").forEach(li => li.addEventListener("click", () => li.classList.toggle("open")));
   animIn(el);
 }
 function stChip(st){ const [c, t] = ASTAT[st] || [ "var(--ink3)", st ]; return `<span class="ar-st" style="--sc:${c}">${t}</span>`; }
