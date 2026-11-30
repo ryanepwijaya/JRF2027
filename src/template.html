@@ -1941,7 +1941,7 @@ const openSess = {};
 // ---------- RINGKASAN PROGRAM (di Penjelasan Blok) ----------
 document.getElementById("blkSum").innerHTML = `<div class="pg-grid" style="margin-bottom:10px">${[
   {k:"Total program", v: fmt(sumP(1)+sumP(2)), u:"km", s: weeks.length+" minggu · "+blockOrder.length+" blok"},
-  {k:"Fase A · Diet & Base", v: fmt(sumP(1)), u:"km", s:"Blok 0–2 · 1 Des – 6 Jun · 3 lari/mgg"},
+  {k:"Fase A · Diet & Base", v: fmt(sumP(1)), u:"km", s:"Blok 0–2 · 1 Des – 6 Jun · 3–4 lari/mgg"},
   {k:"Fase B · Blok Intensif", v: fmt(sumP(2)), u:"km", s:"Blok 3–6 · 7 Jun – 24 Okt · 4 lari/mgg"},
   {k:"Minggu terberat · LR terjauh", v: fmt(peak.total), u:"km", s: peak.label + " · long run terjauh " + fmt(longest.km) + " km"},
 ].map(x => `<div class="pg-card"><div class="k">${x.k}</div><div class="v">${x.v}<small> ${x.u}</small></div><div class="s">${x.s}</div></div>`).join("")}</div>

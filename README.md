@@ -7,7 +7,7 @@ Live: https://ryan-training-block.vercel.app (link lama jrf-fm-2027.vercel.app t
 Target finish ≤ 4:30 (COT 5 jam, cadangan 30 menit untuk sholat, WS & darurat).
 
 - **Blok 0 · Base Awal** — 1 – 27 Des 2026 (ritme normal: easy, quality, long run 12 → 14 km)
-- **Fase 1 · Diet & Base** — 28 Des 2026 – 6 Jun 2027 (lari Sel/Rab/Sab, Minggu off; Senin & Kamis puasa = gym)
+- **Fase 1 · Diet & Base** — 28 Des 2026 – 6 Jun 2027 (lari Sel/Rab/Sab, Blok 2 tambah easy Minggu; Senin & Kamis puasa = gym)
 - **Fase 2 · Blok Intensif 20 minggu** — 7 Jun – 24 Okt 2027 (lari Sel/Rab/Sab/Min)
 - 6 blok: Base & Diet → Aerobic Rebuild → Base Building → Build → Peak → Taper & Race
 - Libur nasional & cuti bersama 2027 (SKB 3 Menteri) dikosongkan; Ramadhan ± 8 Feb – 9 Mar = deload
