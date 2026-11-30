@@ -1189,8 +1189,6 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .d-next .dx{margin:10px 4px 0;font-size:13px;color:var(--ink2);border:0;padding:0}
 
 /* gym detail = kartu terang biasa */
-.det.k-gym{border:1px solid var(--line);background:var(--paper);border-radius:var(--rad);box-shadow:var(--shadow)}
-.det.k-gym .det-h{background:color-mix(in srgb,var(--kc) 10%,var(--paper))}
 .det-h .tot{font-size:30px;font-weight:800}
 
 /* ---------- badge HR / PACE / FEEL ---------- */
@@ -1482,6 +1480,10 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
   .sync.sync-big .sync-btn{width:auto;padding:0 28px}
   .sync.sync-big .sync-st{grid-column:1 / -1;text-align:left}
 }
+.hgym{margin-top:18px}
+.hgym li{grid-template-columns:30px 1fr auto;align-items:center;padding:11px 0}
+.hgym .ds{font-weight:600}
+.hgym .kk{color:var(--kc)}
 /* V2-END */
 </style>
 </head>
@@ -2174,12 +2176,18 @@ function renderTabs(){
 // ---------- WEEKS ----------
 function gymDetailHTML(w, d){
   const s = d.session;
-  return `<div class="details"><div class="det k-gym">
-    <div class="det-h"><div class="l"><span class="kind">Gym · ${esc(s.focus)}</span><h3>${esc(s.title)}</h3><span class="when">${DAYS[d.dow]}, ${fd(d.date,true)}</span></div>
-      <div class="r"><div class="tot">${s.sets ? s.sets+"<small> set</small>" : "<small>mobility</small>"}</div><button class="x" data-closesess="${w.label}">✕</button></div></div>
-    <div class="gym-body"><ul class="gym-list">${s.items.map(i => `<li><span>${esc(i.name)}</span><span class="gs">${typeof i.sets === "number" ? i.sets+" set" : esc(i.sets)}</span></li>`).join("")}</ul></div>
+  const when = `${DAYS[d.dow].slice(0,3)} ${fd(d.date)} · ${w.label}`;
+  const items = s.items || [];
+  const rows = items.map((i, n) => `<li><span class="tg">${String(n + 1).padStart(2, "0")}</span><div class="ds">${esc(i.name)}</div><span class="kk">${typeof i.sets === "number" ? `${i.sets}<small> set</small>` : `<small>${esc(i.sets)}</small>`}</span></li>`).join("");
+  return `<div class="details"><div class="det hero2 k-gym" data-theme="dark">
+    <svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>
+    <div class="htop"><span class="hchip">Gym · ${esc(s.focus)}</span><span class="hwhen">${when}</span><button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button></div>
+    <h3 class="htitle">${esc(s.title)}</h3>
+    <div class="hstats"><div class="hkm">${s.sets ? s.sets : items.length}<small>${s.sets ? "set" : L("gerakan", "moves")}</small></div>
+      <div class="htarget"><span class="mode Feel">${s.sets ? `${items.length} ${L("gerakan", "exercises")}` : "Mobility"}</span><span class="hrange">${esc(s.focus)}</span></div></div>
+    <ol class="hph hgym">${rows}</ol>
     ${realHTML(d)}
-    ${s.note ? `<div class="dnotes">📝 ${esc(s.note)}</div>` : ""}
+    ${s.note ? `<div class="hnote">${INFO_SVG}<span>${esc(s.note)}</span></div>` : ""}
   </div></div>`;
 }
 
