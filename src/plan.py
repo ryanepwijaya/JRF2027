@@ -91,20 +91,20 @@ CD_Q2 = W(2.0, "Jog santai HR ≤ 135, 500 m terakhir paling pelan.")
 LONG_FUEL = "Bawa minum. Latihan asupan: gel/karbo tiap ±45 menit (mulai menit ke-45)."
 LONG_FUEL_RACE = "Simulasi race: gel tiap 40–45 menit + minum sedikit tiap 2,5–3 km (seperti WS JRF). Catat apa yang cocok di perut."
 
-# ---------------- FASE 1: Diet & Base (Sel/Rab/Sab; Blok 2 tambah easy Minggu) ----------------
+# ---------------- FASE A · Persiapan Umum: Diet & Base (Sel/Rab/Sab; Tahap 2 tambah easy Minggu) ----------------
 # struktur: list minggu; tiap minggu dict hari->sesi (key: 'tue','wed','sat','sun')
 P1 = []
 def p1(block, tue=None, wed=None, sat=None, sun=None, note=""):
     P1.append(dict(block=block, tue=tue, wed=wed, sat=sat, sun=sun, note=note))
 
-# Easy Minggu Blok 2: lari ke-4, sehari setelah long run. Pendek, pelan, tujuannya volume aerobik tanpa beban.
+# Easy Minggu Tahap 2: lari ke-4, sehari setelah long run. Pendek, pelan, tujuannya volume aerobik tanpa beban.
 SUN_HR = "130–145 bpm"
 def sun_easy(km, title="Easy Minggu — Kaki Pasca Long Run", desc="Easy pendek sehari setelah long run. Lebih pelan dari Selasa, napas bisa ngobrol penuh.", notes="", steps=None):
     return sess("easy", title, W(0.5, "Jog super pelan, HR ≤ 130."), M(r1(km - 1.0), desc, steps), W(0.5, "Jog pelan sampai napas tenang."),
                 HR_T(SUN_HR, "Kaki berat itu normal. Kalau HR naik di atas 145, jalan sebentar. Kalau kaki benar-benar sakit (bukan pegal), skip."), notes)
 
 
-# ---------------- BLOK 0: Base Awal (1–27 Des 2026) ----------------
+# ---------------- TAHAP 0: Base Awal (1–27 Des 2026) ----------------
 P0 = []
 def p0(block, tue=None, wed=None, sat=None, note=""):
     P0.append(dict(block=block, tue=tue, wed=wed, sat=sat, note=note))
@@ -132,7 +132,7 @@ p0("reset",
         ["2 × 2 km @ " + T1, "Recovery: jog 400 m di antaranya"],
         CD_Q, PACE_T(T1, "Kalau HR > 175 di tengah rep, turunkan 10 dtk/km.")),
    sat=longrun("Long Run Steady — Rute Baru", 14, "Steady santai, pilih rute yang belum pernah dilewati supaya tidak bosan.", LR1_HR, LONG_FUEL),
-   note="Minggu terberat blok ini: tempo pertama dan long run 14 km.")
+   note="Minggu terberat tahap ini: tempo pertama dan long run 14 km.")
 p0("reset",
    tue=easy("Easy + Drills Lari", 5.0, "Drills di km pertama main set, lalu easy biasa.",
             ["2 × 30 m A-skip, B-skip, high knees, butt kicks (jalan balik sebagai recovery)", "Sisanya easy HR 135–148"]),
@@ -309,7 +309,7 @@ p1("prejakim",
    sun=sun_easy(4.0, "Easy Minggu — Seminggu Sebelum JAKIM", "Easy pendek + 4 strides di akhir. 1 Muharam, jadwal tetap jalan. Kaki harus segar untuk JAKIM Minggu depan.", steps=["2,6 km easy", "4 × 100 m strides rileks"]),
    note="Selasa libur Hari Lahir Pancasila. Minggu 1 Muharam tetap easy pendek.")
 
-# ---------------- FASE 2: Blok Intensif 20 minggu (Sel/Rab/Sab/Min) ----------------
+# ---------------- FASE B · Persiapan Spesifik 20 minggu (Sel/Rab/Sab/Min) ----------------
 P2 = []
 def p2(block, tue=None, wed=None, sat=None, sun=None, note=""):
     P2.append(dict(block=block, tue=tue, wed=wed, sat=sat, sun=sun, note=note))
@@ -325,12 +325,12 @@ p2("jakim",
         M(3.0, "Shakeout + 3 strides, lalu istirahat, siapkan race kit.", ["2,6 km jog santai", "3 × 100 m strides"]),
         W(0.5, "Jog super pelan."), HR_T("≤ 140 bpm", "Pendek saja.")),
    sun=sess("race", "RACE: Jakarta International Marathon — Half Marathon (tune-up)", W(1.5, "1 km jog pelan + 3 strides, 15–20 menit sebelum start."),
-        M(21.1, "HM all-out terkontrol. Hasilnya dipakai menghitung MP blok ini.",
+        M(21.1, "HM all-out terkontrol. Hasilnya dipakai menghitung MP tahap ini.",
           ["Km 0–5: 5–10 dtk lebih lambat dari target (HR ≤ 165)", "Km 5–16: target pace", "Km 16–21: habiskan kalau masih ada"]),
         W(1.0, "Jalan/jog pelan setelah finish."),
-        PACE_T("Target ± 6:00–6:10 /km", "Rumus kalibrasi: MP blok = pace HM JAKIM + 25–30 dtk/km."),
+        PACE_T("Target ± 6:00–6:10 /km", "Rumus kalibrasi: MP tahap ini = pace HM JAKIM + 25–30 dtk/km."),
         "Target 6:00–6:10 realistis kalau BB sudah ± 66 kg dan TT 10K ≤ 56:00. Kalau belum, pakai 6:10–6:20 /km. Catat: waktu, HR rata-rata, rasa di km 15–21."),
-   note="Minggu 1 blok: JAKIM HM sebagai tes awal. Minggu (race) menggantikan recovery run.")
+   note="Minggu 1 tahap: JAKIM HM sebagai tes awal. Minggu (race) menggantikan recovery run.")
 # B2 — recovery
 p2("jakim",
    tue=recovery("Recovery Pasca-JAKIM", 4.0, "Recovery murni, kaki dikendurkan."),
@@ -406,7 +406,7 @@ p2("build",
    wed=quality("Over-Under 6 × (600/400)", WU_Q, 6.0, "Ganti-ganti sedikit di atas & di bawah threshold, kontinu.",
         ["6 × (600 m @ 5:30–5:40 /km + 400 m @ 6:30–6:40 /km), tanpa berhenti"], CD_Q,
         PACE_T("5:30–5:40 / 6:30–6:40 /km", "Belajar membuang laktat sambil tetap lari. HR guard ≤ 180.")),
-   sat=longrun("Long Run Steady — 30K", 30, "Steady konstan. Long run 30K pertama blok.", LR2_HR, LONG_FUEL_RACE),
+   sat=longrun("Long Run Steady — 30K", 30, "Steady konstan. Long run 30K pertama tahap ini.", LR2_HR, LONG_FUEL_RACE),
    sun=recovery("Recovery Flat", 6.0, "Super santai."))
 p2("build",
    tue=easy("Easy + Strides", 7.4, "Easy + strides.", ["6,8 km easy", "6 × 100 m strides"]),
@@ -544,7 +544,7 @@ GYM_NOTES = {
   "f2":      {0:"Maintenance kekuatan: 5–8 rep berat, sisakan 2–3 rep. Jangan sampai gagal.",
               3:"Pertahankan, jangan kejar PR. Sisakan 2 rep.",
               4:"Ringan & terkontrol. Besok long run, kaki jangan capek."},
-  "peak":    {0:"Blok Peak: volume dipangkas, beban tetap. Kaki harus segar untuk Rabu & long run.",
+  "peak":    {0:"Tahap Peak: volume dipangkas, beban tetap. Kaki harus segar untuk Rabu & long run.",
               3:"Volume dipangkas, beban tetap.",
               4:"Ringan. Besok long run terpanjang."},
   "pasca":   {0:"Pasca-marathon: beban ± 50–60%, jangan sampai gagal. Otot kaki masih pulih.",
@@ -630,7 +630,7 @@ def build_week(start, wk, phase, label, num):
 
 PROGRAM_START = D(2026,12,1)
 weeks = []
-# Blok 0: mulai Senin 30 Nov 2026 (aktif dari Selasa 1 Des)
+# Tahap 0: mulai Senin 30 Nov 2026 (aktif dari Selasa 1 Des)
 start = D(2026,11,30)
 for n, wk in enumerate(P0, 1):
     weeks.append(build_week(start, wk, 1, f"P{n}", n))

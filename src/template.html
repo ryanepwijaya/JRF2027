@@ -1771,7 +1771,7 @@ body[data-view="archive"] #v-archive{display:block}
     <div class="pills" id="pills">
       <button class="pill" data-panel="p-progress">📈 Progres <span class="chev">▼</span></button>
       <button class="pill" data-panel="p-race">🏁 Race & Benchmark <span class="chev">▼</span></button>
-      <button class="pill" data-panel="p-blocks">🧭 Penjelasan Blok <span class="chev">▼</span></button>
+      <button class="pill" data-panel="p-blocks">🧭 Penjelasan Tahap <span class="chev">▼</span></button>
       <button class="pill" data-panel="p-chart">📊 Volume Mingguan <span class="chev">▼</span></button>
       <button class="pill" data-panel="p-zones">🎯 Panduan Zona <span class="chev">▼</span></button>
       <button class="pill" data-panel="p-rules">📌 Aturan Main <span class="chev">▼</span></button>
@@ -1779,7 +1779,7 @@ body[data-view="archive"] #v-archive{display:block}
     </div>
 
     <div class="panel" id="p-blocks"><button class="x" data-close>✕</button>
-      <h3>Penjelasan Blok</h3><p class="ph-sub">Klik kartu untuk membuka minggu di blok itu.</p>
+      <h3>Penjelasan Tahap</h3><p class="ph-sub">Klik kartu untuk membuka minggu di tahap itu.</p>
       <div id="blkSum"></div>
       <div class="blocks" id="blocks"></div></div>
 
@@ -1802,7 +1802,7 @@ body[data-view="archive"] #v-archive{display:block}
         <div class="rule"><h4>📅 Libur = kosong</h4><p>Libur & cuti bersama di hari lari dikosongkan, isi sendiri kalau mau. Sabtu–Minggu tetap latihan.</p></div>
         <div class="rule"><h4>🏋️ Gym 3×/minggu</h4><p>Senin lower, Kamis upper, Jumat shoulder & core. Senin & Kamis hari puasa, jadi gym malam setelah Isya. Menu A/B bergantian tiap minggu; jumlah set menyesuaikan fase. Karena Senin leg day, Selasa selalu easy dan leg day jangan sampai gagal (Rabu ada sesi kualitas).</p></div>
         <div class="rule"><h4>🌙 Ramadhan ± 8 Feb – 9 Mar</h4><p>Deload. Lari setelah tarawih atau ngabuburun pendek. Tanpa sesi berat saat puasa.</p></div>
-        <div class="rule"><h4>🕌 Latih jeda sholat</h4><p>Long run panjang di blok Peak dimulai sebelum Subuh, biasakan ritme berhenti–lanjut seperti race.</p></div>
+        <div class="rule"><h4>🕌 Latih jeda sholat</h4><p>Long run panjang di tahap Peak dimulai sebelum Subuh, biasakan ritme berhenti–lanjut seperti race.</p></div>
         <div class="rule"><h4>⚡ Asupan saat long run</h4><p>≥ 18 km: gel/karbo tiap ± 45 menit. Mulai B07: simulasi WS tiap 2,5–3 km seperti JRF.</p></div>
         <div class="rule"><h4>🎯 Target 4:30 ambisius</h4><p>Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT minggu ke-13 &gt; 2:12, turunkan target ke 4:40–4:45.</p></div>
       </div></div>
@@ -1818,7 +1818,7 @@ body[data-view="archive"] #v-archive{display:block}
   </div>
 </header>
 
-<div class="wrap prog-head"><div class="vhead"><h2>Program</h2><p><span class="m-only">Geser kiri/kanan untuk ganti blok · buka minggu, tap sesi untuk detail</span><span class="desk-only">Pilih blok, buka minggu, klik sesi untuk detail</span></p></div></div>
+<div class="wrap prog-head"><div class="vhead"><h2>Program</h2><p><span class="m-only">Geser kiri/kanan untuk ganti tahap · buka minggu, tap sesi untuk detail</span><span class="desk-only">Pilih tahap, buka minggu, klik sesi untuk detail</span></p></div></div>
 <div class="toolbar" id="toolbar">
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
@@ -1912,7 +1912,8 @@ const TUNE = RACES.find(r => r.priority === "B") || null;
 const rYear = r => r.date.slice(0, 4);
 const JK_DATE = TUNE ? TUNE.date : "", JK_WEEK = TUNE ? ((DATA.weeks || []).find(w => w.start <= TUNE.date && w.end >= TUNE.date) || {}).label : "";
 const PH = p => p === 1 ? "A" : "B";
-const BL = id => `Fase ${PH(B[id].phase)} · Blok ${B[id].no}`;
+const BL = id => `Fase ${PH(B[id].phase)} · Tahap ${B[id].no}`;
+const PHN = p => p === 1 ? L("Persiapan Umum", "General Prep") : L("Persiapan Spesifik", "Specific Prep");
 const maxKm = Math.max(...weeks.map(w => w.total));
 const runs = weeks.flatMap(w => w.days.filter(d => d.type === "run").map(d => ({...d.session, date:d.date})));
 const longest = runs.filter(s => s.kind === "long").reduce((a,b) => b.km > a.km ? b : a);
@@ -1938,11 +1939,11 @@ let selBlock = cur ? cur.block : null;            // null = belum pilih, "all" =
 const openWeeks = new Set(cur ? [cur.label] : []);
 const openSess = {};
 
-// ---------- RINGKASAN PROGRAM (di Penjelasan Blok) ----------
+// ---------- RINGKASAN PROGRAM (di Penjelasan Tahap) ----------
 document.getElementById("blkSum").innerHTML = `<div class="pg-grid" style="margin-bottom:10px">${[
-  {k:"Total program", v: fmt(sumP(1)+sumP(2)), u:"km", s: weeks.length+" minggu · "+blockOrder.length+" blok"},
-  {k:"Fase A · Diet & Base", v: fmt(sumP(1)), u:"km", s:"Blok 0–2 · 1 Des – 6 Jun · 3–4 lari/mgg"},
-  {k:"Fase B · Blok Intensif", v: fmt(sumP(2)), u:"km", s:"Blok 3–6 · 7 Jun – 24 Okt · 4 lari/mgg"},
+  {k:"Total program", v: fmt(sumP(1)+sumP(2)), u:"km", s: weeks.length+" minggu · "+blockOrder.length+" tahap"},
+  {k:"Fase A · Persiapan Umum", v: fmt(sumP(1)), u:"km", s:"Tahap 0–2 · diet & base aerobik · 1 Des – 6 Jun · 3–4 lari/mgg"},
+  {k:"Fase B · Persiapan Spesifik", v: fmt(sumP(2)), u:"km", s:"Tahap 3–6 · spesifik marathon · 7 Jun – 24 Okt · 4 lari/mgg"},
   {k:"Minggu terberat · LR terjauh", v: fmt(peak.total), u:"km", s: peak.label + " · long run terjauh " + fmt(longest.km) + " km"},
 ].map(x => `<div class="pg-card"><div class="k">${x.k}</div><div class="v">${x.v}<small> ${x.u}</small></div><div class="s">${x.s}</div></div>`).join("")}</div>
 <div class="zone-foot" style="margin:0 0 12px">🎯 Target ${esc(MAIN.short)} <b>${esc(MAIN.goal || "")}</b>${MAIN.why ? ` (${esc(MAIN.why)})` : ""}${TUNE ? ` · 🏃 Tune-up: ${esc(TUNE.name)} (${esc(TUNE.abbr)}), ${fd(TUNE.date, true)}` : ""}</div>`;
@@ -2030,7 +2031,7 @@ function drawChart(){
     if (i === weeks.length - 1) g += `<text x="${x + bw*0.36}" y="${y(w.total)-5}" text-anchor="end" font-size="11" font-weight="800" fill="#14161c">🏁 ${MAIN.short}</text>`;
     if (i % 2 === 0) g += `<text x="${x + bw*0.36}" y="${H-pb+14}" text-anchor="middle" font-size="9" fill="#8a90a0" font-family="JetBrains Mono, monospace">${w.label}</text>`;
   });
-  g += `<text x="${pl}" y="${H-4}" font-size="10" fill="#8a90a0">km/minggu · warna = blok · A = minggu Fase A, B = minggu Fase B</text>`;
+  g += `<text x="${pl}" y="${H-4}" font-size="10" fill="#8a90a0">km/minggu · warna = tahap · A = minggu Fase A, B = minggu Fase B</text>`;
   svg.innerHTML = g;
   const tip = document.getElementById("tip");
   svg.querySelectorAll(".bar").forEach(r => {
@@ -2155,14 +2156,14 @@ function weekHTML(w){
 
 function blockHead(id){
   const i = bInfo(id), bk = B[id];
-  return `<div class="blk-head" data-code="${PH(bk.phase)}${bk.no}" style="--bc:${bk.color}"><div><div class="bn">FASE ${PH(bk.phase)} · BLOK ${bk.no}</div><h2>${esc(bk.name)}</h2><p>${esc(bk.desc)}</p></div>
+  return `<div class="blk-head" data-code="${PH(bk.phase)}${bk.no}" style="--bc:${bk.color}"><div><div class="bn">${L("FASE", "PHASE")} ${PH(bk.phase)} · ${PHN(bk.phase).toUpperCase()} · ${L("TAHAP", "STAGE")} ${bk.no}</div><h2>${esc(bk.name)}</h2><p>${esc(bk.desc)}</p></div>
     <div class="bk">${fmt(i.km)}<small> km · ${i.ws.length} mgg</small></div></div>`;
 }
 
 function pickerHTML(){
-  return `<div class="picker"><h3>Pilih blok untuk melihat menunya</h3><p>${isMobile() ? "Pilih kartu di bawah, tab di bar bawah, atau geser kiri/kanan." : "Semua minggu tertutup. Klik tab di atas atau salah satu kartu di bawah ini."}</p>
+  return `<div class="picker"><h3>Pilih tahap untuk melihat menunya</h3><p>${isMobile() ? "Pilih kartu di bawah, tab di bar bawah, atau geser kiri/kanan." : "Semua minggu tertutup. Klik tab di atas atau salah satu kartu di bawah ini."}</p>
     <div class="pick-grid">${blockOrder.map(id => { const i = bInfo(id);
-      return `<div class="pick" data-pick="${id}" data-code="${PH(B[id].phase)}${B[id].no}" style="--bc:${B[id].color}"><div class="pn">FASE ${PH(B[id].phase)} · BLOK ${B[id].no}</div><div class="pt">${esc(B[id].name)}</div>
+      return `<div class="pick" data-pick="${id}" data-code="${PH(B[id].phase)}${B[id].no}" style="--bc:${B[id].color}"><div class="pn">FASE ${PH(B[id].phase)} · TAHAP ${B[id].no}</div><div class="pt">${esc(B[id].name)}</div>
         <div class="pm">${fd(bS(i))} – ${fd(i.last.end)} · ${i.ws.length} mgg · ${fmt(i.km)} km</div></div>`; }).join("")}</div></div>`;
 }
 
@@ -2335,7 +2336,7 @@ const isoToday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2
 const LONGDAY = d => `${DAYS[(d.getDay()+6)%7]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
 
 const PAGE_GROUPS = {overview: ["p-race", "p-blocks", "p-chart"], guide: ["p-zones", "p-rules", "p-hols"]};
-const GROUP_TITLE = {overview: [L("Overview", "Overview"), L("Race & benchmark, blok, dan volume mingguan dalam satu halaman", "Races & benchmarks, blocks and weekly volume on one page")],
+const GROUP_TITLE = {overview: [L("Overview", "Overview"), L("Race & benchmark, tahap, dan volume mingguan dalam satu halaman", "Races & benchmarks, stages and weekly volume on one page")],
                      guide: [L("Panduan", "Guide"), L("Zona HR & pace, aturan main, dan libur yang dikosongkan", "HR & pace zones, ground rules and the holidays left blank")]};
 function restorePage(){
   if (!movedPage) return;
@@ -2781,12 +2782,12 @@ function renderProgress(el, page){
 
 function renderMore(){
   const items = [
-    ["overview", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>', "Overview", L("Race & benchmark, blok, dan volume — satu halaman", "Races, blocks and volume — one page")],
+    ["overview", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>', "Overview", L("Race & benchmark, tahap, dan volume — satu halaman", "Races, stages and volume — one page")],
     ["guide", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>', L("Panduan", "Guide"), L("Zona, aturan main, dan libur — satu halaman", "Zones, rules and holidays — one page")],
   ];
   const _old = [
     ["p-race", "🏁", "Race & Benchmark", RACES.map(r => r.short).join(", ") + ", time trial & dress rehearsal"],
-    ["p-blocks", "🧭", "Penjelasan Blok", `${blockOrder.length} blok, periode, dan fokus tiap blok`],
+    ["p-blocks", "🧭", "Penjelasan Tahap", `${blockOrder.length} tahap, periode, dan fokus tiap tahap`],
     ["p-chart", "📊", "Volume Mingguan", "Grafik km per minggu dari Des–Okt"],
     ["p-zones", "🎯", "Panduan Zona", "Rentang HR & pace tiap jenis lari"],
     ["p-rules", "📌", "Aturan Main", "Prinsip yang berlaku di seluruh program"],
@@ -3241,7 +3242,7 @@ function kpiHTML(){
   return `<div class="d-lbl"><span>${L("Ringkasan", "Summary")}</span><span class="go">›</span></div><div class="kpi-grid">
     ${tile("lari", cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week"), `${wa != null ? fmt(wa) : "–"}<small> / ${fmt(wk.total)} km</small>`, wa != null ? `${pc(wa, wk.total)}% ${L("dari rencana", "of plan")}` : L("aktual muncul setelah sinkron", "actuals appear after sync"), wa != null ? pc(wa, wk.total) : null)}
     ${tile("lari", L("Kepatuhan 4 minggu", "4-week adherence"), nP ? `${pc(nD, nP)}<small>%</small>` : "–", nP ? `${nD} ${L("dari", "of")} ${nP} ${L("sesi", "sessions")}` : L("mulai setelah sinkron", "starts after sync"), nP ? pc(nD, nP) : null)}
-    ${tile("lari", L("Total program", "Program total"), `${fmt(Math.round(actAll))}<small> / ${fmt(Math.round(planAll))} km</small>`, any ? `${pc(actAll, planAll)}% ${L("dari total rencana", "of total plan")}` : `${weeks.length} ${L("minggu", "weeks")} · ${blockOrder.length} ${L("blok", "blocks")}`, pc(actAll, planAll))}
+    ${tile("lari", L("Total program", "Program total"), `${fmt(Math.round(actAll))}<small> / ${fmt(Math.round(planAll))} km</small>`, any ? `${pc(actAll, planAll)}% ${L("dari total rencana", "of total plan")}` : `${weeks.length} ${L("minggu", "weeks")} · ${blockOrder.length} ${L("tahap", "stages")}`, pc(actAll, planAll))}
     ${tile("tubuh", L("Berat badan", "Body weight"), lastE ? `${fmt(lastE.weight)}<small> kg</small>` : `–<small> kg</small>`, lastE ? `${L("target", "target")} ${tgt} kg · ${L("sisa", "to go")} ${fmt(Math.max(0, lastE.weight - tgt))} kg` : `${L("target", "target")} ${tgt} kg · ${L("belum ada data", "no data yet")}`, null)}
   </div>`;
 }
@@ -3312,7 +3313,7 @@ function renderDash(){
   bindStrip(wEl);
   // blok & nutrisi di kartu perjalanan
   const bw = cur || weeks.find(w => w.days.some(d => d.date >= START));
-  jb.insertAdjacentHTML("beforeend", `<div class="jblk"><span>${cur ? L("Blok sekarang", "Current block") : L("Blok pertama", "First block")}: <b style="color:${B[bw.block].color}">${PH(B[bw.block].phase)}${B[bw.block].no} · ${esc(B[bw.block].name)}</b> · ${esc(bw.stage)}</span>${FUEL[bw.fuel] ? `<span class="tfuel" style="--fc:${FUEL[bw.fuel].color}"><i></i>${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bw.fuel].name)}</span>` : ""}</div>`);
+  jb.insertAdjacentHTML("beforeend", `<div class="jblk"><span>${cur ? L("Tahap sekarang", "Current stage") : L("Tahap pertama", "First stage")}: <b style="color:${B[bw.block].color}">${PH(B[bw.block].phase)}${B[bw.block].no} · ${esc(B[bw.block].name)}</b> · ${esc(bw.stage)}</span>${FUEL[bw.fuel] ? `<span class="tfuel" style="--fc:${FUEL[bw.fuel].color}"><i></i>${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bw.fuel].name)}</span>` : ""}</div>`);
   // KPI
   const kp = document.getElementById("dKpi");
   kp.innerHTML = kpiHTML();

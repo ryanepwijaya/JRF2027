@@ -44,13 +44,10 @@
  "Gelap · tap untuk ganti": "Dark · tap to change",
  "📈 Progres": "📈 Progress",
  "🏁 Race & Benchmark": "🏁 Races & Benchmarks",
- "🧭 Penjelasan Blok": "🧭 Block Guide",
  "📊 Volume Mingguan": "📊 Weekly Volume",
  "🎯 Panduan Zona": "🎯 Zone Guide",
  "📌 Aturan Main": "📌 Ground Rules",
  "🇮🇩 Libur 2027": "🇮🇩 2027 Holidays",
- "Penjelasan Blok": "Block Guide",
- "Klik kartu untuk membuka minggu di blok itu.": "Click a card to open that block's weeks.",
  "Volume Mingguan": "Weekly Volume",
  "Total km terprogram per minggu. Klik batang untuk lompat ke minggunya.": "Total planned km per week. Click a bar to jump to that week.",
  "Total km terprogram per minggu. Tap baris untuk membuka minggunya.": "Total planned km per week. Tap a row to open that week.",
@@ -78,7 +75,6 @@
  "🌙 Ramadhan ± 8 Feb – 9 Mar": "🌙 Ramadan ± 8 Feb – 9 Mar",
  "Deload. Lari setelah tarawih atau ngabuburun pendek. Tanpa sesi berat saat puasa.": "Deload. Run after tarawih or a short run before iftar. No hard sessions while fasting.",
  "🕌 Latih jeda sholat": "🕌 Practice the prayer stop",
- "Long run panjang di blok Peak dimulai sebelum Subuh, biasakan ritme berhenti–lanjut seperti race.": "Long runs in the Peak block start before Subuh — get used to the stop–restart rhythm of race day.",
  "⚡ Asupan saat long run": "⚡ Fueling on long runs",
  "≥ 18 km: gel/karbo tiap ± 45 menit. Mulai B07: simulasi WS tiap 2,5–3 km seperti JRF.": "≥ 18 km: gel/carbs every ± 45 minutes. From B07: simulate aid stations every 2.5–3 km like JRF.",
  "🎯 Target 4:30 ambisius": "🎯 4:30 is ambitious",
@@ -91,16 +87,11 @@
  "Race & Benchmark": "Races & Benchmarks",
  "Race utama, tune-up, dan benchmark sepanjang program. Tap untuk lihat menunya.": "Main race, tune-up, and benchmarks across the program. Tap to see the session.",
  "Total program": "Total program",
- "Fase A · Diet & Base": "Phase A · Diet & Base",
- "Fase B · Blok Intensif": "Phase B · Intensive Block",
- "Blok 3–6 · 7 Jun – 24 Okt · 4 lari/mgg": "Blocks 3–6 · 7 Jun – 24 Oct · 4 runs/wk",
  "Minggu terberat · LR terjauh": "Peak week · longest LR",
  "🎯 Target JRF": "🎯 JRF target",
  "(COT 5 jam, cadangan 30 menit untuk sholat, WS & darurat) · 🏃 Tune-up: Jakarta International Marathon (HM), 13 Jun 2027": "(5-hour cutoff, 30-minute buffer for prayer, aid stations & emergencies) · 🏃 Tune-up: Jakarta International Marathon (HM), 13 Jun 2027",
- "Pilih blok, buka minggu, tap sesi untuk detail": "Pick a block, open a week, tap a session for details",
  "Semua minggu": "All weeks",
  "Ke minggu ini": "Go to this week",
- "Pilih blok untuk melihat menunya": "Pick a block to see its sessions",
  "Semua minggu tertutup. Klik tab di atas atau salah satu kartu di bawah ini.": "All weeks are collapsed. Click a tab above or one of the cards below.",
  "Catatan:": "Note:",
  "Aktual": "Actual",
@@ -144,7 +135,6 @@
  "Tidak ada sesi terjadwal. Pulihkan badan.": "No session scheduled. Let your body recover.",
  "Isi sendiri dengan easy run kalau mau.": "Fill it with an easy run if you like.",
  "Penjelasan detail & pengaturan": "Details & settings",
- "6 blok, periode, dan fokus tiap blok": "6 blocks, their dates and focus",
  "Grafik km per minggu dari Jan–Okt": "Chart of km per week from Jan–Oct",
  "Rentang HR & pace tiap jenis lari": "HR & pace ranges for each run type",
  "Libur 2027": "2027 Holidays",
@@ -180,7 +170,6 @@
  "Angka kanan = km/minggu": "Right number = km/week",
  "Puncak = minggu terberat": "Peak = hardest week",
  "Puncak": "Peak",
- "km/minggu · warna = blok · A = minggu Fase A, B = minggu Fase B": "km/week · color = block · A = Phase A week, B = Phase B week",
  "FASE B →": "PHASE B →",
  "__patterns": [
   [
@@ -188,8 +177,8 @@
    "Benchmark · $1"
   ],
   [
-   "(\\d+) blok, periode, dan fokus tiap blok",
-   "$1 blocks, periods and the focus of each"
+   "(\\d+) tahap, periode, dan fokus tiap tahap",
+   "$1 stages, their dates and focus"
   ],
   [
    "Selesai 🎉 Semoga (.+)-nya lancar!",
@@ -240,8 +229,8 @@
    "$1 of $2 sessions"
   ],
   [
-   "(\\d+) minggu · (\\d+) blok",
-   "$1 weeks · $2 blocks"
+   "(\\d+) minggu · (\\d+) tahap",
+   "$1 weeks · $2 stages"
   ],
   [
    "(.+) · (\\d+) mgg · (.+) km",
@@ -300,20 +289,20 @@
    "Today: $1"
   ],
   [
-   "Fase A · Blok (\\d) · (.+)",
-   "Phase A · Block $1 · $2"
+   "Fase A · Tahap (\\d) · (.+)",
+   "Phase A · Stage $1 · $2"
   ],
   [
-   "Fase B · Blok (\\d) · (.+)",
-   "Phase B · Block $1 · $2"
+   "Fase B · Tahap (\\d) · (.+)",
+   "Phase B · Stage $1 · $2"
   ],
   [
-   "FASE A · BLOK (\\d)",
-   "PHASE A · BLOCK $1"
+   "FASE A · TAHAP (\\d)",
+   "PHASE A · STAGE $1"
   ],
   [
-   "FASE B · BLOK (\\d)",
-   "PHASE B · BLOCK $1"
+   "FASE B · TAHAP (\\d)",
+   "PHASE B · STAGE $1"
   ],
   [
    "InBody (.+)",
@@ -329,17 +318,28 @@
  "Log dimulai 1 Desember 2026": "Logging starts 1 December 2026",
  "· disusun 28 Okt 2026 dari data Coros & Strava (Jan–Okt 2026). Nutrisi di luar program ini. Gerakan gym diambil dari log latihan Ryan.": "· built 28 Oct 2026 from Coros & Strava data (Jan–Oct 2026). Nutrition is outside this program. Gym exercises come from Ryan's training log.",
  "Grafik km per minggu dari Des–Okt": "Weekly km chart from Dec to Oct",
- "Geser kiri/kanan untuk ganti blok · buka minggu, tap sesi untuk detail": "Swipe left/right to change block · open a week, tap a session for details",
  "Pilih kartu di bawah, tab di bar bawah, atau geser kiri/kanan.": "Pick a card below, a tab in the bottom bar, or swipe left/right.",
  "Geser kiri/kanan untuk lihat hari lain": "Swipe left/right to see other days",
- "Blok": "Blocks",
  "Aturan": "Rules",
  "Libur": "Holidays",
- "Pilih blok, buka minggu, klik sesi untuk detail": "Pick a block, open a week, click a session for details",
  "setelah TT 5K (A04), TT 10K (A16), JAKIM (B01), dan HM Time Trial (B13): MP = pace HM + 25–30 dtk/km.": "after the 5K TT (A04), 10K TT (A16), JAKIM (B01), and HM Time Trial (B13): MP = HM pace + 25–30 s/km.",
  "Panduan": "Guide",
  "HR max ± 191 bpm (tertinggi tercatat di race 188–189). LTHR ± 178–180: di HM JRF 2025 & 2026 rata-rata HR 173 selama 2+ jam. Pace di atas titik awal per Des 2026 (BB ± 71 kg).": "HR max ± 191 bpm (highest recorded in races: 188–189). LTHR ± 178–180: in the JRF HM 2025 & 2026 average HR was 173 for 2+ hours. Paces above are starting points as of Dec 2026 (± 71 kg).",
  "Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT minggu ke-13 > 2:12, turunkan target ke 4:40–4:45.": "It needs 6:24/km for 42 km. Weight is the lever: JRF HM 2025 was 2:02 at ± 66 kg, JRF 2026 was 2:16 at ± 73 kg with the same HR. If the week-13 HM TT is > 2:12, lower the target to 4:40–4:45.",
  "Senin lower, Kamis upper, Jumat shoulder & core. Senin & Kamis hari puasa, jadi gym malam setelah Isya. Menu A/B bergantian tiap minggu; jumlah set menyesuaikan fase. Karena Senin leg day, Selasa selalu easy dan leg day jangan sampai gagal (Rabu ada sesi kualitas).": "Monday lower, Thursday upper, Friday shoulder & core. Monday & Thursday are fasting days, so gym is at night after Isha. Menus A/B alternate weekly; set counts follow the phase. Because Monday is leg day, Tuesday is always easy and leg day never goes to failure (Wednesday has the quality session).",
- "Blok 0–2 · 1 Des – 6 Jun · 3–4 lari/mgg": "Blocks 0–2 · 1 Dec – 6 Jun · 3–4 runs/wk"
+ "🧭 Penjelasan Tahap": "🧭 Stage Guide",
+ "Penjelasan Tahap": "Stage Guide",
+ "Klik kartu untuk membuka minggu di tahap itu.": "Click a card to open that stage's weeks.",
+ "Long run panjang di tahap Peak dimulai sebelum Subuh, biasakan ritme berhenti–lanjut seperti race.": "Long runs in the Peak stage start before Subuh — get used to the stop–restart rhythm of race day.",
+ "Geser kiri/kanan untuk ganti tahap · buka minggu, tap sesi untuk detail": "Swipe left/right to change stage · open a week, tap a session for details",
+ "Pilih tahap, buka minggu, klik sesi untuk detail": "Pick a stage, open a week, click a session for details",
+ "Pilih tahap, buka minggu, tap sesi untuk detail": "Pick a stage, open a week, tap a session for details",
+ "Pilih tahap untuk melihat menunya": "Pick a stage to see its sessions",
+ "6 tahap, periode, dan fokus tiap tahap": "6 stages, their dates and focus",
+ "Fase A · Persiapan Umum": "Phase A · General Prep",
+ "Fase B · Persiapan Spesifik": "Phase B · Specific Prep",
+ "Tahap 3–6 · spesifik marathon · 7 Jun – 24 Okt · 4 lari/mgg": "Stages 3–6 · marathon-specific · 7 Jun – 24 Oct · 4 runs/wk",
+ "Tahap 0–2 · diet & base aerobik · 1 Des – 6 Jun · 3–4 lari/mgg": "Stages 0–2 · diet & aerobic base · 1 Dec – 6 Jun · 3–4 runs/wk",
+ "km/minggu · warna = tahap · A = minggu Fase A, B = minggu Fase B": "km/week · color = stage · A = Phase A week, B = Phase B week",
+ "Tahap": "Stages"
 }
