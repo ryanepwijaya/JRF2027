@@ -67,7 +67,7 @@ module.exports = async (req, res) => {
       return res.status(502).json({ error: "routine", status: r.status, type: j?.error?.type || null, retry: retry ? +retry : null });
     }
     lastFire = now;
-    return res.status(200).json({ ok: true, session_url: j.claude_code_session_url || null });
+    return res.status(200).json({ ok: true });
   } catch (e) {
     return res.status(502).json({ error: "network" });
   }

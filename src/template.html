@@ -2355,7 +2355,7 @@ function syncBar(){
   let msg = L("Tarik data Strava & Coros 30 hari terakhir. Butuh PIN.", "Pull the last 30 days from Strava & Coros. PIN required.");
   if (st && now - st.t < 20*60*1000) {
     const hm = new Date(st.t).toLocaleTimeString(LANG === "en" ? "en-GB" : "id-ID", {hour: "2-digit", minute: "2-digit"});
-    msg = `⏳ ${L("Sinkron diminta pukul", "Sync requested at")} ${hm}. ${L("Data muncul ±3–5 menit; buka ulang halaman nanti.", "Data appears in ~3–5 min; reopen the page later.")}${st.url ? ` <a href="${esc(st.url)}" target="_blank" rel="noopener">${L("Lihat proses", "View run")} ›</a>` : ""}`;
+    msg = `⏳ ${L("Sinkron diminta pukul", "Sync requested at")} ${hm}. ${L("Data muncul ±3–5 menit; buka ulang halaman nanti.", "Data appears in ~3–5 min; reopen the page later.")}`;
   }
   const upd = DATA.actuals && DATA.actuals.updated;
   return `<div class="sync sync-big"><div class="sync-top"><span class="sync-ic">${syncIcon}</span><div class="sync-tx"><div class="sync-t">Strava & Coros</div><div class="sync-d">${upd ? `${L("Data terakhir", "Latest data")}: <b>${fd(upd, true)}</b>` : L("Belum ada data", "No data yet")}</div></div></div>
@@ -2385,7 +2385,7 @@ function openPin(){
       const r = await fetch("/api/sync", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({pin})});
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
-        try { localStorage.setItem(SYNC_KEY, JSON.stringify({t: Date.now(), url: j.session_url || null})); } catch(e){}
+        try { localStorage.setItem(SYNC_KEY, JSON.stringify({t: Date.now()})); } catch(e){}
         close(); confetti(); toast(L("Sinkron dimulai — data muncul ±3–5 menit", "Sync started — data appears in ~3–5 min"));
         document.querySelectorAll(".sync").forEach(el => el.outerHTML = syncBar());
         return;
