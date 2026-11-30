@@ -6,9 +6,9 @@ Live: https://ryan-training-block.vercel.app (link lama jrf-fm-2027.vercel.app t
 **Block aktif: Jakarta Running Festival 2027 – Full Marathon** (Minggu, 24 Oktober 2027).
 Target finish ≤ 4:30 (COT 5 jam, cadangan 30 menit untuk sholat, WS & darurat).
 
-- **Fase A · Persiapan Umum** — 1 Des 2026 – 6 Jun 2027: diet, base aerobik, gym (lari Sel/Rab/Sab, Tahap 2 tambah easy Minggu; Senin & Kamis puasa = gym)
-- **Fase B · Persiapan Spesifik** — 7 Jun – 24 Okt 2027: spesifik marathon, 20 minggu (lari Sel/Rab/Sab/Min)
-- 7 tahap: Base Awal → Base & Diet → Aerobic Rebuild → Base Building → Build → Peak → Taper & Race
+- **Pra-blok · Persiapan Umum** — 1 Des 2026 – 6 Jun 2027: latihan biasa (diet, base aerobik, gym), bukan bagian training block; minggunya tanpa nomor (lari Sel/Rab/Sab, Aerobic Rebuild tambah easy Minggu; Senin & Kamis puasa = gym)
+- **Training Block JRF 2027 · Persiapan Spesifik** — W1–W20, 7 Jun – 24 Okt 2027 (lari Sel/Rab/Sab/Min)
+- Pra-blok: Base Awal → Base & Diet → Aerobic Rebuild. Block: Tahap 1 Base Building → 2 Build → 3 Peak → 4 Taper & Race
 - Libur nasional & cuti bersama 2027 (SKB 3 Menteri) dikosongkan; Ramadhan ± 8 Feb – 9 Mar = deload
 
 ## Struktur

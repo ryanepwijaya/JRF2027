@@ -260,7 +260,7 @@ p1("aerobic",
    sun=sun_easy(6.0, "Easy Minggu — CFD", "Easy pendek pasca long run. Kalau sempat, lari di Car Free Day Sudirman."))
 p1("aerobic",
    tue=easy("Easy Negative Split", 6.0, "3 km pertama HR 135–140, 3 km kedua HR 142–148."),
-   wed=quality("Time Trial 10K (Benchmark)", WU_Q, 10.0, "Tes 10K terkontrol di tengah fase A2. Hasilnya dipakai untuk menyetel pace HM menjelang JAKIM.",
+   wed=quality("Time Trial 10K (Benchmark)", WU_Q, 10.0, "Tes 10K terkontrol di tengah Aerobic Rebuild. Hasilnya dipakai untuk menyetel pace HM menjelang JAKIM.",
         ["Km 1–2: 5–10 dtk lebih lambat dari target, jangan meledak", "Km 3–8: tahan ritme rata", "Km 9–10: habiskan"],
         CD_Q, PACE_T("All-out terkontrol", "Catat waktu & HR rata-rata. Pace HM ≈ pace 10K + 15–20 dtk/km; MP ≈ pace 10K + 45–50 dtk/km (sudah koreksi panas Jakarta)."),
         "Pilih rute datar dan minim lampu merah (atau treadmill 1%)."),
@@ -375,7 +375,7 @@ p2("base",
    sat=longrun("Long Run Steady — 25K", 25, "Steady konstan, rute favorit.", LR2_HR, LONG_FUEL_RACE),
    sun=recovery("Recovery Treadmill 0%", 5.0, "Treadmill, santai total."))
 
-# Build W35–W40
+# Build W8–W13
 p2("build",
    tue=easy("Easy + Strides", 8.0, "Easy + strides.", ["7,4 km easy", "6 × 100 m strides"]),
    wed=quality("Cruise Interval 4 × 2 km", WU_Q, 9.2, "Threshold panjang, fondasi stamina.",
@@ -421,7 +421,7 @@ p2("build",
    sun=recovery("Recovery Pasca-TT", 5.0, "Recovery murni."),
    note="Minggu time trial: Sabtu HM TT menggantikan long run.")
 
-# Peak W41–W44
+# Peak W14–W17
 p2("peak",
    tue=easy("Easy Pemulihan Pasca-TT", 7.0, "Easy pelan, di bawah HR 145.", hr="135–145 bpm"),
    wed=quality("Progression Run 10 km", W(1.0, "Jog pelan HR ≤ 135."), 10.0, "Easy → MP → threshold.",
@@ -453,7 +453,7 @@ p2("peak",
    sun=recovery("Recovery Flat", 6.0, "Super santai."),
    note="Minggu puncak. Setelah ini taper.")
 
-# Taper W45–W47
+# Taper W18–W20
 p2("taper",
    tue=easy("Easy Konstan", 8.0, "Easy rata, volume mulai turun."),
    wed=quality("MP Kontinu 8 km", WU_Q, 8.0, "Ritme race, volume lebih kecil.",
@@ -481,7 +481,7 @@ p2("taper",
            "Km 30–42: tahan 6:24. Kalau masih kuat di km 35, baru naikkan tempo",
            "Gel tiap 40–45 menit, minum sedikit di tiap WS"]),
         W(0.0, "Jalan pelan setelah finish, minum, makan."),
-        PACE_T("6:24 /km rata-rata (4:30)", "Pace final ditentukan dari HM TT W40. Jangan ikut-ikutan pace orang di 10 km pertama.")),
+        PACE_T("6:24 /km rata-rata (4:30)", "Pace final ditentukan dari HM TT W13. Jangan ikut-ikutan pace orang di 10 km pertama.")),
    note="Race week. Total minggu ini sudah termasuk 42,2 km race.")
 
 # ---------------- Rakit kalender ----------------
@@ -495,19 +495,19 @@ REMAP = {"pasca":"b0","reset":"b0","pembuka":"b1","base_maint":"b1","ramadan":"b
          "rebuild":"b2","aerobic":"b2","prejakim":"b2",
          "jakim":"b3","base":"b3","build":"b4","peak":"b5","taper":"b6"}
 BLOCKS = {
-  "b0": dict(fuel="Defisit · diet dimulai", no=0, name="Base Awal", phase=1, color="#14b8a6",
+  "b0": dict(fuel="Defisit · diet dimulai", no=0, code="", name="Base Awal", phase=1, color="#14b8a6",
              desc="1 – 27 Des. Langsung ke ritme normal: 3 lari/minggu (easy, quality, long run). Quality bergantian progression, fartlek, tempo. Long run 12 → 14 km, minggu ke-4 lebih ringan karena libur Natal. Diet mulai jalan."),
-  "b1": dict(fuel="Defisit · minggu Ramadhan: puasa saja, tanpa defisit tambahan", no=1, name="Base & Diet", phase=1, color="#0ea5e9",
+  "b1": dict(fuel="Defisit · minggu Ramadhan: puasa saja, tanpa defisit tambahan", no=1, code="", name="Base & Diet", phase=1, color="#0ea5e9",
              desc="1 Jan – 14 Mar. Jaga base pasca-Bormar sambil fokus diet & gym: 3 lari/minggu, long run steady 12–16 km. Di dalamnya ada Ramadhan deload (± 20 km/minggu, lari setelah tarawih) dan minggu Lebaran."),
-  "b2": dict(fuel="Defisit · minggu menjelang JAKIM: jaga", no=2, name="Aerobic Rebuild", phase=1, color="#22c55e",
+  "b2": dict(fuel="Defisit · minggu menjelang JAKIM: jaga", no=2, code="", name="Aerobic Rebuild", phase=1, color="#22c55e",
              desc="15 Mar – 6 Jun. Bangun lagi base aerobik pasca-Lebaran, sekarang 4 lari/minggu (tambah easy pendek hari Minggu): long run naik 12 → 21 km, kualitas threshold/interval ringan, ditutup pertajaman HM pace menuju JAKIM."),
-  "b3": dict(fuel="Defisit ringan · minggu JAKIM: jaga", no=3, name="Base Building", phase=2, color="#ec4899",
+  "b3": dict(fuel="Defisit ringan · minggu JAKIM: jaga", no=3, code="1", name="Base Building", phase=2, color="#ec4899",
              desc="7 Jun – 25 Jul. Dibuka JAKIM HM sebagai tes awal (hasilnya menentukan MP), 1 minggu pemulihan, lalu volume naik 40 → 55 km dan long run 20 → 25 km. Kenalan dengan MP."),
-  "b4": dict(fuel="Isi bahan bakar · stop defisit", no=4, name="Build", phase=2, color="#6366f1",
+  "b4": dict(fuel="Isi bahan bakar · stop defisit", no=4, code="2", name="Build", phase=2, color="#6366f1",
              desc="26 Jul – 5 Sep. Marathon specific: MP kontinu, cruise interval, Yasso, long run 26 → 30 km. Ditutup HM Time Trial sebagai cek realistis target 4:30."),
-  "b5": dict(fuel="Isi bahan bakar", no=5, name="Peak", phase=2, color="#e11d48",
-             desc="6 Sep – 3 Okt. Minggu terberat: long run 30–33 km, MP 10 km. Dress rehearsal full race kit di W44."),
-  "b6": dict(fuel="Isi bahan bakar · carb-load menjelang race", no=6, name="Taper & Race", phase=2, color="#ca8a04",
+  "b5": dict(fuel="Isi bahan bakar", no=5, code="3", name="Peak", phase=2, color="#e11d48",
+             desc="6 Sep – 3 Okt. Minggu terberat: long run 30–33 km, MP 10 km. Dress rehearsal full race kit di W17."),
+  "b6": dict(fuel="Isi bahan bakar · carb-load menjelang race", no=6, code="4", name="Taper & Race", phase=2, color="#ca8a04",
              desc="4 – 24 Okt. Volume turun bertahap, intensitas MP dijaga. Puncaknya JRF Full Marathon, Minggu 24 Okt 2027."),
 }
 
@@ -567,26 +567,26 @@ def gym_sets(base, mode, dow):
 
 # override per minggu-blok (label, dow) -> mode
 GYM_OVERRIDE = {
-  ("W9",0):"light", ("W21",0):"light",                     # Senin sebelum TT 5K / TT 10K (Rabu)
-  ("W28",0):"light", ("W28",3):"f2", ("W28",4):"light",      # minggu JAKIM
-  ("W29",0):"skip",                                         # sehari setelah JAKIM HM
-  ("W40",0):"light", ("W40",4):"light",                     # minggu HM Time Trial
-  ("W41",0):"light",                                        # pasca HM TT
-  ("W46",0):"light", ("W46",3):"light", ("W46",4):"light",
-  ("W47",0):"skip",  ("W47",3):"light", ("W47",4):"skip",   # race week
+  ("pre-2027-01-25",0):"light", ("pre-2027-04-19",0):"light",                     # Senin sebelum TT 5K / TT 10K (Rabu)
+  ("W1",0):"light", ("W1",3):"f2", ("W1",4):"light",      # minggu JAKIM
+  ("W2",0):"skip",                                         # sehari setelah JAKIM HM
+  ("W13",0):"light", ("W13",4):"light",                     # minggu HM Time Trial
+  ("W14",0):"light",                                        # pasca HM TT
+  ("W19",0):"light", ("W19",3):"light", ("W19",4):"light",
+  ("W20",0):"skip",  ("W20",3):"light", ("W20",4):"skip",   # race week
 }
 
 def gym_session(label, phase, stage, dow, variant, ramadan):
     mode = GYM_OVERRIDE.get((label, dow))
     if mode is None:
         if phase == 1: mode = "ramadan" if (ramadan or stage == "ramadan") else "f1"
-        elif stage in ("peak",) or label in ("W42","W43","W44","W45"): mode = "peak"
+        elif stage in ("peak",) or label in ("W15","W16","W17","W18"): mode = "peak"
         else: mode = "f2"
     g = GYM_MENU[dow]
     if mode == "skip":
         return dict(kind="gym", focus=g["focus"], variant="—", title="Mobility & Pemulihan",
                     items=[dict(name=n, sets=v) for n, v in MOBILITY],
-                    note="Tanpa beban. " + ("Pemulihan setelah race." if label == "W29" else "Race week: kaki disimpan untuk JRF."),
+                    note="Tanpa beban. " + ("Pemulihan setelah race." if label == "W2" else "Race week: kaki disimpan untuk JRF."),
                     sets=0, mode=mode)
     items = [dict(name=n, sets=gym_sets(b, mode, dow)) for n, b in g["menus"][variant]]
     return dict(kind="gym", focus=g["focus"], variant=variant, title=f"{g['focus']} · Menu {variant}",
@@ -625,23 +625,23 @@ def build_week(start, wk, phase, label, num):
                 entry["session"] = s
                 total += s["km"]
         days.append(entry)
-    return dict(phase=phase, label=label, num=num, block=REMAP[wk["block"]], stage=STAGE[wk["block"]], start=start.isoformat(),
+    return dict(phase=phase, label=label, code=label if phase == 2 else "", num=num, block=REMAP[wk["block"]], stage=STAGE[wk["block"]], start=start.isoformat(),
                 end=(start + dt.timedelta(days=6)).isoformat(), total=r1(total), note=wk.get("note",""), days=days)
 
 PROGRAM_START = D(2026,12,1)
 weeks = []
-# Tahap 0: mulai Senin 30 Nov 2026 (aktif dari Selasa 1 Des)
+# Pra-blok: mulai Senin 30 Nov 2026 (aktif dari Selasa 1 Des)
 start = D(2026,11,30)
 for n, wk in enumerate(P0, 1):
-    weeks.append(build_week(start, wk, 1, f"W{len(weeks)+1}", n))
+    weeks.append(build_week(start, wk, 1, f"pre-{start.isoformat()}", n))
     start += dt.timedelta(days=7)
 assert start == D(2026,12,28), start
 for n, wk in enumerate(P1):
-    weeks.append(build_week(start, wk, 1, f"W{len(weeks)+1}", n))
+    weeks.append(build_week(start, wk, 1, f"pre-{start.isoformat()}", n))
     start += dt.timedelta(days=7)
 assert start == D(2027,6,7), start
 for n, wk in enumerate(P2, 1):
-    weeks.append(build_week(start, wk, 2, f"W{len(weeks)+1}", n))
+    weeks.append(build_week(start, wk, 2, f"W{n}", n))
     start += dt.timedelta(days=7)
 assert start == D(2027,10,25), start
 assert len(P1) == 23 and len(P2) == 20
@@ -657,10 +657,10 @@ FUEL = {
   "carb":    dict(name="Carb-load", color="#16a34a", desc="Tanpa defisit. 2–3 hari sebelum race perbanyak karbo; kurangi serat dan jangan coba makanan baru."),
 }
 def fuel_of(w):
-    if w["label"] in ("W27", "W28"): return "jaga"           # minggu menjelang & minggu JAKIM
+    if w["label"] in ("pre-2027-05-31", "W1"): return "jaga"           # minggu menjelang & minggu JAKIM
     if w["stage"] == "Ramadhan Deload": return "puasa"
     if w["stage"] == "Lebaran": return "jaga"
-    if w["label"] == "W47": return "carb"
+    if w["label"] == "W20": return "carb"
     return {"b0": "defisit", "b1": "defisit", "b2": "defisit", "b3": "ringan"}.get(w["block"], "fuel")
 for w in weeks: w["fuel"] = fuel_of(w)
 
@@ -673,7 +673,7 @@ RACES = [
 ]
 
 ZONES = [
-  dict(name="Recovery", mode="HR", f1="≤ 135 bpm", f2="≤ 135 bpm", use="Recovery run Minggu (Fase B), WU & CD", color="#94a3b8"),
+  dict(name="Recovery", mode="HR", f1="≤ 135 bpm", f2="≤ 135 bpm", use="Recovery run Minggu (training block), WU & CD", color="#94a3b8"),
   dict(name="Easy (Z2)", mode="HR", f1="135–148 bpm", f2="135–148 bpm", use="Easy run Selasa. Pace saat ini ± 7:20–7:50 /km (data Okt–Nov 2026: HR 145 ≈ 7:29/km), akan makin cepat seiring BB turun", color="#22c55e"),
   dict(name="Steady / Long Run", mode="HR", f1="140–152 bpm", f2="145–155 bpm", use="Long run Sabtu. Konstan, enjoy the view", color="#0ea5e9"),
   dict(name="Marathon Pace (MP)", mode="Pace", f1="—", f2="6:55 → 6:24 /km (naik bertahap)", use="Sesi MP Rabu. HR guard 155–163. Saat ini HR 155–158 ≈ 7:00–7:10/km. Dikalibrasi ulang setelah JAKIM & HM TT", color="#6366f1"),

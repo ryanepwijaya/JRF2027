@@ -168,7 +168,6 @@
  "Angka kanan = km/minggu": "Right number = km/week",
  "Puncak = minggu terberat": "Peak = hardest week",
  "Puncak": "Peak",
- "FASE B →": "PHASE B →",
  "__patterns": [
   [
    "Benchmark · (W\\d+)",
@@ -309,6 +308,10 @@
   [
    "Gym · (.+)",
    "Gym · $1"
+  ],
+  [
+   "(\\d+) minggu pra-blok \\+ (\\d+) minggu training block",
+   "$1 pre-block weeks + $2 training block weeks"
   ]
  ],
  "Mulai 1 Des": "Starts 1 Dec",
@@ -332,13 +335,16 @@
  "Pilih tahap, buka minggu, tap sesi untuk detail": "Pick a stage, open a week, tap a session for details",
  "Pilih tahap untuk melihat menunya": "Pick a stage to see its sessions",
  "6 tahap, periode, dan fokus tiap tahap": "6 stages, their dates and focus",
- "Fase A · Persiapan Umum": "Phase A · General Prep",
- "Fase B · Persiapan Spesifik": "Phase B · Specific Prep",
- "Tahap 3–6 · spesifik marathon · 7 Jun – 24 Okt · 4 lari/mgg": "Stages 3–6 · marathon-specific · 7 Jun – 24 Oct · 4 runs/wk",
- "Tahap 0–2 · diet & base aerobik · 1 Des – 6 Jun · 3–4 lari/mgg": "Stages 0–2 · diet & aerobic base · 1 Dec – 6 Jun · 3–4 runs/wk",
  "Tahap": "Stages",
- "setelah TT 5K (W9), TT 10K (W21), JAKIM (W28), dan HM Time Trial (W40): MP = pace HM + 25–30 dtk/km.": "after the 5K TT (W9), 10K TT (W21), JAKIM (W28), and HM Time Trial (W40): MP = HM pace + 25–30 s/km.",
- "≥ 18 km: gel/karbo tiap ± 45 menit. Mulai W34: simulasi WS tiap 2,5–3 km seperti JRF.": "≥ 18 km: gel/carbs every ± 45 minutes. From W34: simulate aid stations every 2.5–3 km like JRF.",
- "Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT W40 > 2:12, turunkan target ke 4:40–4:45.": "It needs 6:24/km for 42 km. Weight is the lever: JRF HM 2025 was 2:02 at ± 66 kg, JRF 2026 was 2:16 at ± 73 kg with the same HR. If the W40 HM TT is > 2:12, lower the target to 4:40–4:45.",
- "km/minggu · warna = tahap · garis putus = mulai Fase B": "km/week · color = stage · dashed line = Phase B starts"
+ "Pra-blok · Persiapan Umum": "Pre-block · General Prep",
+ "Training Block · Persiapan Spesifik": "Training Block · Specific Prep",
+ "Latihan biasa: diet & base aerobik · 1 Des – 6 Jun · 3–4 lari/mgg": "Regular training: diet & aerobic base · 1 Dec – 6 Jun · 3–4 runs/wk",
+ "W1–W20 · Tahap 1–4 · 7 Jun – 24 Okt · 4 lari/mgg": "W1–W20 · Stages 1–4 · 7 Jun – 24 Oct · 4 runs/wk",
+ "km/minggu · warna = tahap · garis putus = training block mulai": "km/week · color = stage · dashed line = training block starts",
+ "TRAINING BLOCK →": "TRAINING BLOCK →",
+ "setelah TT 5K (27 Jan), TT 10K (21 Apr), JAKIM (W1), dan HM Time Trial (W13): MP = pace HM + 25–30 dtk/km.": "after the 5K TT (27 Jan), 10K TT (21 Apr), JAKIM (W1), and HM Time Trial (W13): MP = HM pace + 25–30 s/km.",
+ "≥ 18 km: gel/karbo tiap ± 45 menit. Mulai W7: simulasi WS tiap 2,5–3 km seperti JRF.": "≥ 18 km: gel/carbs every ± 45 minutes. From W7: simulate aid stations every 2.5–3 km like JRF.",
+ "Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT W13 > 2:12, turunkan target ke 4:40–4:45.": "It needs 6:24/km for 42 km. Weight is the lever: JRF HM 2025 was 2:02 at ± 66 kg, JRF 2026 was 2:16 at ± 73 kg with the same HR. If the W13 HM TT is > 2:12, lower the target to 4:40–4:45.",
+ "Pra-blok": "Pre-block",
+ "Block": "Block"
 }

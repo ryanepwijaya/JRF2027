@@ -1316,6 +1316,9 @@ html[data-theme] .chip.now{--kc:var(--on-brand);--kbg:var(--accent);--kb:var(--a
 .wk-h{border-left:0;padding:14px 16px;min-height:68px}
 .wk-h:hover{background:transparent}
 .wk-id{font-size:28px;font-weight:800;color:var(--bc);line-height:.9}
+.wk-id .wkd{display:inline-flex;flex-direction:column;align-items:center;font-size:24px;line-height:1}
+.wk-id .wkd small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px;opacity:.85}
+.blk-head[data-code="PRA"]::before,.blk-head[data-code="PRE"]::before,.pick[data-code="PRA"]::before,.pick[data-code="PRE"]::before{font-size:15px;letter-spacing:.06em}
 .wk-km .n{font-size:26px;font-weight:800}
 .wk-km .bar{height:4px;background:var(--s3)}
 .caret{font-size:11px}
@@ -1790,9 +1793,9 @@ body[data-view="archive"] #v-archive{display:block}
     <div class="panel" id="p-zones"><button class="x" data-close>✕</button>
       <h3>Panduan Zona</h3><p class="ph-sub">Setiap menu menyebut jelas: main pakai <b>HR</b> atau <b>Pace</b>.</p>
       <div style="overflow-x:auto"><table class="zones">
-        <thead><tr><th>Zona</th><th>Main pakai</th><th>Fase A</th><th>Fase B</th><th>Dipakai untuk</th></tr></thead>
+        <thead><tr><th>Zona</th><th>Main pakai</th><th>Pra-blok</th><th>Block</th><th>Dipakai untuk</th></tr></thead>
         <tbody id="zones"></tbody></table></div>
-      <div class="zone-foot">HR max ± 191 bpm (tertinggi tercatat di race 188–189). LTHR ± 178–180: di HM JRF 2025 & 2026 rata-rata HR 173 selama 2+ jam. Pace di atas titik awal per Des 2026 (BB ± 71 kg). <b>Kalibrasi ulang</b> setelah TT 5K (W9), TT 10K (W21), JAKIM (W28), dan HM Time Trial (W40): MP = pace HM + 25–30 dtk/km.</div></div>
+      <div class="zone-foot">HR max ± 191 bpm (tertinggi tercatat di race 188–189). LTHR ± 178–180: di HM JRF 2025 & 2026 rata-rata HR 173 selama 2+ jam. Pace di atas titik awal per Des 2026 (BB ± 71 kg). <b>Kalibrasi ulang</b> setelah TT 5K (27 Jan), TT 10K (21 Apr), JAKIM (W1), dan HM Time Trial (W13): MP = pace HM + 25–30 dtk/km.</div></div>
 
     <div class="panel" id="p-rules"><button class="x" data-close>✕</button>
       <h3>Aturan Main</h3><p class="ph-sub">Prinsip yang berlaku di seluruh program.</p>
@@ -1803,8 +1806,8 @@ body[data-view="archive"] #v-archive{display:block}
         <div class="rule"><h4>🏋️ Gym 3×/minggu</h4><p>Senin lower, Kamis upper, Jumat shoulder & core. Senin & Kamis hari puasa, jadi gym malam setelah Isya. Menu A/B bergantian tiap minggu; jumlah set menyesuaikan fase. Karena Senin leg day, Selasa selalu easy dan leg day jangan sampai gagal (Rabu ada sesi kualitas).</p></div>
         <div class="rule"><h4>🌙 Ramadhan ± 8 Feb – 9 Mar</h4><p>Deload. Lari setelah tarawih atau ngabuburun pendek. Tanpa sesi berat saat puasa.</p></div>
         <div class="rule"><h4>🕌 Latih jeda sholat</h4><p>Long run panjang di tahap Peak dimulai sebelum Subuh, biasakan ritme berhenti–lanjut seperti race.</p></div>
-        <div class="rule"><h4>⚡ Asupan saat long run</h4><p>≥ 18 km: gel/karbo tiap ± 45 menit. Mulai W34: simulasi WS tiap 2,5–3 km seperti JRF.</p></div>
-        <div class="rule"><h4>🎯 Target 4:30 ambisius</h4><p>Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT W40 &gt; 2:12, turunkan target ke 4:40–4:45.</p></div>
+        <div class="rule"><h4>⚡ Asupan saat long run</h4><p>≥ 18 km: gel/karbo tiap ± 45 menit. Mulai W7: simulasi WS tiap 2,5–3 km seperti JRF.</p></div>
+        <div class="rule"><h4>🎯 Target 4:30 ambisius</h4><p>Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT W13 &gt; 2:12, turunkan target ke 4:40–4:45.</p></div>
       </div></div>
 
     <div class="panel" id="p-hols"><button class="x" data-close>✕</button>
@@ -1912,8 +1915,14 @@ const TUNE = RACES.find(r => r.priority === "B") || null;
 const rYear = r => r.date.slice(0, 4);
 const JK_DATE = TUNE ? TUNE.date : "", JK_WEEK = TUNE ? ((DATA.weeks || []).find(w => w.start <= TUNE.date && w.end >= TUNE.date) || {}).label : "";
 const PH = p => p === 1 ? "A" : "B";
-const BL = id => `Fase ${PH(B[id].phase)} · Tahap ${B[id].no}`;
+const BL = id => B[id].code ? `${L("Training Block", "Training Block")} · ${L("Tahap", "Stage")} ${B[id].code}` : L("Pra-blok", "Pre-block");
 const PHN = p => p === 1 ? L("Persiapan Umum", "General Prep") : L("Persiapan Spesifik", "Specific Prep");
+const PHT = p => p === 1 ? L("Pra-blok", "Pre-block") : "Training Block";
+// minggu pra-blok tidak bernomor (cukup tanggal); minggu training block W1–W20
+const WL = w => w.code || fd(w.start);
+const WSUF = w => w.code ? " · " + w.code : "";
+const SN = id => (B[id].code ? B[id].code + " · " : "") + esc(B[id].name);
+const BLK0 = weeks.find(w => w.code), BLKN = weeks.filter(w => w.code).length;
 const maxKm = Math.max(...weeks.map(w => w.total));
 const runs = weeks.flatMap(w => w.days.filter(d => d.type === "run").map(d => ({...d.session, date:d.date})));
 const longest = runs.filter(s => s.kind === "long").reduce((a,b) => b.km > a.km ? b : a);
@@ -1941,10 +1950,10 @@ const openSess = {};
 
 // ---------- RINGKASAN PROGRAM (di Penjelasan Tahap) ----------
 document.getElementById("blkSum").innerHTML = `<div class="pg-grid" style="margin-bottom:10px">${[
-  {k:"Total program", v: fmt(sumP(1)+sumP(2)), u:"km", s: weeks.length+" minggu · "+blockOrder.length+" tahap"},
-  {k:"Fase A · Persiapan Umum", v: fmt(sumP(1)), u:"km", s:"Tahap 0–2 · diet & base aerobik · 1 Des – 6 Jun · 3–4 lari/mgg"},
-  {k:"Fase B · Persiapan Spesifik", v: fmt(sumP(2)), u:"km", s:"Tahap 3–6 · spesifik marathon · 7 Jun – 24 Okt · 4 lari/mgg"},
-  {k:"Minggu terberat · LR terjauh", v: fmt(peak.total), u:"km", s: peak.label + " · long run terjauh " + fmt(longest.km) + " km"},
+  {k:"Total program", v: fmt(sumP(1)+sumP(2)), u:"km", s: nP(1)+" minggu pra-blok + "+nP(2)+" minggu training block"},
+  {k:"Pra-blok · Persiapan Umum", v: fmt(sumP(1)), u:"km", s:"Latihan biasa: diet & base aerobik · 1 Des – 6 Jun · 3–4 lari/mgg"},
+  {k:"Training Block · Persiapan Spesifik", v: fmt(sumP(2)), u:"km", s:"W1–W20 · Tahap 1–4 · 7 Jun – 24 Okt · 4 lari/mgg"},
+  {k:"Minggu terberat · LR terjauh", v: fmt(peak.total), u:"km", s: WL(peak) + " · long run terjauh " + fmt(longest.km) + " km"},
 ].map(x => `<div class="pg-card"><div class="k">${x.k}</div><div class="v">${x.v}<small> ${x.u}</small></div><div class="s">${x.s}</div></div>`).join("")}</div>
 <div class="zone-foot" style="margin:0 0 12px">🎯 Target ${esc(MAIN.short)} <b>${esc(MAIN.goal || "")}</b>${MAIN.why ? ` (${esc(MAIN.why)})` : ""}${TUNE ? ` · 🏃 Tune-up: ${esc(TUNE.name)} (${esc(TUNE.abbr)}), ${fd(TUNE.date, true)}` : ""}</div>`;
 
@@ -1963,7 +1972,7 @@ document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click
 document.getElementById("blocks").innerHTML = blockOrder.map(id => {
   const i = bInfo(id);
   return `<div class="blk" data-blk="${id}" style="--bc:${B[id].color}"><button type="button" class="blk-h"><span class="bh-txt"><span class="t"><span class="sw" style="background:${B[id].color}"></span>${BL(id)} · ${esc(B[id].name)}</span>
-    <span class="m">${i.first.label} – ${i.last.label} · ${fd(bS(i))} – ${fd(i.last.end)} · ${i.ws.length} mgg · ${fmt(i.km)} km</span></span><span class="bchev" aria-hidden="true">▾</span></button>
+    <span class="m">${i.first.code ? i.first.code + " – " + i.last.code + " · " : ""}${fd(bS(i))} – ${fd(i.last.end)} · ${i.ws.length} mgg · ${fmt(i.km)} km</span></span><span class="bchev" aria-hidden="true">▾</span></button>
     <div class="blk-b"><div class="d">${esc(B[id].desc)}</div>${B[id].fuel ? `<div class="bfuel"><b>${L("Nutrisi", "Nutrition")}:</b> ${esc(B[id].fuel)}</div>` : ""}<button type="button" class="blk-go">${L("Buka minggu-minggunya", "Open its weeks")} →</button></div></div>`;
 }).join("");
 document.querySelectorAll(".blk").forEach(el => {
@@ -1998,7 +2007,7 @@ function drawHChart(){
       if (w.days.some(d => d.ramadan)) tags.push("🌙");
       const isCur = cur && cur.label === w.label;
       html += `<button class="hrow${isCur ? " cur" : ""}" data-l="${w.label}">
-        <span class="hl">${w.label}<small>${fd(w.start)}</small></span>
+        <span class="hl">${w.code ? `${w.code}<small>${fd(w.start)}</small>` : fd(w.start)}</span>
         <span class="ht"><span class="hb" style="width:${(w.total / max * 100).toFixed(1)}%;background:${B[w.block].color}"></span>${tags.length ? `<span class="hm">${tags.join(" · ")}</span>` : ""}</span>
         <span class="hk">${fmt(w.total)}</span></button>`;
     });
@@ -2023,22 +2032,23 @@ function drawChart(){
   }
   const splitX = pl + bw * nP(1);
   g += `<line x1="${splitX}" x2="${splitX}" y1="${pt-6}" y2="${H-pb+4}" stroke="#14161c" stroke-dasharray="3 3"/>`;
-  g += `<text x="${splitX+6}" y="${pt+4}" font-size="10" font-weight="700" fill="#14161c">FASE B →</text>`;
+  g += `<text x="${splitX+6}" y="${pt+4}" font-size="10" font-weight="700" fill="#14161c">TRAINING BLOCK →</text>`;
   weeks.forEach((w, i) => {
     const x = pl + i * bw + bw * 0.14, isCur = cur && cur.label === w.label;
     g += `<rect class="bar" data-i="${i}" x="${x}" y="${y(w.total)}" width="${bw*0.72}" height="${Math.max(y(0)-y(w.total),0)}" rx="3" fill="${B[w.block].color}" ${isCur?'stroke="#14161c" stroke-width="2"':''}/>`;
     if (w.label === JK_WEEK) g += `<text x="${x + bw*0.36}" y="${y(w.total)-5}" text-anchor="middle" font-size="11" font-weight="800" fill="#db2777">${TUNE.short}</text>`;
     if (i === weeks.length - 1) g += `<text x="${x + bw*0.36}" y="${y(w.total)-5}" text-anchor="end" font-size="11" font-weight="800" fill="#14161c">🏁 ${MAIN.short}</text>`;
-    if (i % 2 === 0) g += `<text x="${x + bw*0.36}" y="${H-pb+14}" text-anchor="middle" font-size="9" fill="#8a90a0" font-family="JetBrains Mono, monospace">${w.label}</text>`;
+    const tk = w.code ? (i % 2 === 0 ? w.code : "") : (i === 0 || pd(w.start).getMonth() !== pd(weeks[i-1].start).getMonth() ? MON[pd(w.start).getMonth()] : "");
+    if (tk) g += `<text x="${x + bw*0.36}" y="${H-pb+14}" text-anchor="middle" font-size="9" fill="#8a90a0" font-family="JetBrains Mono, monospace">${tk}</text>`;
   });
-  g += `<text x="${pl}" y="${H-4}" font-size="10" fill="#8a90a0">km/minggu · warna = tahap · garis putus = mulai Fase B</text>`;
+  g += `<text x="${pl}" y="${H-4}" font-size="10" fill="#8a90a0">km/minggu · warna = tahap · garis putus = training block mulai</text>`;
   svg.innerHTML = g;
   const tip = document.getElementById("tip");
   svg.querySelectorAll(".bar").forEach(r => {
     const w = weeks[+r.dataset.i];
     r.addEventListener("mousemove", e => {
       const box = svg.parentElement.getBoundingClientRect();
-      tip.innerHTML = `<b>${w.label} · ${fmt(w.total)} km</b><br>${fd(w.start)} – ${fd(w.end)}<br>${BL(w.block)} · ${esc(B[w.block].name)}`;
+      tip.innerHTML = `<b>${w.code ? w.code + " · " : ""}${fmt(w.total)} km</b><br>${fd(w.start)} – ${fd(w.end)}<br>${BL(w.block)} · ${esc(B[w.block].name)}`;
       tip.style.left = (e.clientX - box.left + svg.parentElement.scrollLeft) + "px";
       tip.style.top = (e.clientY - box.top) + "px"; tip.style.opacity = 1;
     });
@@ -2050,7 +2060,7 @@ function drawChart(){
 // ---------- TABS ----------
 function renderTabs(){
   document.getElementById("tabs").innerHTML =
-    blockOrder.map(id => `<button class="tab${selBlock===id?" on":""}" data-tab="${id}"><i style="background:${B[id].color}"></i>${B[id].no} · ${esc(B[id].name)}</button>`).join("") +
+    blockOrder.map(id => `<button class="tab${selBlock===id?" on":""}" data-tab="${id}"><i style="background:${B[id].color}"></i>${SN(id)}</button>`).join("") +
     `<button class="tab${selBlock==="all"?" on":""}" data-tab="all">Semua minggu</button>`;
   document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => selectBlock(selBlock === b.dataset.tab ? null : b.dataset.tab, false)));
   const tabs = document.getElementById("tabs"), on = tabs.querySelector(".tab.on");
@@ -2060,7 +2070,7 @@ function renderTabs(){
 // ---------- WEEKS ----------
 function gymDetailHTML(w, d){
   const s = d.session;
-  const when = `${DAYS[d.dow].slice(0,3)} ${fd(d.date)} · ${w.label}`;
+  const when = `${DAYS[d.dow].slice(0,3)} ${fd(d.date)}${WSUF(w)}`;
   const items = s.items || [];
   const rows = items.map((i, n) => `<li><span class="tg">${String(n + 1).padStart(2, "0")}</span><div class="ds">${esc(i.name)}</div><span class="kk">${typeof i.sets === "number" ? `${i.sets}<small> set</small>` : `<small>${esc(i.sets)}</small>`}</span></li>`).join("");
   return `<div class="details"><div class="det hero2 k-gym" data-theme="dark">
@@ -2083,7 +2093,7 @@ function detailHTML(w, d, o){
   const isRec = x => /^(recovery|pemulihan|jog|rest|istirahat|walk|jalan)/i.test(x.trim());
   const steps = s.main.steps && s.main.steps.length ? `<ul class="hsteps">${s.main.steps.map(x => `<li class="${isRec(x) ? "rec" : ""}">${esc(x)}</li>`).join("")}</ul>` : "";
   const seg = (cls, tag, km) => km > 0 ? `<div class="${cls}" style="flex:${km}"><i></i><span>${tag} ${fmt(km)}</span></div>` : "";
-  const when = `${o.lbl ? o.lbl + " · " : ""}${DAYS[d.dow].slice(0,3)} ${fd(d.date)} · ${w.label}`;
+  const when = `${o.lbl ? o.lbl + " · " : ""}${DAYS[d.dow].slice(0,3)} ${fd(d.date)}${WSUF(w)}`;
   const ph = (cls, tag, p) => `<li class="${cls}"><span class="tg">${tag}</span><div class="ds">${esc(p.desc)}${cls === "m" ? steps : ""}</div><span class="kk">${fmt(p.km)}<small> km</small></span></li>`;
   return `<div class="details"><div class="det hero2 k-${s.kind}" data-theme="dark">
     <svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>
@@ -2138,7 +2148,7 @@ function weekHTML(w){
   const isJk = w.label === JK_WEEK;
   return `<article class="week${isCur?" current":""}${isOpen?" open":""}${isJk?" jakim":""}" id="w-${w.label}" style="--bc:${bk.color}">
     <div class="wk-h" data-toggle="${w.label}">
-      <div class="wk-id">${w.label}</div>
+      <div class="wk-id">${w.code || `<span class="wkd">${pd(w.start).getDate()}<small>${MON[pd(w.start).getMonth()]}</small></span>`}</div>
       <div class="wk-meta"><div class="dates">${fd(w.start)} – ${fd(w.end)}</div><div class="blkname">${isJk ? `<span style="color:#db2777">Race week · ${esc(TUNE.short)} ${esc(TUNE.abbr)} (tune-up)</span>` : esc(w.stage)}</div></div>
       <div class="chips">${chipsHTML(w)}</div>
       <div class="wk-km"><div class="n">${fmt(w.total)}<small> km</small></div><div class="bar"><i style="width:${w.total/maxKm*100}%"></i></div></div>
@@ -2156,14 +2166,14 @@ function weekHTML(w){
 
 function blockHead(id){
   const i = bInfo(id), bk = B[id];
-  return `<div class="blk-head" data-code="${bk.no}" style="--bc:${bk.color}"><div><div class="bn">${L("FASE", "PHASE")} ${PH(bk.phase)} · ${PHN(bk.phase).toUpperCase()} · ${L("TAHAP", "STAGE")} ${bk.no}</div><h2>${esc(bk.name)}</h2><p>${esc(bk.desc)}</p></div>
+  return `<div class="blk-head" data-code="${bk.code || L("PRA", "PRE")}" style="--bc:${bk.color}"><div><div class="bn">${PHT(bk.phase).toUpperCase()} · ${PHN(bk.phase).toUpperCase()}${bk.code ? ` · ${L("TAHAP", "STAGE")} ${bk.code}` : ""}</div><h2>${esc(bk.name)}</h2><p>${esc(bk.desc)}</p></div>
     <div class="bk">${fmt(i.km)}<small> km · ${i.ws.length} mgg</small></div></div>`;
 }
 
 function pickerHTML(){
   return `<div class="picker"><h3>Pilih tahap untuk melihat menunya</h3><p>${isMobile() ? "Pilih kartu di bawah, tab di bar bawah, atau geser kiri/kanan." : "Semua minggu tertutup. Klik tab di atas atau salah satu kartu di bawah ini."}</p>
     <div class="pick-grid">${blockOrder.map(id => { const i = bInfo(id);
-      return `<div class="pick" data-pick="${id}" data-code="${B[id].no}" style="--bc:${B[id].color}"><div class="pn">FASE ${PH(B[id].phase)} · TAHAP ${B[id].no}</div><div class="pt">${esc(B[id].name)}</div>
+      return `<div class="pick" data-pick="${id}" data-code="${B[id].code || L("PRA", "PRE")}" style="--bc:${B[id].color}"><div class="pn">${BL(id).toUpperCase()}</div><div class="pt">${esc(B[id].name)}</div>
         <div class="pm">${fd(bS(i))} – ${fd(i.last.end)} · ${i.ws.length} mgg · ${fmt(i.km)} km</div></div>`; }).join("")}</div></div>`;
 }
 
@@ -2446,7 +2456,7 @@ function renderRaceList(el){
     const done = pd(d.date) < today, main = RACES.some(r => r.priority === "A" && r.date === d.date), jk = d.date === JK_DATE;
     const a = actualOn(d.date);
     return `<button class="ms${done ? " done" : ""}${main ? " main" : ""}${jk ? " jk" : ""}" data-w="${w.label}" data-dow="${d.dow}">
-      <span class="md">${fd(d.date)}</span><span><div class="mt">${esc(s.title)}</div><div class="mw">${w.label} · ${fmt(s.km)} km${a ? ` · <b style="color:#15803d">${fmtDur(a.dur)} · ${fmtPace(a.pace)}</b>` : ""}</div></span><span class="mc" style="margin-left:auto;color:var(--ink3)">›</span></button>`;
+      <span class="md">${fd(d.date)}</span><span><div class="mt">${esc(s.title)}</div><div class="mw">${w.code ? w.code + " · " : ""}${fmt(s.km)} km${a ? ` · <b style="color:#15803d">${fmtDur(a.dur)} · ${fmtPace(a.pace)}</b>` : ""}</div></span><span class="mc" style="margin-left:auto;color:var(--ink3)">›</span></button>`;
   }).join("")}</div>`;
   el.querySelectorAll(".ms").forEach(b => b.addEventListener("click", () => openSheet(b.dataset.w, +b.dataset.dow)));
 }
@@ -2760,7 +2770,7 @@ function renderProgress(el, page){
       html += `<div class="pg-grid" style="grid-template-columns:1fr 1fr"><div class="pg-card"><div class="k">${L("Sesi gym dijalankan", "Gym sessions done")}</div><div class="v">${pc(tot[0], tot[1])}<small>%</small></div><div class="s">${tot[0]} ${L("dari", "of")} ${tot[1]} ${L("sesi", "sessions")}</div></div>
         <div class="pg-card"><div class="k">${L("Minggu gym lengkap", "Full gym weeks")}</div><div class="v">${perW.filter(x => x.pl && x.dn >= x.pl).length}<small> / ${perW.filter(x => x.pl).length}</small></div><div class="s">${L("semua sesi gym minggu itu terlaksana", "every gym session that week done")}</div></div></div>`;
       html += `<div class="vsec"><h3>${L("Per jenis sesi", "By session type")}</h3><div class="pg-card">${Object.entries(T).map(([c, [d, p]]) => `<div class="gym-row"><span class="gc">${c}</span><span><div class="gn">${NAMES[c]}</div><div class="pg-bar"><i style="width:${pc(d, p)}%"></i></div></span><span class="gk">${d}<small> / ${p}</small></span></div>`).join("")}</div></div>`;
-      html += `<div class="vsec"><h3>${L("Per minggu", "By week")}</h3><div class="pg-card"><div class="gwk">${perW.filter(x => x.pl).map(x => `<div><i class="f${Math.min(3, x.dn)}" title="${x.dn}/${x.pl}"></i>${x.w.label}</div>`).join("")}</div><div style="font-size:11px;color:var(--ink3);margin-top:8px">${L("Makin pekat = makin banyak sesi gym terlaksana (maks 3/minggu)", "Darker = more gym sessions done (max 3/week)")}</div></div></div>`;
+      html += `<div class="vsec"><h3>${L("Per minggu", "By week")}</h3><div class="pg-card"><div class="gwk">${perW.filter(x => x.pl).map(x => `<div><i class="f${Math.min(3, x.dn)}" title="${x.dn}/${x.pl}"></i>${WL(x.w)}</div>`).join("")}</div><div style="font-size:11px;color:var(--ink3);margin-top:8px">${L("Makin pekat = makin banyak sesi gym terlaksana (maks 3/minggu)", "Darker = more gym sessions done (max 3/week)")}</div></div></div>`;
     }
   }
 
@@ -2770,7 +2780,7 @@ function renderProgress(el, page){
     const bms = [];
     weeks.forEach(w => w.days.forEach(d => { const s = d.session; if (s && d.type === "run" && (s.kind === "race" || /Time Trial|Dress Rehearsal/i.test(s.title))) bms.push({w, d, s}); }));
     html += `<div class="pg-card">${bms.map(({w, d, s}) => { const a = actualOn(d.date);
-      return `<div class="bm-row"><div><div class="bt">${esc(s.title.replace(/^🏁\s*/, ""))}</div><div class="bd">${fd(d.date, true)} · ${w.label}</div></div><div class="br">${a ? bmResult(a, s) : `<span class="st wait">${pd(d.date) < today ? "–" : "Belum"}</span>`}</div></div>`; }).join("")}</div>`;
+      return `<div class="bm-row"><div><div class="bt">${esc(s.title.replace(/^🏁\s*/, ""))}</div><div class="bd">${fd(d.date, true)}${WSUF(w)}</div></div><div class="br">${a ? bmResult(a, s) : `<span class="st wait">${pd(d.date) < today ? "–" : "Belum"}</span>`}</div></div>`; }).join("")}</div>`;
   }
 
   el.innerHTML = html;
@@ -3204,7 +3214,7 @@ async function loadWx(){
 }
 function weekStripHTML(wk, sel){
   sel = sel || isoToday;
-  return `<div class="d-lbl"><span>${cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week")} · ${wk.label}</span><span>${fmt(wk.total)} km</span></div>
+  return `<div class="d-lbl"><span>${cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week")}${WSUF(wk)}</span><span>${fmt(wk.total)} km</span></div>
     <div class="wstrip">${wk.days.map(d => {
       const k = d.session ? (d.type === "gym" ? "gym" : d.session.kind) : "";
       const val = d.type === "run" ? fmt(d.session.km) : d.type === "gym" ? gymCode(d.session) : d.type === "holiday" ? "🇮🇩" : d.type === "none" ? "" : "—";
@@ -3255,20 +3265,21 @@ function renderDash(){
   const ft = document.getElementById("footTxt"); if (ft) ft.innerHTML = footHTML();
   const bwk = cur || weeks.find(w => w.days.some(d => d.date >= START)) || weeks[0];
   document.documentElement.style.setProperty("--blk", B[bwk.block].color);
-  const wkNo = cur ? weeks.indexOf(cur) + 1 : 0;
+  const wkNo = cur && cur.code ? +cur.code.slice(1) : 0;
+  const preTxt = BLK0 ? `${L("Pra-blok · training block mulai", "Pre-block · training block starts")} ${fd(BLK0.start)}` : "";
   const dl = daysLeft > 0 ? daysLeft : 0;
   document.getElementById("dBib").innerHTML = `<div class="bib-holes"><i></i><i></i></div>
     <div class="bib-eye">${L("Race utama", "Race A")} · ${esc(TARGET.name)} ${rYear(TARGET)}</div>
     <div class="bib-num">${dl}<small>${L("hari lagi", "days to go")}</small></div>
     <div class="bib-race">${esc(TARGET.dist || "")} · ${LONGDAY(pd(TARGET.date))}</div>
-    <div class="bib-row">${TARGET.goal ? `<span class="bib-pill">Target <b>${esc(TARGET.goal)}</b></span>` : ""}<span class="bib-pill">${wkNo ? `${L("Minggu", "Week")} ${wkNo} / ${weeks.length}` : `${weeks.length} ${L("minggu", "weeks")}`}</span></div>`;
+    <div class="bib-row">${TARGET.goal ? `<span class="bib-pill">Target <b>${esc(TARGET.goal)}</b></span>` : ""}<span class="bib-pill">${wkNo ? `${L("Minggu", "Week")} ${wkNo} / ${BLKN}` : (cur ? L("Pra-blok", "Pre-block") : `${BLKN} ${L("minggu", "weeks")}`)}</span></div>`;
   const tcd = document.getElementById("tcd"); if (tcd) tcd.innerHTML = `<b>${dl}</b>${L("hari menuju", "days to")} ${esc(TARGET.short)}`;
   const eb = document.getElementById("ebSub"); if (eb) eb.textContent = `${dl} ${L("HARI MENUJU", "DAYS TO")} ${TARGET.short}`;
   const hr = today.getHours !== undefined ? new Date().getHours() : 8;
   const greet = hr < 11 ? L("Selamat pagi", "Good morning") : hr < 15 ? L("Selamat siang", "Good afternoon") : hr < 18 ? L("Selamat sore", "Good evening") : L("Selamat malam", "Good evening");
   document.getElementById("dHead").innerHTML = `<div><div class="eb">${LONGDAY(today)}</div><h1>${greet}, Ryan</h1>
-    <p>${wkNo ? `${L("Minggu", "Week")} ${wkNo} ${L("dari", "of")} ${weeks.length}` : L("Program mulai 1 Des 2026", "Program starts 1 Dec 2026")}
-    <span class="cb" style="--c:${B[bwk.block].color}">${L("Tahap", "Stage")} ${B[bwk.block].no} · ${esc(B[bwk.block].name)}</span>
+    <p>${wkNo ? `${L("Minggu", "Week")} ${wkNo} ${L("dari", "of")} ${BLKN}` : (cur ? preTxt : L("Program mulai 1 Des 2026", "Program starts 1 Dec 2026"))}
+    <span class="cb" style="--c:${B[bwk.block].color}">${B[bwk.block].code ? `${L("Tahap", "Stage")} ${B[bwk.block].code} · ` : ""}${esc(B[bwk.block].name)}</span>
     ${FUEL[bwk.fuel] ? `<span class="cb" style="--c:${FUEL[bwk.fuel].color}">${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bwk.fuel].name)}</span>` : ""}</p></div>`;
   // countdown
   // sesi berikutnya
@@ -3295,11 +3306,11 @@ function renderDash(){
   blockOrder.forEach(id => {
     const len = bWeeks(id).length, fill = Math.max(0, Math.min(1, (pos * N - i0) / len));
     segs += `<div class="jseg" style="flex:${len};--c:${B[id].color}"><span class="jf" style="width:${(fill*100).toFixed(1)}%"></span></div>`;
-    labels += `<span style="flex:${len}">${B[id].no}</span>`;
+    labels += B[id].code ? `<span style="flex:${len}">${B[id].code}</span>` : (id === blockOrder[0] ? `<span style="flex:${nP(1)}">${L("Pra-blok", "Pre-block")}</span>` : "");
     i0 += len;
   });
   const jkPos = (weeks.findIndex(w => w.label === JK_WEEK) + 6.5/7) / N * 100;
-  const right = ci >= 0 ? `${cur.label} · ${Math.round(pos * 100)}%` : (pos === 0 ? "Mulai 1 Des" : "Selesai");
+  const right = ci >= 0 ? `${cur.code || L("Pra-blok", "Pre-block")} · ${Math.round(pos * 100)}%` : (pos === 0 ? "Mulai 1 Des" : "Selesai");
   const jb = document.getElementById("dJourney");
   jb.innerHTML = `<div class="d-lbl"><span>Perjalanan program</span><span>${right} <span class="go">›</span></span></div>
     <div class="jbar">${segs}<span class="jdot" style="left:${jkPos}%"></span>${pos > 0 && pos < 1 ? `<span class="jmark" data-l="${cur ? cur.label : ""}" style="left:${pos*100}%"></span>` : ""}</div>
@@ -3313,7 +3324,7 @@ function renderDash(){
   bindStrip(wEl);
   // blok & nutrisi di kartu perjalanan
   const bw = cur || weeks.find(w => w.days.some(d => d.date >= START));
-  jb.insertAdjacentHTML("beforeend", `<div class="jblk"><span>${cur ? L("Tahap sekarang", "Current stage") : L("Tahap pertama", "First stage")}: <b style="color:${B[bw.block].color}">${B[bw.block].no} · ${esc(B[bw.block].name)}</b> · ${esc(bw.stage)}</span>${FUEL[bw.fuel] ? `<span class="tfuel" style="--fc:${FUEL[bw.fuel].color}"><i></i>${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bw.fuel].name)}</span>` : ""}</div>`);
+  jb.insertAdjacentHTML("beforeend", `<div class="jblk"><span>${cur ? L("Tahap sekarang", "Current stage") : L("Tahap pertama", "First stage")}: <b style="color:${B[bw.block].color}">${SN(bw.block)}</b> · ${esc(bw.stage)}</span>${FUEL[bw.fuel] ? `<span class="tfuel" style="--fc:${FUEL[bw.fuel].color}"><i></i>${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bw.fuel].name)}</span>` : ""}</div>`);
   // KPI
   const kp = document.getElementById("dKpi");
   kp.innerHTML = kpiHTML();
@@ -3325,7 +3336,7 @@ function renderDash(){
     ...runs.filter(x => !RACES.some(r => r.date === x.d.date) && /Time Trial|Dress Rehearsal/i.test(x.d.session.title)).map(x => {
       const t = x.d.session.title, tt = /Time Trial/i.test(t);
       const name = tt ? (/HM/.test(t) ? "HM Time Trial" : /10K/.test(t) ? "Time Trial 10K" : /5K/.test(t) ? "Time Trial 5K" : "Time Trial") : "33K Dress Rehearsal";
-      return {date: x.d.date, name, sub: tt ? `Benchmark · ${x.w.label}` : L(`Simulasi race · ${x.w.label}`, `Race simulation · ${x.w.label}`), ic: tt ? "⏱️" : "🎽"};
+      return {date: x.d.date, name, sub: tt ? `Benchmark${WSUF(x.w)}` : L(`Simulasi race${WSUF(x.w)}`, `Race simulation${WSUF(x.w)}`), ic: tt ? "⏱️" : "🎽"};
     }),
   ].filter(Boolean).sort((a, b) => a.date < b.date ? -1 : 1);
   const up = races.filter(r => r.date >= isoToday);
