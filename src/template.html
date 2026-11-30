@@ -1241,7 +1241,11 @@ html[data-theme] .chip.now{--kc:var(--on-brand);--kbg:var(--accent);--kb:var(--a
 .jmark,.jmark::after{animation:none}
 .jmark{top:50%;bottom:auto;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--paper),0 0 0 5px color-mix(in srgb,var(--gold) 45%,transparent);transform:translate(-50%,-50%);z-index:2}
 .jmark::before{content:none}
-.jdot{width:18px;height:18px;background:var(--paper);border:0;box-shadow:inset 0 0 0 2px var(--race)}
+.jdot{width:3px;height:26px;border-radius:2px;background:var(--race);border:0;box-shadow:0 0 0 2px var(--paper);z-index:1}
+.jdot::after{content:"";position:absolute;left:3px;top:0;width:9px;height:7px;background:var(--race);clip-path:polygon(0 0,100% 50%,0 100%)}
+.jcap > span:first-child{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.jl-you{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.jl-tune{width:3px;height:12px;border-radius:2px;background:var(--race);flex:none;margin-left:8px}
 .jlabels{margin-top:8px}
 .jlabels span{font-size:11px;text-align:left}
 .jcap b{color:var(--race)}
@@ -3313,7 +3317,7 @@ function renderDash(){
   jb.innerHTML = `<div class="d-lbl"><span>Perjalanan program</span><span>${right} <span class="go">›</span></span></div>
     <div class="jbar">${segs}<span class="jdot" style="left:${jkPos}%"></span>${pos > 0 && pos < 1 ? `<span class="jmark" data-l="${cur ? cur.label : ""}" style="left:${pos*100}%"></span>` : ""}</div>
     <div class="jlabels">${labels}</div>
-    <div class="jcap"><span>${TUNE ? `<b>●</b> ${esc(TUNE.short)} ${fd(TUNE.date)}` : ""}</span><span>🏁 ${esc(MAIN.short)} ${fd(MAIN.date)}</span></div>`;
+    <div class="jcap"><span><i class="jl-you"></i>${L("Posisi kamu", "You are here")}${TUNE ? `<i class="jl-tune"></i>${esc(TUNE.short)} ${fd(TUNE.date)}` : ""}</span><span>🏁 ${esc(MAIN.short)} ${fd(MAIN.date)}</span></div>`;
   jb.onclick = () => { navigate("program"); window.scrollTo(0, 0); };
   // minggu ini (strip 7 hari, desktop)
   const wk = stripWeek();
