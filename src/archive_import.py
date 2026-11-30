@@ -58,7 +58,7 @@ def main(bid, hist_path, md_path, year):
     intro = next((l for l in head.splitlines() if l.startswith("Atlet:")), "")
     weeks_tbl = {int(r["Wk"]): r for r in table(section(md, "Ringkasan per minggu"))}
     wk_meta = {}
-    for m in re.finditer(r"^## Minggu (\d+) — (.+) \(([^()]+)\)\s*$\n(.*?)(?=^#### |^## |\Z)", md, re.M | re.S):
+    for m in re.finditer(r"^## Minggu (\d+) — ([^\n]+) \(([^()]+)\)\s*$\n(.*?)(?=^#### |^## |\Z)", md, re.M | re.S):
         n = int(m.group(1)); notes = [b for b in bullets(m.group(4)) if b.startswith("Fase:")]
         wk_meta[n] = dict(phase=m.group(2).strip(), range=m.group(3).strip(), note=notes[0][5:].strip() if notes else "")
     weeks = {}
