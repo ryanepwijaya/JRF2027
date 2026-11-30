@@ -1484,6 +1484,10 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .hgym li{grid-template-columns:30px 1fr auto;align-items:center;padding:11px 0}
 .hgym .ds{font-weight:600}
 .hgym .kk{color:var(--kc)}
+.hplate{position:absolute;right:-60px;top:64px;width:180px;height:180px;z-index:-1;opacity:.22}
+.hplate circle,.hplate path{fill:none;stroke:var(--kc);stroke-width:2.5}
+.hplate circle:first-child{stroke-width:6}
+.hplate .hole{fill:var(--kc);stroke:none}
 /* V2-END */
 </style>
 </head>
@@ -2181,7 +2185,7 @@ function gymDetailHTML(w, d){
   const items = s.items || [];
   const rows = items.map((i, n) => `<li><span class="tg">${String(n + 1).padStart(2, "0")}</span><div class="ds">${esc(i.name)}</div><span class="kk">${typeof i.sets === "number" ? `${i.sets}<small> set</small>` : `<small>${esc(i.sets)}</small>`}</span></li>`).join("");
   return `<div class="details"><div class="det hero2 k-gym" data-theme="dark">
-    <svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>
+    <svg class="hplate" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="56"/><circle cx="80" cy="80" r="16"/><circle class="hole" cx="80" cy="80" r="6"/><path d="M80 10v16M80 134v16M10 80h16M134 80h16"/></svg>
     <div class="htop"><span class="hchip">Gym · ${esc(s.focus)}</span><span class="hwhen">${when}</span><button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button></div>
     <h3 class="htitle">${esc(s.title)}</h3>
     <div class="hstats"><div class="hkm">${s.sets ? s.sets : items.length}<small>${s.sets ? "set" : L("gerakan", "moves")}</small></div>
