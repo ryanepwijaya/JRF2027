@@ -7,7 +7,7 @@
 <meta name="description" content="Ryan's personal training blocks — one A race a year. Current block: Jakarta Running Festival 2027 Full Marathon. Every session with WU/Main/CD, progress from Coros & Strava, and a detailed race history.">
 <meta name="theme-color" content="#ff5a1f">
 <meta property="og:title" content="Training Block · Ryan">
-<meta property="og:description" content="Ryan's yearly training blocks and race history. Current block: JRF 2027 Full Marathon, target ≤ 4:30.">
+<meta property="og:description" content="Ryan's yearly training blocks and race history. Current block: JRF 2027 Full Marathon.">
 <meta property="og:type" content="website">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -1133,9 +1133,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 /* ---------- Bib (race A countdown) ---------- */
 .d-bib{position:relative;isolation:isolate;overflow:hidden;border:0;background:var(--accent);color:var(--on-brand);box-shadow:var(--shadow-brand);border-radius:var(--rad-xl);padding:22px;cursor:default}
 .d-bib::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background:repeating-linear-gradient(135deg,var(--on-brand) 0 2px,transparent 2px 14px);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000);mask-image:linear-gradient(90deg,transparent 35%,#000)}
-.bib-holes{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between}
-.bib-holes i{width:10px;height:10px;border-radius:50%;background:var(--bg)}
-.bib-eye{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-top:12px}
+.bib-eye{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .bib-num{font-size:112px;font-weight:800;font-style:italic;line-height:.8;letter-spacing:-.03em;margin:14px 0 8px}
 .bib-num small{font-size:26px;font-style:normal;font-weight:800;margin-left:8px}
 .bib-race{font-size:16px;font-weight:800}
@@ -1955,7 +1953,7 @@ document.getElementById("blkSum").innerHTML = `<div class="pg-grid" style="margi
   {k:"Training Block · Persiapan Spesifik", v: fmt(sumP(2)), u:"km", s:"W1–W20 · Tahap 1–4 · 7 Jun – 24 Okt · 4 lari/mgg"},
   {k:"Minggu terberat · LR terjauh", v: fmt(peak.total), u:"km", s: WL(peak) + " · long run terjauh " + fmt(longest.km) + " km"},
 ].map(x => `<div class="pg-card"><div class="k">${x.k}</div><div class="v">${x.v}<small> ${x.u}</small></div><div class="s">${x.s}</div></div>`).join("")}</div>
-<div class="zone-foot" style="margin:0 0 12px">🎯 Target ${esc(MAIN.short)} <b>${esc(MAIN.goal || "")}</b>${MAIN.why ? ` (${esc(MAIN.why)})` : ""}${TUNE ? ` · 🏃 Tune-up: ${esc(TUNE.name)} (${esc(TUNE.abbr)}), ${fd(TUNE.date, true)}` : ""}</div>`;
+<div class="zone-foot" style="margin:0 0 12px">🏁 ${esc(MAIN.name || MAIN.short)} · ${fd(MAIN.date, true)}${TUNE ? ` · Tune-up: ${esc(TUNE.name)} (${esc(TUNE.abbr)}), ${fd(TUNE.date, true)}` : ""}</div>`;
 
 const canHover = window.matchMedia("(hover:hover)").matches;
 function fitLabels(){} function hidePop(){}
@@ -3268,11 +3266,11 @@ function renderDash(){
   const wkNo = cur && cur.code ? +cur.code.slice(1) : 0;
   const preTxt = BLK0 ? `${L("Pra-blok · training block mulai", "Pre-block · training block starts")} ${fd(BLK0.start)}` : "";
   const dl = daysLeft > 0 ? daysLeft : 0;
-  document.getElementById("dBib").innerHTML = `<div class="bib-holes"><i></i><i></i></div>
+  document.getElementById("dBib").innerHTML = `
     <div class="bib-eye">${L("Race utama", "Race A")} · ${esc(TARGET.name)} ${rYear(TARGET)}</div>
     <div class="bib-num">${dl}<small>${L("hari lagi", "days to go")}</small></div>
     <div class="bib-race">${esc(TARGET.dist || "")} · ${LONGDAY(pd(TARGET.date))}</div>
-    <div class="bib-row">${TARGET.goal ? `<span class="bib-pill">Target <b>${esc(TARGET.goal)}</b></span>` : ""}<span class="bib-pill">${wkNo ? `${L("Minggu", "Week")} ${wkNo} / ${BLKN}` : (cur ? L("Pra-blok", "Pre-block") : `${BLKN} ${L("minggu", "weeks")}`)}</span></div>`;
+    <div class="bib-row"><span class="bib-pill">${wkNo ? `${L("Minggu", "Week")} ${wkNo} / ${BLKN}` : (cur ? L("Pra-blok", "Pre-block") : `${BLKN} ${L("minggu", "weeks")}`)}</span></div>`;
   const tcd = document.getElementById("tcd"); if (tcd) tcd.innerHTML = `<b>${dl}</b>${L("hari menuju", "days to")} ${esc(TARGET.short)}`;
   const eb = document.getElementById("ebSub"); if (eb) eb.textContent = `${dl} ${L("HARI MENUJU", "DAYS TO")} ${TARGET.short}`;
   const hr = today.getHours !== undefined ? new Date().getHours() : 8;
@@ -3332,7 +3330,7 @@ function renderDash(){
   // race berikutnya
   const hmtt = runs.find(x => /HM Time Trial/i.test(x.d.session.title));
   const races = [
-    ...RACES.map(r => ({date: r.date, name: r.name, main: r.priority === "A", tune: r.priority === "B", sub: `${r.dist} · ${r.priority === "A" ? L("race utama", "main race") + (r.goal ? ` · target ${r.goal}` : "") : "tune-up"}`, ic: r.ic || "🏁"})),
+    ...RACES.map(r => ({date: r.date, name: r.name, main: r.priority === "A", tune: r.priority === "B", sub: `${r.dist} · ${r.priority === "A" ? L("race utama", "main race") : "tune-up"}`, ic: r.ic || "🏁"})),
     ...runs.filter(x => !RACES.some(r => r.date === x.d.date) && /Time Trial|Dress Rehearsal/i.test(x.d.session.title)).map(x => {
       const t = x.d.session.title, tt = /Time Trial/i.test(t);
       const name = tt ? (/HM/.test(t) ? "HM Time Trial" : /10K/.test(t) ? "Time Trial 10K" : /5K/.test(t) ? "Time Trial 5K" : "Time Trial") : "33K Dress Rehearsal";
