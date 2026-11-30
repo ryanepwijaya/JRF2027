@@ -1792,7 +1792,7 @@ body[data-view="archive"] #v-archive{display:block}
       <div style="overflow-x:auto"><table class="zones">
         <thead><tr><th>Zona</th><th>Main pakai</th><th>Fase A</th><th>Fase B</th><th>Dipakai untuk</th></tr></thead>
         <tbody id="zones"></tbody></table></div>
-      <div class="zone-foot">HR max ± 191 bpm (tertinggi tercatat di race 188–189). LTHR ± 178–180: di HM JRF 2025 & 2026 rata-rata HR 173 selama 2+ jam. Pace di atas titik awal per Des 2026 (BB ± 71 kg). <b>Kalibrasi ulang</b> setelah TT 5K (A04), TT 10K (A16), JAKIM (B01), dan HM Time Trial (B13): MP = pace HM + 25–30 dtk/km.</div></div>
+      <div class="zone-foot">HR max ± 191 bpm (tertinggi tercatat di race 188–189). LTHR ± 178–180: di HM JRF 2025 & 2026 rata-rata HR 173 selama 2+ jam. Pace di atas titik awal per Des 2026 (BB ± 71 kg). <b>Kalibrasi ulang</b> setelah TT 5K (W9), TT 10K (W21), JAKIM (W28), dan HM Time Trial (W40): MP = pace HM + 25–30 dtk/km.</div></div>
 
     <div class="panel" id="p-rules"><button class="x" data-close>✕</button>
       <h3>Aturan Main</h3><p class="ph-sub">Prinsip yang berlaku di seluruh program.</p>
@@ -1803,8 +1803,8 @@ body[data-view="archive"] #v-archive{display:block}
         <div class="rule"><h4>🏋️ Gym 3×/minggu</h4><p>Senin lower, Kamis upper, Jumat shoulder & core. Senin & Kamis hari puasa, jadi gym malam setelah Isya. Menu A/B bergantian tiap minggu; jumlah set menyesuaikan fase. Karena Senin leg day, Selasa selalu easy dan leg day jangan sampai gagal (Rabu ada sesi kualitas).</p></div>
         <div class="rule"><h4>🌙 Ramadhan ± 8 Feb – 9 Mar</h4><p>Deload. Lari setelah tarawih atau ngabuburun pendek. Tanpa sesi berat saat puasa.</p></div>
         <div class="rule"><h4>🕌 Latih jeda sholat</h4><p>Long run panjang di tahap Peak dimulai sebelum Subuh, biasakan ritme berhenti–lanjut seperti race.</p></div>
-        <div class="rule"><h4>⚡ Asupan saat long run</h4><p>≥ 18 km: gel/karbo tiap ± 45 menit. Mulai B07: simulasi WS tiap 2,5–3 km seperti JRF.</p></div>
-        <div class="rule"><h4>🎯 Target 4:30 ambisius</h4><p>Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT minggu ke-13 &gt; 2:12, turunkan target ke 4:40–4:45.</p></div>
+        <div class="rule"><h4>⚡ Asupan saat long run</h4><p>≥ 18 km: gel/karbo tiap ± 45 menit. Mulai W34: simulasi WS tiap 2,5–3 km seperti JRF.</p></div>
+        <div class="rule"><h4>🎯 Target 4:30 ambisius</h4><p>Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT W40 &gt; 2:12, turunkan target ke 4:40–4:45.</p></div>
       </div></div>
 
     <div class="panel" id="p-hols"><button class="x" data-close>✕</button>
@@ -2031,7 +2031,7 @@ function drawChart(){
     if (i === weeks.length - 1) g += `<text x="${x + bw*0.36}" y="${y(w.total)-5}" text-anchor="end" font-size="11" font-weight="800" fill="#14161c">🏁 ${MAIN.short}</text>`;
     if (i % 2 === 0) g += `<text x="${x + bw*0.36}" y="${H-pb+14}" text-anchor="middle" font-size="9" fill="#8a90a0" font-family="JetBrains Mono, monospace">${w.label}</text>`;
   });
-  g += `<text x="${pl}" y="${H-4}" font-size="10" fill="#8a90a0">km/minggu · warna = tahap · A = minggu Fase A, B = minggu Fase B</text>`;
+  g += `<text x="${pl}" y="${H-4}" font-size="10" fill="#8a90a0">km/minggu · warna = tahap · garis putus = mulai Fase B</text>`;
   svg.innerHTML = g;
   const tip = document.getElementById("tip");
   svg.querySelectorAll(".bar").forEach(r => {
@@ -2050,7 +2050,7 @@ function drawChart(){
 // ---------- TABS ----------
 function renderTabs(){
   document.getElementById("tabs").innerHTML =
-    blockOrder.map(id => `<button class="tab${selBlock===id?" on":""}" data-tab="${id}"><i style="background:${B[id].color}"></i>${PH(B[id].phase)}${B[id].no} · ${esc(B[id].name)}</button>`).join("") +
+    blockOrder.map(id => `<button class="tab${selBlock===id?" on":""}" data-tab="${id}"><i style="background:${B[id].color}"></i>${B[id].no} · ${esc(B[id].name)}</button>`).join("") +
     `<button class="tab${selBlock==="all"?" on":""}" data-tab="all">Semua minggu</button>`;
   document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => selectBlock(selBlock === b.dataset.tab ? null : b.dataset.tab, false)));
   const tabs = document.getElementById("tabs"), on = tabs.querySelector(".tab.on");
@@ -2156,14 +2156,14 @@ function weekHTML(w){
 
 function blockHead(id){
   const i = bInfo(id), bk = B[id];
-  return `<div class="blk-head" data-code="${PH(bk.phase)}${bk.no}" style="--bc:${bk.color}"><div><div class="bn">${L("FASE", "PHASE")} ${PH(bk.phase)} · ${PHN(bk.phase).toUpperCase()} · ${L("TAHAP", "STAGE")} ${bk.no}</div><h2>${esc(bk.name)}</h2><p>${esc(bk.desc)}</p></div>
+  return `<div class="blk-head" data-code="${bk.no}" style="--bc:${bk.color}"><div><div class="bn">${L("FASE", "PHASE")} ${PH(bk.phase)} · ${PHN(bk.phase).toUpperCase()} · ${L("TAHAP", "STAGE")} ${bk.no}</div><h2>${esc(bk.name)}</h2><p>${esc(bk.desc)}</p></div>
     <div class="bk">${fmt(i.km)}<small> km · ${i.ws.length} mgg</small></div></div>`;
 }
 
 function pickerHTML(){
   return `<div class="picker"><h3>Pilih tahap untuk melihat menunya</h3><p>${isMobile() ? "Pilih kartu di bawah, tab di bar bawah, atau geser kiri/kanan." : "Semua minggu tertutup. Klik tab di atas atau salah satu kartu di bawah ini."}</p>
     <div class="pick-grid">${blockOrder.map(id => { const i = bInfo(id);
-      return `<div class="pick" data-pick="${id}" data-code="${PH(B[id].phase)}${B[id].no}" style="--bc:${B[id].color}"><div class="pn">FASE ${PH(B[id].phase)} · TAHAP ${B[id].no}</div><div class="pt">${esc(B[id].name)}</div>
+      return `<div class="pick" data-pick="${id}" data-code="${B[id].no}" style="--bc:${B[id].color}"><div class="pn">FASE ${PH(B[id].phase)} · TAHAP ${B[id].no}</div><div class="pt">${esc(B[id].name)}</div>
         <div class="pm">${fd(bS(i))} – ${fd(i.last.end)} · ${i.ws.length} mgg · ${fmt(i.km)} km</div></div>`; }).join("")}</div></div>`;
 }
 
@@ -3268,7 +3268,7 @@ function renderDash(){
   const greet = hr < 11 ? L("Selamat pagi", "Good morning") : hr < 15 ? L("Selamat siang", "Good afternoon") : hr < 18 ? L("Selamat sore", "Good evening") : L("Selamat malam", "Good evening");
   document.getElementById("dHead").innerHTML = `<div><div class="eb">${LONGDAY(today)}</div><h1>${greet}, Ryan</h1>
     <p>${wkNo ? `${L("Minggu", "Week")} ${wkNo} ${L("dari", "of")} ${weeks.length}` : L("Program mulai 1 Des 2026", "Program starts 1 Dec 2026")}
-    <span class="cb" style="--c:${B[bwk.block].color}">${PH(B[bwk.block].phase)}${B[bwk.block].no} · ${esc(B[bwk.block].name)}</span>
+    <span class="cb" style="--c:${B[bwk.block].color}">${L("Tahap", "Stage")} ${B[bwk.block].no} · ${esc(B[bwk.block].name)}</span>
     ${FUEL[bwk.fuel] ? `<span class="cb" style="--c:${FUEL[bwk.fuel].color}">${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bwk.fuel].name)}</span>` : ""}</p></div>`;
   // countdown
   // sesi berikutnya
@@ -3295,7 +3295,7 @@ function renderDash(){
   blockOrder.forEach(id => {
     const len = bWeeks(id).length, fill = Math.max(0, Math.min(1, (pos * N - i0) / len));
     segs += `<div class="jseg" style="flex:${len};--c:${B[id].color}"><span class="jf" style="width:${(fill*100).toFixed(1)}%"></span></div>`;
-    labels += `<span style="flex:${len}">${PH(B[id].phase)}${B[id].no}</span>`;
+    labels += `<span style="flex:${len}">${B[id].no}</span>`;
     i0 += len;
   });
   const jkPos = (weeks.findIndex(w => w.label === JK_WEEK) + 6.5/7) / N * 100;
@@ -3313,7 +3313,7 @@ function renderDash(){
   bindStrip(wEl);
   // blok & nutrisi di kartu perjalanan
   const bw = cur || weeks.find(w => w.days.some(d => d.date >= START));
-  jb.insertAdjacentHTML("beforeend", `<div class="jblk"><span>${cur ? L("Tahap sekarang", "Current stage") : L("Tahap pertama", "First stage")}: <b style="color:${B[bw.block].color}">${PH(B[bw.block].phase)}${B[bw.block].no} · ${esc(B[bw.block].name)}</b> · ${esc(bw.stage)}</span>${FUEL[bw.fuel] ? `<span class="tfuel" style="--fc:${FUEL[bw.fuel].color}"><i></i>${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bw.fuel].name)}</span>` : ""}</div>`);
+  jb.insertAdjacentHTML("beforeend", `<div class="jblk"><span>${cur ? L("Tahap sekarang", "Current stage") : L("Tahap pertama", "First stage")}: <b style="color:${B[bw.block].color}">${B[bw.block].no} · ${esc(B[bw.block].name)}</b> · ${esc(bw.stage)}</span>${FUEL[bw.fuel] ? `<span class="tfuel" style="--fc:${FUEL[bw.fuel].color}"><i></i>${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bw.fuel].name)}</span>` : ""}</div>`);
   // KPI
   const kp = document.getElementById("dKpi");
   kp.innerHTML = kpiHTML();

@@ -375,7 +375,7 @@ p2("base",
    sat=longrun("Long Run Steady — 25K", 25, "Steady konstan, rute favorit.", LR2_HR, LONG_FUEL_RACE),
    sun=recovery("Recovery Treadmill 0%", 5.0, "Treadmill, santai total."))
 
-# Build B8–B13
+# Build W35–W40
 p2("build",
    tue=easy("Easy + Strides", 8.0, "Easy + strides.", ["7,4 km easy", "6 × 100 m strides"]),
    wed=quality("Cruise Interval 4 × 2 km", WU_Q, 9.2, "Threshold panjang, fondasi stamina.",
@@ -421,7 +421,7 @@ p2("build",
    sun=recovery("Recovery Pasca-TT", 5.0, "Recovery murni."),
    note="Minggu time trial: Sabtu HM TT menggantikan long run.")
 
-# Peak B14–B17
+# Peak W41–W44
 p2("peak",
    tue=easy("Easy Pemulihan Pasca-TT", 7.0, "Easy pelan, di bawah HR 145.", hr="135–145 bpm"),
    wed=quality("Progression Run 10 km", W(1.0, "Jog pelan HR ≤ 135."), 10.0, "Easy → MP → threshold.",
@@ -453,7 +453,7 @@ p2("peak",
    sun=recovery("Recovery Flat", 6.0, "Super santai."),
    note="Minggu puncak. Setelah ini taper.")
 
-# Taper B18–B20
+# Taper W45–W47
 p2("taper",
    tue=easy("Easy Konstan", 8.0, "Easy rata, volume mulai turun."),
    wed=quality("MP Kontinu 8 km", WU_Q, 8.0, "Ritme race, volume lebih kecil.",
@@ -481,7 +481,7 @@ p2("taper",
            "Km 30–42: tahan 6:24. Kalau masih kuat di km 35, baru naikkan tempo",
            "Gel tiap 40–45 menit, minum sedikit di tiap WS"]),
         W(0.0, "Jalan pelan setelah finish, minum, makan."),
-        PACE_T("6:24 /km rata-rata (4:30)", "Pace final ditentukan dari HM TT minggu ke-13. Jangan ikut-ikutan pace orang di 10 km pertama.")),
+        PACE_T("6:24 /km rata-rata (4:30)", "Pace final ditentukan dari HM TT W40. Jangan ikut-ikutan pace orang di 10 km pertama.")),
    note="Race week. Total minggu ini sudah termasuk 42,2 km race.")
 
 # ---------------- Rakit kalender ----------------
@@ -506,7 +506,7 @@ BLOCKS = {
   "b4": dict(fuel="Isi bahan bakar · stop defisit", no=4, name="Build", phase=2, color="#6366f1",
              desc="26 Jul – 5 Sep. Marathon specific: MP kontinu, cruise interval, Yasso, long run 26 → 30 km. Ditutup HM Time Trial sebagai cek realistis target 4:30."),
   "b5": dict(fuel="Isi bahan bakar", no=5, name="Peak", phase=2, color="#e11d48",
-             desc="6 Sep – 3 Okt. Minggu terberat: long run 30–33 km, MP 10 km. Dress rehearsal full race kit di minggu ke-17."),
+             desc="6 Sep – 3 Okt. Minggu terberat: long run 30–33 km, MP 10 km. Dress rehearsal full race kit di W44."),
   "b6": dict(fuel="Isi bahan bakar · carb-load menjelang race", no=6, name="Taper & Race", phase=2, color="#ca8a04",
              desc="4 – 24 Okt. Volume turun bertahap, intensitas MP dijaga. Puncaknya JRF Full Marathon, Minggu 24 Okt 2027."),
 }
@@ -567,26 +567,26 @@ def gym_sets(base, mode, dow):
 
 # override per minggu-blok (label, dow) -> mode
 GYM_OVERRIDE = {
-  ("A04",0):"light", ("A16",0):"light",                     # Senin sebelum TT 5K / TT 10K (Rabu)
-  ("B01",0):"light", ("B01",3):"f2", ("B01",4):"light",      # minggu JAKIM
-  ("B02",0):"skip",                                         # sehari setelah JAKIM HM
-  ("B13",0):"light", ("B13",4):"light",                     # minggu HM Time Trial
-  ("B14",0):"light",                                        # pasca HM TT
-  ("B19",0):"light", ("B19",3):"light", ("B19",4):"light",
-  ("B20",0):"skip",  ("B20",3):"light", ("B20",4):"skip",   # race week
+  ("W9",0):"light", ("W21",0):"light",                     # Senin sebelum TT 5K / TT 10K (Rabu)
+  ("W28",0):"light", ("W28",3):"f2", ("W28",4):"light",      # minggu JAKIM
+  ("W29",0):"skip",                                         # sehari setelah JAKIM HM
+  ("W40",0):"light", ("W40",4):"light",                     # minggu HM Time Trial
+  ("W41",0):"light",                                        # pasca HM TT
+  ("W46",0):"light", ("W46",3):"light", ("W46",4):"light",
+  ("W47",0):"skip",  ("W47",3):"light", ("W47",4):"skip",   # race week
 }
 
 def gym_session(label, phase, stage, dow, variant, ramadan):
     mode = GYM_OVERRIDE.get((label, dow))
     if mode is None:
         if phase == 1: mode = "ramadan" if (ramadan or stage == "ramadan") else "f1"
-        elif stage in ("peak",) or label in ("B15","B16","B17","B18"): mode = "peak"
+        elif stage in ("peak",) or label in ("W42","W43","W44","W45"): mode = "peak"
         else: mode = "f2"
     g = GYM_MENU[dow]
     if mode == "skip":
         return dict(kind="gym", focus=g["focus"], variant="—", title="Mobility & Pemulihan",
                     items=[dict(name=n, sets=v) for n, v in MOBILITY],
-                    note="Tanpa beban. " + ("Pemulihan setelah race." if label == "B02" else "Race week: kaki disimpan untuk JRF."),
+                    note="Tanpa beban. " + ("Pemulihan setelah race." if label == "W29" else "Race week: kaki disimpan untuk JRF."),
                     sets=0, mode=mode)
     items = [dict(name=n, sets=gym_sets(b, mode, dow)) for n, b in g["menus"][variant]]
     return dict(kind="gym", focus=g["focus"], variant=variant, title=f"{g['focus']} · Menu {variant}",
@@ -633,15 +633,15 @@ weeks = []
 # Tahap 0: mulai Senin 30 Nov 2026 (aktif dari Selasa 1 Des)
 start = D(2026,11,30)
 for n, wk in enumerate(P0, 1):
-    weeks.append(build_week(start, wk, 1, f"P{n}", n))
+    weeks.append(build_week(start, wk, 1, f"W{len(weeks)+1}", n))
     start += dt.timedelta(days=7)
 assert start == D(2026,12,28), start
 for n, wk in enumerate(P1):
-    weeks.append(build_week(start, wk, 1, f"A{n:02d}", n))
+    weeks.append(build_week(start, wk, 1, f"W{len(weeks)+1}", n))
     start += dt.timedelta(days=7)
 assert start == D(2027,6,7), start
 for n, wk in enumerate(P2, 1):
-    weeks.append(build_week(start, wk, 2, f"B{n:02d}", n))
+    weeks.append(build_week(start, wk, 2, f"W{len(weeks)+1}", n))
     start += dt.timedelta(days=7)
 assert start == D(2027,10,25), start
 assert len(P1) == 23 and len(P2) == 20
@@ -657,10 +657,10 @@ FUEL = {
   "carb":    dict(name="Carb-load", color="#16a34a", desc="Tanpa defisit. 2–3 hari sebelum race perbanyak karbo; kurangi serat dan jangan coba makanan baru."),
 }
 def fuel_of(w):
-    if w["label"] in ("A22", "B01"): return "jaga"           # minggu menjelang & minggu JAKIM
+    if w["label"] in ("W27", "W28"): return "jaga"           # minggu menjelang & minggu JAKIM
     if w["stage"] == "Ramadhan Deload": return "puasa"
     if w["stage"] == "Lebaran": return "jaga"
-    if w["label"] == "B20": return "carb"
+    if w["label"] == "W47": return "carb"
     return {"b0": "defisit", "b1": "defisit", "b2": "defisit", "b3": "ringan"}.get(w["block"], "fuel")
 for w in weeks: w["fuel"] = fuel_of(w)
 

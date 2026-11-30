@@ -35,7 +35,6 @@
  "5:10–5:40 /km sesuai rep": "5:10–5:40 /km depending on the rep",
  "5:40–5:55 /km (bagian cepat)": "5:40–5:55 /km (fast parts)",
  "5:50–6:05 /km (bagian cepat)": "5:50–6:05 /km (fast parts)",
- "6 Sep – 3 Okt. Minggu terberat: long run 30–33 km, MP 10 km. Dress rehearsal full race kit di minggu ke-17.": "6 Sep – 3 Oct. Hardest weeks: long runs of 30–33 km, 10 km at MP. Full race-kit dress rehearsal in week 17.",
  "6 × (600 m @ 5:30–5:40 /km + 400 m @ 6:30–6:40 /km), tanpa berhenti": "6 × (600 m @ 5:30–5:40 /km + 400 m @ 6:30–6:40 /km), no stopping",
  "6 × 100 m strides (± 85% effort, rileks, bukan sprint)": "6 × 100 m strides (± 85% effort, relaxed, not a sprint)",
  "6 × 200 m tanjakan, effort kuat tapi form tegak": "6 × 200 m uphill, strong effort with upright form",
@@ -230,7 +229,6 @@
  "Naik bertahap dari easy ke threshold.": "Build gradually from easy to threshold.",
  "Ngabuburun Pre-Buka": "Pre-Iftar Easy Run",
  "Pace abaikan di tanjakan. HR boleh sampai 182.": "Ignore pace on the hill. HR may reach 182.",
- "Pace final ditentukan dari HM TT minggu ke-13. Jangan ikut-ikutan pace orang di 10 km pertama.": "Final pace is set from the week-13 HM TT. Don't chase other runners' pace in the first 10 km.",
  "Pace ikut HR. Kalau panas dan HR naik, pelankan, jangan dipaksa.": "Pace follows HR. If it's hot and HR rises, slow down, don't force it.",
  "Pace utama, HR guard 155–165. Kalau HR > 168 sebelum separuh sesi, turunkan 5–10 dtk/km.": "Main pace, HR guard 155–165. If HR > 168 before halfway, slow 5–10 s/km.",
  "Pasca-tarawih. Mulai HR 135, 1 km terakhir HR 145.": "After tarawih. Start at HR 135, last 1 km at HR 145.",
@@ -564,5 +562,7 @@
  "Rumus kalibrasi: MP tahap ini = pace HM JAKIM + 25–30 dtk/km.": "Calibration formula: this stage's MP = JAKIM HM pace + 25–30 s/km.",
  "Steady konstan. Long run 30K pertama tahap ini.": "Constant steady. First 30K long run of this stage.",
  "Tahap Peak: volume dipangkas, beban tetap. Kaki harus segar untuk Rabu & long run.": "Peak stage: volume cut, load kept. Legs must be fresh for Wednesday & the long run.",
- "Minggu 1 tahap: JAKIM HM sebagai tes awal. Minggu (race) menggantikan recovery run.": "Stage week 1: JAKIM HM as the baseline test. Sunday (race) replaces the recovery run."
+ "Minggu 1 tahap: JAKIM HM sebagai tes awal. Minggu (race) menggantikan recovery run.": "Stage week 1: JAKIM HM as the baseline test. Sunday (race) replaces the recovery run.",
+ "6 Sep – 3 Okt. Minggu terberat: long run 30–33 km, MP 10 km. Dress rehearsal full race kit di W44.": "6 Sep – 3 Oct. Hardest weeks: long runs of 30–33 km, 10 km at MP. Full race-kit dress rehearsal in W44.",
+ "Pace final ditentukan dari HM TT W40. Jangan ikut-ikutan pace orang di 10 km pertama.": "Final pace is set from the W40 HM TT. Don't chase other runners' pace in the first 10 km."
 }

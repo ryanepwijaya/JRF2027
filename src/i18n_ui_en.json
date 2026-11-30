@@ -76,9 +76,7 @@
  "Deload. Lari setelah tarawih atau ngabuburun pendek. Tanpa sesi berat saat puasa.": "Deload. Run after tarawih or a short run before iftar. No hard sessions while fasting.",
  "🕌 Latih jeda sholat": "🕌 Practice the prayer stop",
  "⚡ Asupan saat long run": "⚡ Fueling on long runs",
- "≥ 18 km: gel/karbo tiap ± 45 menit. Mulai B07: simulasi WS tiap 2,5–3 km seperti JRF.": "≥ 18 km: gel/carbs every ± 45 minutes. From B07: simulate aid stations every 2.5–3 km like JRF.",
  "🎯 Target 4:30 ambisius": "🎯 4:30 is ambitious",
- "Butuh 6:24/km selama 42 km. Kalau HM TT minggu ke-13 > 2:12, turunkan target ke 4:40–4:45.": "It needs 6:24/km for 42 km. If the week-13 HM TT is > 2:12, lower the target to 4:40–4:45.",
  "Libur Nasional & Cuti Bersama 2027": "2027 National Holidays & Collective Leave",
  "SKB 3 Menteri, 15 Sep 2026. Cuti bersama ASN final mengikuti Keppres.": "Joint Ministerial Decree, 15 Sep 2026. Final civil-servant collective leave follows the Presidential Decree.",
  "Hari lari → dikosongkan": "Run day → left open",
@@ -173,7 +171,7 @@
  "FASE B →": "PHASE B →",
  "__patterns": [
   [
-   "Benchmark · ([AB]\\d\\d)",
+   "Benchmark · (W\\d+)",
    "Benchmark · $1"
   ],
   [
@@ -322,10 +320,8 @@
  "Geser kiri/kanan untuk lihat hari lain": "Swipe left/right to see other days",
  "Aturan": "Rules",
  "Libur": "Holidays",
- "setelah TT 5K (A04), TT 10K (A16), JAKIM (B01), dan HM Time Trial (B13): MP = pace HM + 25–30 dtk/km.": "after the 5K TT (A04), 10K TT (A16), JAKIM (B01), and HM Time Trial (B13): MP = HM pace + 25–30 s/km.",
  "Panduan": "Guide",
  "HR max ± 191 bpm (tertinggi tercatat di race 188–189). LTHR ± 178–180: di HM JRF 2025 & 2026 rata-rata HR 173 selama 2+ jam. Pace di atas titik awal per Des 2026 (BB ± 71 kg).": "HR max ± 191 bpm (highest recorded in races: 188–189). LTHR ± 178–180: in the JRF HM 2025 & 2026 average HR was 173 for 2+ hours. Paces above are starting points as of Dec 2026 (± 71 kg).",
- "Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT minggu ke-13 > 2:12, turunkan target ke 4:40–4:45.": "It needs 6:24/km for 42 km. Weight is the lever: JRF HM 2025 was 2:02 at ± 66 kg, JRF 2026 was 2:16 at ± 73 kg with the same HR. If the week-13 HM TT is > 2:12, lower the target to 4:40–4:45.",
  "Senin lower, Kamis upper, Jumat shoulder & core. Senin & Kamis hari puasa, jadi gym malam setelah Isya. Menu A/B bergantian tiap minggu; jumlah set menyesuaikan fase. Karena Senin leg day, Selasa selalu easy dan leg day jangan sampai gagal (Rabu ada sesi kualitas).": "Monday lower, Thursday upper, Friday shoulder & core. Monday & Thursday are fasting days, so gym is at night after Isha. Menus A/B alternate weekly; set counts follow the phase. Because Monday is leg day, Tuesday is always easy and leg day never goes to failure (Wednesday has the quality session).",
  "🧭 Penjelasan Tahap": "🧭 Stage Guide",
  "Penjelasan Tahap": "Stage Guide",
@@ -340,6 +336,9 @@
  "Fase B · Persiapan Spesifik": "Phase B · Specific Prep",
  "Tahap 3–6 · spesifik marathon · 7 Jun – 24 Okt · 4 lari/mgg": "Stages 3–6 · marathon-specific · 7 Jun – 24 Oct · 4 runs/wk",
  "Tahap 0–2 · diet & base aerobik · 1 Des – 6 Jun · 3–4 lari/mgg": "Stages 0–2 · diet & aerobic base · 1 Dec – 6 Jun · 3–4 runs/wk",
- "km/minggu · warna = tahap · A = minggu Fase A, B = minggu Fase B": "km/week · color = stage · A = Phase A week, B = Phase B week",
- "Tahap": "Stages"
+ "Tahap": "Stages",
+ "setelah TT 5K (W9), TT 10K (W21), JAKIM (W28), dan HM Time Trial (W40): MP = pace HM + 25–30 dtk/km.": "after the 5K TT (W9), 10K TT (W21), JAKIM (W28), and HM Time Trial (W40): MP = HM pace + 25–30 s/km.",
+ "≥ 18 km: gel/karbo tiap ± 45 menit. Mulai W34: simulasi WS tiap 2,5–3 km seperti JRF.": "≥ 18 km: gel/carbs every ± 45 minutes. From W34: simulate aid stations every 2.5–3 km like JRF.",
+ "Butuh 6:24/km selama 42 km. Kuncinya BB: HM JRF 2025 2:02 di ± 66 kg, JRF 2026 2:16 di ± 73 kg dengan HR sama. Kalau HM TT W40 > 2:12, turunkan target ke 4:40–4:45.": "It needs 6:24/km for 42 km. Weight is the lever: JRF HM 2025 was 2:02 at ± 66 kg, JRF 2026 was 2:16 at ± 73 kg with the same HR. If the W40 HM TT is > 2:12, lower the target to 4:40–4:45.",
+ "km/minggu · warna = tahap · garis putus = mulai Fase B": "km/week · color = stage · dashed line = Phase B starts"
 }
