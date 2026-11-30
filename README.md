@@ -50,3 +50,4 @@ Pengaman: salah PIN 5× → terkunci 15 menit; jeda 3 menit antar-sinkron; routi
 - `data/races_meta.json` — daftar race, ditulis manual (nama, tanggal, sepatu, target, catatan/pelajaran).
 - `python3 src/race_process.py <slug> <stream.json>` — olah stream Strava (resolusi penuh) jadi `races/<slug>.json` (split per km & 5 km, grafik per 100 m, rute) dan `data/races_stats.json` (ringkasan, paruh 1 vs 2, HR drift, zona, best effort, jalan kaki).
 - `data/seasons.json` — daftar training block (aktif / arsip).
+- `python3 src/archive_import.py <id> <history.json> <recap.md> <tahun>` — impor arsip training block lama (plan vs realisasi per sesi) jadi `archive/<id>.json`, tampil di Races → Training blocks.

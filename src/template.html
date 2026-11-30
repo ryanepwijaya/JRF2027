@@ -1622,6 +1622,45 @@ body[data-view="races"] #v-races{display:block}
 .rd-s5 .v{font-family:var(--disp);font-size:24px;font-weight:800;line-height:1.05}
 .rd-s5 .s{font-size:11.5px;font-family:var(--mono);color:var(--ink2)}
 .rd-load{padding:30px;text-align:center;color:var(--ink3)}
+
+/* ===== ARSIP TRAINING BLOCK ===== */
+body[data-view="archive"] #v-archive{display:block}
+#v-archive{padding-bottom:40px}
+@media (max-width:900px){ #v-archive{padding-bottom:96px} }
+.ar-lang{margin:12px 2px 0;font-size:12.5px;color:var(--ink3)}
+.ar-wks{display:grid;gap:8px}
+.ar-wk{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.ar-wh{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto 20px;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ar-n{font-family:var(--disp);font-size:24px;font-weight:800;font-style:italic;color:var(--rc)}
+.ar-t b{display:block;font-size:14px}
+.ar-t span{font-size:12px;color:var(--ink3)}
+.ar-km{text-align:right;font-family:var(--mono);font-size:12px;color:var(--ink3);white-space:nowrap}
+.ar-km b{font-family:var(--disp);font-size:22px;color:var(--ink);margin-right:3px}
+.ar-ct{font-size:12px;color:var(--ink2);white-space:nowrap}
+.ar-wh .bchev{transition:transform .2s;color:var(--ink3)}
+.ar-wk.open .bchev{transform:rotate(180deg)}
+.ar-wb{display:none;padding:0 14px 14px}
+.ar-wk.open .ar-wb{display:block}
+.ar-note{margin:0 0 10px;font-size:12.5px;color:var(--ink2);padding:8px 10px;border-radius:10px;background:var(--soft)}
+.ar-days{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.ar-day{position:relative;padding:10px 12px 10px 14px;border-radius:12px;background:var(--soft);border-left:4px solid var(--tc);font-size:12.5px;min-width:0}
+.ar-dh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ar-dd{font-weight:800;font-size:12px}
+.ar-ty{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--tc) 75%,var(--ink))}
+.ar-st{margin-left:auto;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--sc) 16%,transparent);color:color-mix(in srgb,var(--sc) 80%,var(--ink));white-space:nowrap}
+.ar-pn{font-weight:800;font-size:13.5px;margin-top:6px}
+.ar-pm{color:var(--ink2);margin-top:3px}
+.ar-real{margin-top:6px;font-family:var(--mono);font-size:12px}
+.ar-real b{font-size:13px}
+.ar-mv{margin-top:4px;font-size:11.5px;color:var(--gold-text,var(--gold));font-weight:700}
+.ar-nt{margin-top:6px;font-size:12px;line-height:1.45;color:var(--ink2);word-break:break-word}
+.ar-more{margin-top:6px}
+.ar-more summary{cursor:pointer;font-size:11.5px;font-weight:700;color:var(--brand-text)}
+.ar-more p{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--ink2)}
+.ar-more .ar-desc{font-style:italic}
+.ar-src summary{cursor:pointer;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.ar-src ul{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink2);line-height:1.55}
+@media (max-width:900px){ .ar-wh{grid-template-columns:44px minmax(0,1fr) auto 18px;gap:10px} .ar-ct{display:none} }
 </style>
 </head>
 <body>
@@ -1748,6 +1787,7 @@ body[data-view="races"] #v-races{display:block}
 <section class="view wrap" id="v-progress"></section>
 <section class="view wrap" id="v-more"></section>
 <section class="view wrap" id="v-races"></section>
+<section class="view wrap" id="v-archive"></section>
 <section class="view wrap" id="v-moredetail"><div class="vhead"><button class="back" id="moreBack">‹ More</button></div><div id="moreSlot"></div></section>
 
 <div class="sheet-back" id="sheet" hidden>
@@ -2234,14 +2274,15 @@ const viewRoots = v => v === "home" ? [document.querySelector(".hero")] : v === 
 
 // ---------- BOTTOM NAV + HALAMAN (HP) ----------
 const bnav = document.getElementById("bnav");
-const VIEWS = ["home", "program", "today", "progress", "more", "moredetail", "races"];
+const VIEWS = ["home", "program", "today", "progress", "more", "moredetail", "races", "archive"];
 let curView = "today", movedPage = null, progTab = "lari";
 const scrollMem = {};
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
 const DEFAULT_VIEW = () => isMobile() ? "today" : "home";
 function setNav(k, full){
+  if (k === "archive") k = "races";
   bnav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.nav === k || (k === "races" && b.dataset.nav === "more")));
-  document.querySelectorAll("#tnav .tlinks a").forEach(a => a.classList.toggle("on", a.dataset.go === full || (a.dataset.go === k && !full.includes("/"))  || (k === "progress" && a.dataset.go === "progress")));
+  document.querySelectorAll("#tnav .tlinks a").forEach(a => a.classList.toggle("on", a.dataset.go === full || (a.dataset.go === k && !full.includes("/"))  || (k === "progress" && a.dataset.go === "progress") || (k === "races" && a.dataset.go === "races")));
 }
 const isoToday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
 const LONGDAY = d => `${DAYS[(d.getDay()+6)%7]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
@@ -2269,6 +2310,7 @@ function applyView(hash){
   if (v === "progress") renderProgress(document.getElementById("v-progress"), true);
   if (v === "more") renderMore();
   if (v === "races") renderRaces(sub);
+  if (v === "archive") renderArchive(sub);
   if (v === "moredetail") {
     const ids = PAGE_GROUPS[sub] || [sub], slot = document.getElementById("moreSlot");
     slot.className = PAGE_GROUPS[sub] ? "pg-group pg-" + sub : "";
@@ -2770,10 +2812,11 @@ function renderRaces(sub){
   }
   // arsip training block
   if (SEASONS.length) h += `<div class="rh-sec"><h3>Training blocks</h3><p>${L("Satu block per tahun, satu race utama. Block lama tetap bisa dibuka.", "One block a year, one A race. Past blocks stay open.")}</p><div class="rh-blocks">` +
-    SEASONS.map(s => `<button class="rh-blk" ${s.status === "active" ? 'data-go-prog="1"' : "disabled"} style="--bc:${s.color}"><span class="yr">${esc(s.badge)}</span><span><div class="bt">${esc(s.name)}</div><div class="bs">${esc(s.sub)}</div></span><span class="st${s.status === "active" ? " on" : ""}">${s.status === "active" ? L("Aktif", "Active") : esc(s.statusLabel || L("Arsip", "Archive"))}</span></button>`).join("") + `</div></div>`;
+    SEASONS.map(s => `<button class="rh-blk" ${s.status === "active" ? 'data-go-prog="1"' : s.link ? `data-link="${s.link}"` : "disabled"} style="--bc:${s.color}"><span class="yr">${esc(s.badge)}</span><span><div class="bt">${esc(s.name)}</div><div class="bs">${esc(s.sub)}</div></span><span class="st${s.status === "active" ? " on" : ""}">${s.status === "active" ? L("Aktif", "Active") : esc(s.statusLabel || L("Arsip", "Archive"))}</span></button>`).join("") + `</div></div>`;
   el.innerHTML = h;
   el.querySelectorAll("[data-race]").forEach(b => b.addEventListener("click", () => navigate("races/" + b.dataset.race)));
   el.querySelectorAll("[data-go-prog]").forEach(b => b.addEventListener("click", () => navigate("program")));
+  el.querySelectorAll("[data-link]").forEach(b => b.addEventListener("click", () => navigate(b.dataset.link)));
 }
 function renderRaceDetail(el, slug){
   const r = RHIST.find(x => x.slug === slug);
@@ -2910,6 +2953,84 @@ function raceChart(host, S, st){
   const leave = () => { g.style.display = "none"; host.classList.remove("hov"); };
   svg.addEventListener("mousemove", move); svg.addEventListener("mouseleave", leave);
   svg.addEventListener("touchstart", move, {passive: true}); svg.addEventListener("touchmove", move, {passive: true}); svg.addEventListener("touchend", () => setTimeout(leave, 1200));
+}
+
+
+// ---------- ARSIP TRAINING BLOCK (plan vs realisasi) ----------
+const acache = {};
+const ATYPE = {"Easy": "var(--easy)", "Long Run": "var(--long)", "Speed": "var(--qual)", "Threshold": "var(--qual)", "Recovery": "var(--rec)", "Gym": "var(--gym)", "FM RACE": "var(--race)"};
+const ASTAT = {completed: ["var(--ok)", L("Selesai", "Done")], modified: ["var(--gold)", L("Berubah", "Modified")], skipped: ["var(--race)", L("Dilewati", "Skipped")], no_data: ["var(--ink3)", L("Tanpa data", "No data")]};
+const mdb = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const DAYN = {Sen: L("Sen", "Mon"), Sel: L("Sel", "Tue"), Rab: L("Rab", "Wed"), Kam: L("Kam", "Thu"), Jum: L("Jum", "Fri"), Sab: L("Sab", "Sat"), Min: L("Min", "Sun")};
+function renderArchive(id){
+  const el = document.getElementById("v-archive");
+  const s = SEASONS.find(x => x.id === id);
+  el.innerHTML = `<button class="rd-back" data-back>‹ Races</button><div class="rd-load">${L("Memuat arsip…", "Loading archive…")}</div>`;
+  el.querySelector("[data-back]").addEventListener("click", () => navigate("races"));
+  if (!s) { el.querySelector(".rd-load").textContent = L("Arsip tidak ditemukan.", "Archive not found."); return; }
+  const done = a => { acache[id] = a; if (curView === "archive") fillArchive(el, s, a); };
+  if (acache[id]) done(acache[id]);
+  else fetch("/archive/" + id + ".json").then(x => x.json()).then(done).catch(() => { const l = el.querySelector(".rd-load"); if (l) l.textContent = L("Gagal memuat arsip (offline?).", "Couldn't load the archive (offline?)."); });
+}
+function fillArchive(el, s, a){
+  const sm = a.summary, race = RHIST.find(r => r.slug === s.race);
+  const stat = (k, v, u) => `<div><div class="k">${k}</div><div class="v">${v}${u ? `<small>${u}</small>` : ""}</div></div>`;
+  // grafik volume mingguan
+  const W = a.weeks, mx = Math.max(...W.map(w => Math.max(w.plan_km || 0, w.real_km || 0))) * 1.1, cw = 1000 / W.length;
+  const phases = [...new Set(W.map(w => w.phase))], PC = ["var(--easy)", "var(--long)", "var(--rec)", "var(--qual)", "var(--gym)", "var(--gold)", "var(--race)", "var(--accent)"];
+  const phc = p => PC[phases.indexOf(p) % PC.length];
+  let bars = "";
+  for (let y = 0; y <= mx; y += 20) bars += `<line class="gl" x1="0" x2="1000" y1="${(180 - y / mx * 170).toFixed(1)}" y2="${(180 - y / mx * 170).toFixed(1)}"/><text class="ax" x="-6" y="${(183 - y / mx * 170).toFixed(1)}" text-anchor="end">${y}</text>`;
+  W.forEach((w, i) => { const x = i * cw, ph = (w.plan_km || 0) / mx * 170, rh = (w.real_km || 0) / mx * 170;
+    bars += `<g><title>W${w.n} · ${w.phase} · plan ${w.plan_txt || "–"} km · ${L("realisasi", "actual")} ${w.real_km ?? "–"} km</title>
+      <rect x="${(x + cw * .14).toFixed(1)}" y="${(180 - ph).toFixed(1)}" width="${(cw * .72).toFixed(1)}" height="${ph.toFixed(1)}" rx="4" fill="none" stroke="var(--ink3)" stroke-dasharray="3 3"/>
+      <rect x="${(x + cw * .24).toFixed(1)}" y="${(180 - rh).toFixed(1)}" width="${(cw * .52).toFixed(1)}" height="${Math.max(rh, 0).toFixed(1)}" rx="4" fill="${phc(w.phase)}"/>
+      <text class="ax" x="${(x + cw / 2).toFixed(1)}" y="196" text-anchor="middle">${w.n}</text></g>`; });
+  const vol = `<div class="rd-chart"><svg viewBox="-30 0 1040 205" role="img" aria-label="${L("Volume mingguan plan vs realisasi", "Weekly volume plan vs actual")}">${bars}</svg></div>
+    <div class="rd-leg"><span><i style="background:none;border:1px dashed var(--ink3);height:8px"></i>Plan</span>${phases.map(p => `<span><i style="background:${phc(p)}"></i>${esc(p)}</span>`).join("")}</div>`;
+  // long run
+  const lr = `<div class="rh-scroll"><table class="rd-split" style="min-width:520px"><thead><tr><th>Wk</th><th>${L("Tanggal", "Date")}</th><th>Plan</th><th>${L("Realisasi", "Actual")}</th><th>Pace</th><th>HR</th><th>Status</th></tr></thead><tbody>` +
+    a.longruns.map(r => `<tr><td>${r.Wk}</td><td>${esc(r.Tanggal)}</td><td>${esc(r.Plan)}</td><td>${esc(r.Realisasi)}</td><td>${esc(r.Pace)}</td><td>${esc(r.HR)}</td><td>${stChip(r.Status)}</td></tr>`).join("") + `</tbody></table></div>`;
+  // minggu
+  const weeks = W.map(w => `<div class="ar-wk" data-wk="${w.n}"><button class="ar-wh"><span class="ar-n">W${w.n}</span><span class="ar-t"><b>${esc(w.phase)}</b><span>${esc(w.range || "")}</span></span>
+      <span class="ar-km"><b>${w.real_km ?? "–"}</b><span>/ ${esc(w.plan_txt || "–")} km</span></span><span class="ar-ct">${L("Lari", "Runs")} ${esc(w.runs || "–")} · Gym ${esc(w.gym || "–")}</span><span class="bchev">▾</span></button>
+      <div class="ar-wb">${w.note ? `<p class="ar-note">${mdb(w.note)}</p>` : ""}<div class="ar-days">${w.days.map(dayCard).join("")}</div></div></div>`).join("");
+  el.innerHTML = `<button class="rd-back" data-back>‹ Races</button>
+    <section class="rd-hero" style="--rc:${s.color}">
+      <div class="rd-eb"><span class="rh-cat">${L("ARSIP", "ARCHIVE")}</span><span>${esc(a.intro.split(" · ")[0] || "")}</span></div>
+      <div class="rd-name">${esc(s.name)}</div><div class="rd-sub">${esc(a.intro.split(" · ").slice(1).join(" · "))}</div>
+      <div class="rd-big"><div class="rd-time">${race ? fmtDur(race.st.elapsed) : "–"}<small>${race ? esc(race.name) : ""}</small></div></div>
+      <div class="rd-stats">${stat(L("Km lari", "Run km"), fmt(sm.total_km), "/ " + fmt(sm.plan_km))}${stat(L("Sesi lari", "Run sessions"), sm.runs_done, "/ " + sm.runs_planned)}
+        ${stat(L("Sesi gym", "Gym sessions"), sm.gym_done, "/ " + sm.gym_planned)}${stat(L("Long run ≥ 25 km", "Long runs ≥ 25 km"), sm.lr25, "×")}
+        ${stat(L("Long run terjauh", "Longest run"), fmt(sm.lr_max), "km")}${stat(L("Minggu", "Weeks"), W.length, "")}</div>
+      ${race ? `<div class="rd-tags"><button class="rd-tag" data-race="${race.slug}" style="border:0;cursor:pointer;color:inherit;font:inherit;font-weight:700">${L("Lihat analisis race", "See race analysis")} › </button></div>` : ""}
+    </section>
+    ${LANG === "en" ? `<p class="ar-lang">Archive notes are in Indonesian, as written during the block.</p>` : ""}
+    <div class="rd-grid" style="--rc:${s.color}">
+      <div class="rd-card c12"><h4>${L("Volume mingguan", "Weekly volume")} <span>${L("garis putus = plan · batang = realisasi", "dashed = plan · bar = actual")}</span></h4>${vol}</div>
+      <div class="rd-card c7"><h4>${L("Hasil utama", "Key results")}</h4><ol class="rd-lessons">${a.highlights.map(x => `<li>${mdb(x)}</li>`).join("")}</ol></div>
+      <div class="rd-card c5"><h4>${L("Pola yang terlihat", "Patterns in the data")}</h4><ol class="rd-lessons">${a.patterns.map(x => `<li>${mdb(x)}</li>`).join("")}</ol></div>
+      <div class="rd-card c12"><h4>${L("Long run: plan vs realisasi", "Long runs: plan vs actual")}</h4>${lr}</div>
+      <div class="rd-card c12"><h4>${L("20 minggu, sesi per sesi", "20 weeks, session by session")} <span>${L("ketuk minggu untuk membuka", "tap a week to open")}</span></h4><div class="ar-wks">${weeks}</div></div>
+      <div class="rd-card c12"><details class="ar-src"><summary>${L("Catatan sumber data & keterbatasan", "Data sources & limitations")}</summary><ul>${a.sources.map(x => `<li>${mdb(x)}</li>`).join("")}</ul></details></div>
+    </div>`;
+  el.querySelector("[data-back]").addEventListener("click", () => navigate("races"));
+  el.querySelectorAll("[data-race]").forEach(b => b.addEventListener("click", () => navigate("races/" + b.dataset.race)));
+  el.querySelectorAll(".ar-wh").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+  animIn(el);
+}
+function stChip(st){ const [c, t] = ASTAT[st] || [ "var(--ink3)", st ]; return `<span class="ar-st" style="--sc:${c}">${t}</span>`; }
+function dayCard(d){
+  const p = d.plan, r = d.real, c = ATYPE[d.type] || "var(--ink3)", run = d.type !== "Gym";
+  const date = pd(d.date);
+  const real = r.status === "no_data" ? "" : run && (r.km || r.km_txt)
+    ? `<div class="ar-real"><b>${esc(r.km_txt || r.km)} km</b>${r.pace ? ` · ${esc(r.pace)}/km` : ""}${r.hr ? ` · HR ${esc(r.hr)}` : ""}${r.rpe ? ` · RPE ${esc(r.rpe)}` : ""}</div>` : "";
+  return `<div class="ar-day" style="--tc:${c}"><div class="ar-dh"><span class="ar-dd">${DAYN[d.day] || d.day} ${date.getDate()} ${MON[date.getMonth()]}</span><span class="ar-ty">${esc(d.type)}</span>${stChip(r.status)}</div>
+    <div class="ar-pn">${esc(p.name || "–")}</div>
+    ${run && (p.dist || p.hr || p.pace) && p.dist !== "0 km" ? `<div class="ar-pm">Plan: ${[p.dist, p.hr && p.hr !== "–" ? "HR " + p.hr : "", p.pace && p.pace !== "–" ? p.pace : ""].filter(Boolean).map(esc).join(" · ")}</div>` : ""}
+    ${p.main ? `<details class="ar-more"><summary>${run ? L("Menu plan", "Planned session") : L("Gerakan plan", "Planned exercises")}</summary>${p.warmup ? `<p><b>WU</b> ${esc(p.warmup)}</p>` : ""}<p><b>${run ? "Main" : "Plan"}</b> ${esc(p.main)}</p>${p.cooldown ? `<p><b>CD</b> ${esc(p.cooldown)}</p>` : ""}${p.desc ? `<p class="ar-desc">${esc(p.desc)}</p>` : ""}</details>` : ""}
+    ${real}${d.moved ? `<div class="ar-mv">${L("Dipindah ke", "Moved to")} ${fd(d.moved)}</div>` : ""}
+    ${r.notes || r.shoes || r.weather ? `<div class="ar-nt">${r.shoes ? `👟 ${esc(r.shoes)}<br>` : ""}${r.weather ? `☁ ${esc(r.weather)}<br>` : ""}${r.notes ? esc(r.notes) : ""}</div>` : ""}</div>`;
 }
 
 bnav.addEventListener("click", e => {
