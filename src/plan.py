@@ -549,6 +549,7 @@ def gym_sets(base, mode, dow):
 
 # override per minggu-blok (label, dow) -> mode
 GYM_OVERRIDE = {
+  ("A04",0):"light", ("A16",0):"light",                     # Senin sebelum TT 5K / TT 10K (Rabu)
   ("B01",0):"light", ("B01",3):"f2", ("B01",4):"light",      # minggu JAKIM
   ("B02",0):"skip",                                         # sehari setelah JAKIM HM
   ("B13",0):"light", ("B13",4):"light",                     # minggu HM Time Trial
