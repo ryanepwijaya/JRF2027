@@ -1,11 +1,14 @@
-# Road to JRF 2027 🏃‍♂️
+# Training Block · Ryan 🏃‍♂️
 
-Program lari menuju **Jakarta Running Festival 2027 – Full Marathon** (Minggu, 24 Oktober 2027).
+Web app latihan pribadi Ryan (@ryanepwijaya): **satu training block per tahun, satu race utama**, plus riwayat race detail.
+Live: https://ryan-training-block.vercel.app (link lama jrf-fm-2027.vercel.app tetap jalan).
+
+**Block aktif: Jakarta Running Festival 2027 – Full Marathon** (Minggu, 24 Oktober 2027).
 Target finish ≤ 4:30 (COT 5 jam, cadangan 30 menit untuk sholat, WS & darurat).
 
 - **Blok 0 · Base Awal** — 1 – 27 Des 2026 (ritme normal: easy, quality, long run 12 → 14 km)
-- **Fase 1 · Diet & Base** — 28 Des 2026 – 6 Jun 2027 (lari Sel/Kam/Sab, Minggu off)
-- **Fase 2 · Blok Intensif 20 minggu** — 7 Jun – 24 Okt 2027 (lari Sel/Kam/Sab/Min)
+- **Fase 1 · Diet & Base** — 28 Des 2026 – 6 Jun 2027 (lari Sel/Rab/Sab, Minggu off; Senin & Kamis puasa = gym)
+- **Fase 2 · Blok Intensif 20 minggu** — 7 Jun – 24 Okt 2027 (lari Sel/Rab/Sab/Min)
 - 6 blok: Base & Diet → Aerobic Rebuild → Base Building → Build → Peak → Taper & Race
 - Libur nasional & cuti bersama 2027 (SKB 3 Menteri) dikosongkan; Ramadhan ± 8 Feb – 9 Mar = deload
 
@@ -41,3 +44,9 @@ Tombol → PIN 6 digit → `api/sync.js` (fungsi Vercel) cek PIN → menjalankan
 Env Vercel: `SYNC_PIN`, `ROUTINE_ID` (trig_…), `ROUTINE_TOKEN` (dibuat di claude.ai/code/routines → routine → Add trigger → API → Generate token).
 Pengaman: salah PIN 5× → terkunci 15 menit; jeda 3 menit antar-sinkron; routine maks 30×/jam. Berat badan/InBody tetap manual.
 
+
+## Races (riwayat race)
+
+- `data/races_meta.json` — daftar race, ditulis manual (nama, tanggal, sepatu, target, catatan/pelajaran).
+- `python3 src/race_process.py <slug> <stream.json>` — olah stream Strava (resolusi penuh) jadi `races/<slug>.json` (split per km & 5 km, grafik per 100 m, rute) dan `data/races_stats.json` (ringkasan, paruh 1 vs 2, HR drift, zona, best effort, jalan kaki).
+- `data/seasons.json` — daftar training block (aktif / arsip).

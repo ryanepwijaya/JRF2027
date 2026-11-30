@@ -1,0 +1,7 @@
+{
+ "note": "Satu training block per tahun. status: active | archive | soon",
+ "seasons": [
+  {"id": "2027-jrf", "badge": "27", "name": "Block 2026/27 · JRF Full Marathon", "sub": "1 Des 2026 – 24 Okt 2027 · target ≤ 4:30", "status": "active", "color": "#ff5a1f"},
+  {"id": "2026-bormar", "badge": "26", "name": "Block 2026 · Borobudur Marathon", "sub": "20 minggu, 29 Jun – 15 Nov 2026 · finish 5:55:33", "status": "soon", "statusLabel": "Segera", "color": "#e11d48"}
+ ]
+}

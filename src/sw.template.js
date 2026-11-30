@@ -1,4 +1,4 @@
-// Service worker Road to JRF 2027 — dibuat otomatis oleh build.py (versi: __VERSION__)
+// Service worker Training Block · Ryan — dibuat otomatis oleh build.py (versi: __VERSION__)
 const CACHE = "jrf2027-__VERSION__";
 const CORE = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png"];
 

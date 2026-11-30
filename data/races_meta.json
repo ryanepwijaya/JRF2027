@@ -1,0 +1,66 @@
+{
+ "note": "Daftar race (ditulis manual). Angka detail dihitung src/race_process.py dari stream Strava → data/races_stats.json + races/<slug>.json.",
+ "races": [
+  {
+   "slug": "2026-11-15-borobudur-fm",
+   "name": "Borobudur Marathon 2026",
+   "short": "Bormar",
+   "cat": "FM",
+   "date": "2026-11-15",
+   "start": "04:30",
+   "place": "Candi Borobudur, Magelang",
+   "first": "Full marathon pertama",
+   "target": "Sub-5:30 (minimal sub-6)",
+   "verdict": "Sub-6 tercapai, sub-5:30 belum",
+   "shoe": "Adidas Hyperboost Run",
+   "strava": "20992113958",
+   "watch_sec": 21333,
+   "coros": {"tl": 897, "ate": 5.8, "ane": 0.1, "stride": 0.72},
+   "lessons": [
+    "Start terlalu panas untuk kebugaran saat itu: km 4–7 HR sudah 160–164, km 14–26 naik ke 172–188. Di long run 30K latihan, HR kamu cuma 154.",
+    "Mulai melambat di km 25. Paruh kedua 25 menit lebih lambat dari paruh pertama, dan total jalan kaki ± 1,5 jam (banyak di km 31–42).",
+    "Rute rolling (± 280 m naik) plus panas Magelang. Tanjakan di km 14 dan km 23 (± 20 m naik per km) jadi titik HR melonjak.",
+    "Untuk JRF 2027: batasi HR ≤ 162 sampai km 21, latihan tanjakan dan panas, dan turunkan BB."
+   ]
+  },
+  {
+   "slug": "2026-10-24-jrf-hm",
+   "name": "Jakarta Running Festival 2026 (HM)",
+   "short": "JRF HM",
+   "cat": "HM",
+   "date": "2026-10-24",
+   "start": "04:30",
+   "place": "GBK Senayan, Jakarta",
+   "target": "Sub-2:00",
+   "verdict": "Meleset 16 menit",
+   "shoe": "Adidas Adizero Evo SL (edisi JRF)",
+   "strava": "20706139798",
+   "coros": {"tl": 472, "ate": 5.1, "ane": 1.0, "stride": 0.84},
+   "lessons": [
+    "Dilari 3 minggu sebelum Bormar, seminggu setelah long run 32 km. Kaki belum segar.",
+    "Paruh kedua 52 detik lebih lambat dan HR naik dari 169 ke 177 (drift 5,8%). 61% waktu di zona 4.",
+    "Rute dan HR rata-rata sama dengan JRF 2025 (2:04:09, BB ± 66 kg), tapi 12 menit lebih lambat di BB ± 73 kg. BB adalah pembeda terbesar.",
+    "Masih punya tenaga di akhir: 450 m terakhir 5:47/km dengan HR 186."
+   ]
+  },
+  {
+   "slug": "2026-06-14-jakim-hm",
+   "name": "Jakarta International Marathon 2026 (HM)",
+   "short": "JAKIM HM",
+   "cat": "HM",
+   "date": "2026-06-14",
+   "start": "04:50",
+   "place": "Monas, Jakarta",
+   "target": null,
+   "verdict": null,
+   "shoe": "Adidas Adizero Takumi Sen 10",
+   "strava": "18910111960",
+   "coros": {"tl": 344, "ate": 4.7, "ane": 2.2, "stride": 0.85},
+   "lessons": [
+    "Split hampir rata: paruh kedua cuma 11 detik lebih lambat.",
+    "Tapi HR paruh pertama (173) lebih tinggi dari paruh kedua (166). Start terlalu bersemangat padahal kaki masih kuat, jadi ada ruang untuk negative split.",
+    "Total berhenti 3,5 menit (water station dan antre di rute padat)."
+   ]
+  }
+ ]
+}

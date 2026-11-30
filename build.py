@@ -6,6 +6,8 @@
 - src/icon.py          : generator ikon (jalankan terpisah kalau ikon diubah)
 - data/actuals.json    : realisasi latihan (Coros/Strava), diperbarui mingguan
 - data/body.json       : berat & komposisi tubuh
+- data/races_meta.json : daftar race (manual) · data/races_stats.json + races/*.json dari src/race_process.py
+- data/seasons.json    : daftar training block (satu per tahun)
 
 Cara pakai:  python3 build.py
 """
@@ -20,6 +22,17 @@ plan = json.loads(data)  # validasi
 for key, fn in [("actuals", "actuals.json"), ("body", "body.json")]:
     fp = os.path.join(ROOT, "data", fn)
     plan[key] = json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else None
+# riwayat race (meta manual + angka hasil src/race_process.py) & daftar training block
+rm = json.load(open(os.path.join(ROOT, "data", "races_meta.json"), encoding="utf-8"))["races"]
+rs = json.load(open(os.path.join(ROOT, "data", "races_stats.json"), encoding="utf-8"))
+plan["rhist"] = []
+for r in rm:
+    if r["slug"] not in rs: continue
+    det = json.load(open(os.path.join(ROOT, "races", r["slug"] + ".json")))
+    st = dict(rs[r["slug"]])
+    if r.get("watch_sec"): st["elapsed"] = r["watch_sec"]  # waktu resmi jam (Coros) kalau beda 1–2 dtk dari Strava
+    plan["rhist"].append(dict(r, st=st, spark=[x["pace"] for x in det["splits"] if x["km"] >= 0.99]))
+plan["seasons"] = json.load(open(os.path.join(ROOT, "data", "seasons.json"), encoding="utf-8"))["seasons"]
 trp = os.path.join(SRC, "i18n_data_en.json")
 plan["tr"] = json.load(open(trp, encoding="utf-8")) if os.path.exists(trp) else {}
 data = json.dumps(plan, ensure_ascii=False)

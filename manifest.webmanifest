@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Road to JRF 2027",
-  "short_name": "JRF 2027",
-  "description": "Ryan's running program for the Jakarta Running Festival 2027 Full Marathon — Phase A (Diet & Base) and Phase B (20-week Intensive Block).",
+  "name": "Training Block · Ryan",
+  "short_name": "Training Block",
+  "description": "Ryan's yearly training blocks and race history. Current block: Jakarta Running Festival 2027 Full Marathon.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
