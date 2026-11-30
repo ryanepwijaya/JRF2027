@@ -1237,12 +1237,12 @@ html[data-theme] .chip.now{--kc:var(--on-brand);--kbg:var(--accent);--kb:var(--a
 @media (hover:hover){ .kpi:hover{background:var(--s3)} }
 
 /* ---------- Journey ---------- */
-.jbar{height:14px;margin-top:34px;gap:3px}
+.jbar{height:14px;margin-top:18px;gap:3px}
 .jseg{border-radius:4px}
 .jseg::before{opacity:.24}
 .jmark,.jmark::after{animation:none}
-.jmark{top:-26px;bottom:auto;width:2px;height:40px;border-radius:1px;background:var(--gold)}
-.jmark::before{content:attr(data-l);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;padding:2px 7px;border-radius:6px;background:var(--gold);color:var(--on-brand);font-family:var(--mono);font-size:10.5px;font-weight:700;white-space:nowrap}
+.jmark{top:50%;bottom:auto;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--paper),0 0 0 5px color-mix(in srgb,var(--gold) 45%,transparent);transform:translate(-50%,-50%);z-index:2}
+.jmark::before{content:none}
 .jdot{width:18px;height:18px;background:var(--paper);border:0;box-shadow:inset 0 0 0 2px var(--race)}
 .jlabels{margin-top:8px}
 .jlabels span{font-size:11px;text-align:left}
@@ -1451,14 +1451,14 @@ footer{border-top:1px solid var(--line)}
 
 @media (max-width:900px){
   .hkm{font-size:72px}
-  .jbar{margin-top:44px}
+  .jbar{margin-top:22px}
 }
 html[data-theme] .vbtn{background:var(--s3);color:var(--ink)}
 
 html[data-theme] body .vbtn.vbtn{background:var(--s3);color:var(--ink)}
 .t-next .d-lbl{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700;color:var(--ink3)}
 .t-next .d-lbl b{color:var(--kc);font-weight:800}
-.jbar,.jbar:where(*){margin-top:46px}
+.jbar,.jbar:where(*){margin-top:20px}
 .rall{display:block;width:100%;margin-top:6px;min-height:44px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:13px;font-weight:800;color:var(--brand-text);text-align:left;padding:10px 4px 0;cursor:pointer}
 .hsplit > div{min-width:38px}
 
@@ -3324,7 +3324,7 @@ function renderDash(){
   bindStrip(wEl);
   // blok & nutrisi di kartu perjalanan
   const bw = cur || weeks.find(w => w.days.some(d => d.date >= START));
-  jb.insertAdjacentHTML("beforeend", `<div class="jblk"><span>${cur ? L("Tahap sekarang", "Current stage") : L("Tahap pertama", "First stage")}: <b style="color:${B[bw.block].color}">${SN(bw.block)}</b> · ${esc(bw.stage)}</span>${FUEL[bw.fuel] ? `<span class="tfuel" style="--fc:${FUEL[bw.fuel].color}"><i></i>${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bw.fuel].name)}</span>` : ""}</div>`);
+  jb.insertAdjacentHTML("beforeend", `<div class="jblk"><span>${cur ? L("Tahap sekarang", "Current stage") : L("Tahap pertama", "First stage")}: <b style="color:${B[bw.block].color}">${SN(bw.block)}</b>${bw.stage !== B[bw.block].name ? ` · ${esc(bw.stage)}` : ""}</span>${FUEL[bw.fuel] ? `<span class="tfuel" style="--fc:${FUEL[bw.fuel].color}"><i></i>${L("Nutrisi", "Nutrition")}: ${esc(FUEL[bw.fuel].name)}</span>` : ""}</div>`);
   // KPI
   const kp = document.getElementById("dKpi");
   kp.innerHTML = kpiHTML();
