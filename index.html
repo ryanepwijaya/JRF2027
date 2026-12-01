@@ -1615,6 +1615,16 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .bm-tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:.04em;background:color-mix(in srgb,var(--bc) 16%,transparent);color:color-mix(in srgb,var(--bc) 70%,var(--ink))}
 .bm-cd{font-family:var(--disp);font-size:26px;font-weight:800;line-height:.9;display:block;text-align:right}
 .bm-cd small{display:block;font-family:var(--font);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-top:2px}
+
+/* ---------- menu bawah: tinggi diukur JS (--bnav-h), semua elemen bawah mengikuti ---------- */
+@media (max-width: 900px){
+  .bnav{z-index:92}
+  body{padding-bottom:calc(var(--bnav-h, 78px) + 24px)}
+  .sheet-back{bottom:var(--bnav-h, 78px)}
+  .sheet{max-height:calc(100% - 24px);padding-bottom:calc(30px + 6px)}
+  .toast{bottom:calc(var(--bnav-h, 78px) + 30px)}
+  .ptabs.pt-bottom{bottom:calc(var(--bnav-h, 78px) + 26px)}
+}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -4175,6 +4185,7 @@ function dayCard(d){
 
 bnav.addEventListener("click", e => {
   const b = e.target.closest("button[data-nav]"); if (!b) return;
+  if (!sheet.hidden) closeSheet();
   const k = b.dataset.nav;
   if (k === curView || (k === "more" && curView === "moredetail")) {
     if (k === "more" && curView === "moredetail") navigate("more"); else window.scrollTo({top: 0, behavior: "smooth"});
@@ -4183,6 +4194,9 @@ bnav.addEventListener("click", e => {
   navigate(k);
 });
 document.body.dataset.view = "home";
+// ukur tinggi menu bawah (beda tiap HP karena safe-area) supaya sheet/toast/halaman tidak tertutup
+(function(){ const set = () => { const h = bnav.offsetHeight; if (h) document.documentElement.style.setProperty("--bnav-h", h + "px"); };
+  set(); window.addEventListener("resize", set); if (window.ResizeObserver) new ResizeObserver(set).observe(bnav); })();
 
 // ---------- PWA: install & service worker ----------
 (function(){
