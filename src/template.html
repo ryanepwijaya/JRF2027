@@ -2648,10 +2648,13 @@ function execSummary(d){
   return {rows, ok: core.length && !bad.length, c: bad.length ? bad[0].c : "ok", main: m};
 }
 // ---------- BAGIKAN: 6 desain JPEG 9:16 (1080×1920) untuk Story ----------
-// zona aman: atas & bawah dibiarkan kosong untuk UI Instagram/TikTok
-const SH = {W: 1080, H: 1920, TOP: 300, BOT: 1560, X: 90, HANDLE: "@ryanepwijaya"};
+// Gaya sama dengan app ("Sudirman Night"): latar navy + grid titik + peta tipis + glow warna sesi.
+// Satu card = satu ide. Zona aman atas & bawah dibiarkan kosong untuk UI Instagram/TikTok.
+const SH = {W: 1080, H: 1920, TOP: 300, BOT: 1580, X: 96, HANDLE: "@ryanepwijaya"};
 const SF = {disp: '"Barlow Condensed", "Arial Narrow", sans-serif', sans: '"Plus Jakarta Sans", system-ui, sans-serif', mono: '"JetBrains Mono", ui-monospace, monospace'};
-const SC = {orange: "#ff5a1f", ink: "#1a0800", navy: "#0b1222", panel: "#152038", line: "rgba(255,255,255,.10)", white: "#f8fafc", mute: "#94a3b8", green: "#4ade80", red: "#f87171", amber: "#fcd34d", sky: "#38bdf8", cream: "#f6f1e7"};
+const SC = {bg: "#0a1020", line: "rgba(174,185,204,.16)", card: "rgba(255,255,255,.045)", white: "#eef2f8", ink2: "#aeb9cc", mute: "#8592aa", orange: "#ff5a1f", green: "#4ade80", red: "#f87171", amber: "#fbbf24", sky: "#38bdf8", paper: "#f6f1e7", pink: "#0f1729", pmute: "#6b7385"};
+const SK = {easy: "#4ade80", recovery: "#94a3b8", long: "#38bdf8", quality: "#fb923c", race: "#f87171"};
+function shA(hex, a){ const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
 function shFont(c, size, weight, fam, italic){ c.font = `${italic ? "italic " : ""}${weight} ${size}px ${SF[fam || "sans"]}`; }
 function shText(c, s, x, y, o){
   o = o || {}; shFont(c, o.size || 40, o.weight || 700, o.fam, o.italic);
@@ -2661,6 +2664,7 @@ function shText(c, s, x, y, o){
   try { c.letterSpacing = "0px"; } catch (_) {}
   return w;
 }
+function shMeasure(c, s, o){ shFont(c, o.size || 40, o.weight || 700, o.fam, o.italic); try { c.letterSpacing = (o.ls || 0) + "px"; } catch (_) {} const w = c.measureText(s).width; try { c.letterSpacing = "0px"; } catch (_) {} return w; }
 function shWrap(c, s, x, y, maxW, lh, o, maxLines){
   shFont(c, o.size, o.weight, o.fam, o.italic);
   const words = String(s).split(" "), lines = []; let cur = "";
@@ -2671,18 +2675,87 @@ function shWrap(c, s, x, y, maxW, lh, o, maxLines){
   L2.forEach((l, i) => shText(c, l, x, y + i * lh, o));
   return L2.length * lh;
 }
-function shRR(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-function shPill(c, s, x, y, bg, fg, size, align){
-  shFont(c, size || 28, 800, "sans"); try { c.letterSpacing = "2px"; } catch (_) {}
-  const w = c.measureText(s).width + 44, h = (size || 28) + 26, x0 = align === "right" ? x - w : x;
-  c.fillStyle = bg; shRR(c, x0, y - h / 2, w, h, h / 2); c.fill();
-  c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, x0 + w / 2, y + 1);
-  try { c.letterSpacing = "0px"; } catch (_) {}
-  return w;
-}
+function shFit(c, s, maxW, o){ let t = String(s); if (shMeasure(c, t, o) <= maxW) return t; while (t.length > 1 && shMeasure(c, t + "…", o) > maxW) t = t.slice(0, -1); return t.trimEnd() + "…"; }
+function shRR(c, x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 const shUp = s => String(s).toLocaleUpperCase(LANG === "en" ? "en" : "id");
 const shKm = v => fmt(Math.round(v * 100) / 100);
 const shP = s => fmtPace(s).replace("/km", "");
+
+// latar: sama dengan body app (grid titik, peta Jakarta tipis, glow warna sesi)
+const SH_MAP = [["M-20 380 Q 700 330 1620 250", 3], ["M-20 700 L 1620 470", 3], ["M1010 300 C 1090 480 1180 660 1400 1020", 3], ["M-20 210 C 300 230 600 250 820 262", 3], ["M812 -20 C 806 200 822 380 852 520 S 910 800 1000 1040", 16]];
+function shBg(c, acc){
+  c.fillStyle = SC.bg; c.fillRect(0, 0, SH.W, SH.H);
+  const glow = (x, y, r, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, shA(col, a)); g.addColorStop(1, shA(col, 0)); c.fillStyle = g; c.fillRect(0, 0, SH.W, SH.H); };
+  glow(SH.W + 80, -80, 1250, acc, .26);
+  glow(-160, 900, 900, SC.orange, .09);
+  glow(SH.W * .7, SH.H + 260, 1000, acc, .07);
+  c.fillStyle = "rgba(170,190,230,.07)";
+  for (let y = 22; y < SH.H; y += 44) for (let x = 22; x < SH.W; x += 44) { c.beginPath(); c.arc(x, y, 2.4, 0, 7); c.fill(); }
+  const k = Math.max(SH.W / 1600, SH.H / 1000);
+  c.save(); c.translate((SH.W - 1600 * k) / 2, (SH.H - 1000 * k) / 2); c.scale(k, k);
+  c.strokeStyle = "rgba(170,190,230,.06)"; c.lineCap = "round"; c.lineJoin = "round";
+  if (typeof Path2D === "function") SH_MAP.forEach(([d, w]) => { c.lineWidth = w; c.stroke(new Path2D(d)); });
+  const ring = (x, y, rx, ry, w) => { c.lineWidth = w; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.stroke(); };
+  ring(645, 145, 18, 18, 3); ring(826, 268, 30, 30, 3); ring(600, 640, 130, 86, 3); ring(600, 640, 84, 54, 3);
+  c.lineWidth = 3; shRR(c, 560, 60, 170, 170, 12); c.stroke();
+  [[808, 70], [812, 200], [826, 340], [850, 500], [880, 650], [930, 800]].forEach(([x, y]) => ring(x, y, 11, 11, 5));
+  c.restore();
+}
+// kepala: titik warna + label · tanggal, lalu judul sesi (opsional)
+function shHead(c, D, label, acc, noTitle){
+  const y = SH.TOP;
+  c.fillStyle = acc; c.beginPath(); c.arc(SH.X + 10, y - 10, 10, 0, 7); c.fill();
+  shText(c, label, SH.X + 36, y, {size: 26, weight: 800, color: SC.ink2, ls: 4});
+  shText(c, D.when, SH.W - SH.X, y, {size: 24, weight: 600, fam: "mono", color: SC.mute, align: "right"});
+  if (noTitle) return y + 30;
+  return y + 50 + shWrap(c, D.title, SH.X, y + 100, SH.W - SH.X * 2, 74, {size: 62, weight: 800, color: SC.white}, 2);
+}
+function shFoot(c){
+  const y = SH.BOT;
+  c.fillStyle = SC.line; c.fillRect(SH.X, y - 66, SH.W - SH.X * 2, 2);
+  shText(c, SH.HANDLE, SH.X, y, {size: 30, weight: 700, color: SC.ink2});
+  const w = shText(c, "Training Block", SH.W - SH.X, y, {size: 30, weight: 800, color: SC.white, align: "right"});
+  c.fillStyle = SC.orange; shRR(c, SH.W - SH.X - w - 40, y - 25, 26, 26, 8); c.fill();
+}
+// deretan angka: label kecil (mono) di atas, angka Barlow, satuan kecil
+function shStats(c, items, y, size){
+  size = size || 104; const cw = (SH.W - SH.X * 2) / items.length;
+  // satu ukuran untuk semua kolom; kecilkan kalau ada angka panjang (mis. 2:37:28)
+  const need = items.reduce((m, [, v, u]) => Math.max(m, shMeasure(c, v, {size, weight: 800, fam: "disp"}) + (u ? 8 + shMeasure(c, u, {size: Math.round(size * .26), weight: 700}) : 0)), 0);
+  if (need > cw - 30) size = Math.floor(size * (cw - 30) / need);
+  items.forEach(([k, v, u], i) => {
+    const x = SH.X + i * cw;
+    shText(c, k, x, y, {size: 22, weight: 600, fam: "mono", color: SC.mute, ls: 2});
+    const w = shText(c, v, x - 3, y + 18 + size * .78, {size, weight: 800, fam: "disp", color: SC.white});
+    if (u) shText(c, u, x + w + 8, y + 18 + size * .78, {size: Math.round(size * .26), weight: 700, color: SC.mute});
+  });
+  return y + 18 + size * .78;
+}
+function shStatus(D){ if (!D.ex) return null; return {ok: !!D.ex.ok, t: D.ex.ok ? L("Sesuai target", "On target") : L("Cek target", "Check targets"), c: D.ex.ok ? SC.green : SC.amber}; }
+// kelompok WU / inti / CD dari step yang sudah dicocokkan (untuk bar struktur)
+function shGroups(rows){
+  const g = [];
+  rows.forEach(r => { const k = r.k === "wu" ? "wu" : r.k === "cd" ? "cd" : "main", last = g[g.length - 1];
+    if (last && last.k === k) { last.km += r.a[0]; last.rows.push(r); } else g.push({k, km: r.a[0], rows: [r]}); });
+  return g;
+}
+// bar struktur sesi, panjang sesuai km realisasi (seperti kartu sesi di app)
+function shStruct(c, D, y, acc){
+  const rows = D.rows, tot = rows.reduce((t, r) => t + r.a[0], 0) || 1, W = SH.W - SH.X * 2, gap = 8;
+  let x = SH.X;
+  rows.forEach(r => { const w = r.a[0] / tot * W; c.fillStyle = isMain(r.k) ? acc : r.k === "rec" ? shA(acc, .3) : "rgba(174,185,204,.32)"; shRR(c, x, y, Math.max(w - gap, 6), 16, 8); c.fill(); x += w; });
+  x = SH.X;
+  shGroups(rows).forEach(gr => { const w = gr.km / tot * W;
+    if (w > 120) { const lab = gr.k === "wu" ? "WU" : gr.k === "cd" ? "CD" : "MAIN"; const lw = shText(c, lab, x, y + 58, {size: 22, weight: 700, fam: "mono", color: gr.k === "main" ? acc : SC.mute, ls: 1});
+      shText(c, fmt(Math.round(gr.km * 10) / 10), x + lw + 12, y + 58, {size: 22, weight: 600, fam: "mono", color: SC.ink2}); }
+    x += w; });
+}
+function shBadge(c, st, x, y){
+  const s = (st.ok ? "✓  " : "") + st.t, o = {size: 26, weight: 800, ls: 1}, w = shMeasure(c, s, o) + 52;
+  c.fillStyle = shA(st.c, .12); shRR(c, x, y - 30, w, 60, 30); c.fill();
+  c.strokeStyle = shA(st.c, .45); c.lineWidth = 2; shRR(c, x, y - 30, w, 60, 30); c.stroke();
+  shText(c, s, x + 26, y + 10, Object.assign({color: st.c}, o));
+}
 // data bersama untuk semua desain
 function shareData(date){
   let w = null, d = null;
@@ -2691,47 +2764,26 @@ function shareData(date){
   if (!a) return null;
   const s = d ? d.session : null, ex = d && a.steps ? execSummary(d) : null;
   return {date, w, d, s, a, ex, rows: ex ? ex.rows : null, title: s ? s.title : L("Lari", "Run"), kind: s ? shUp(KIND[s.kind] || s.kind) : L("LARI", "RUN"),
-    when: shUp(LONGDAY(pd(date))), pace: a.km ? a.dur / a.km : null};
-}
-function shHead(c, D, accent, ink){
-  shText(c, `${D.kind} · ${D.when}`, SH.X, SH.TOP + 20, {size: 28, weight: 800, color: accent, ls: 5});
-  return SH.TOP + 20 + 26 + shWrap(c, D.title, SH.X, SH.TOP + 100, SH.W - SH.X * 2, 74, {size: 64, weight: 800, color: ink}, 2);
-}
-function shFoot(c, D, ink, sub){
-  const y = SH.BOT - 10;
-  c.fillStyle = sub || "rgba(255,255,255,.18)"; c.fillRect(SH.X, y - 70, SH.W - SH.X * 2, 2);
-  shText(c, SH.HANDLE, SH.X, y, {size: 36, weight: 800, color: ink});
-  shText(c, "Training Block", SH.W - SH.X, y, {size: 28, weight: 700, color: ink, align: "right", ls: 2});
-}
-function shStatus(D){ if (!D.ex) return null; return D.ex.ok ? {t: L("SESUAI TARGET", "ON TARGET"), c: SC.green} : {t: L("CEK TARGET", "CHECK TARGETS"), c: SC.amber}; }
-function shStats(c, items, y, ink, mute){
-  const cw = (SH.W - SH.X * 2) / items.length;
-  items.forEach(([k, v], i) => { const x = SH.X + i * cw;
-    shText(c, k, x, y, {size: 26, weight: 800, color: mute, ls: 4});
-    shText(c, v, x, y + 110, {size: 116, weight: 800, fam: "disp", color: ink}); });
+    acc: (s && SK[s.kind]) || SC.orange, when: shUp(LONGDAY(pd(date))), pace: a.km ? a.dur / a.km : null};
 }
 
-// 1 · HERO
+// 1 · RINGKASAN — satu angka besar
 function shHero(c, D){
-  const a = D.a;
-  c.fillStyle = SC.orange; c.fillRect(0, 0, SH.W, SH.H);
-  c.save(); c.globalAlpha = .12; c.strokeStyle = SC.ink; c.lineWidth = 4;
-  for (let i = -SH.H; i < SH.W + SH.H; i += 46) { c.beginPath(); c.moveTo(i, SH.H); c.lineTo(i + SH.H, 0); c.stroke(); }
-  c.restore();
-  const g = c.createLinearGradient(0, 0, SH.W, 0); g.addColorStop(0, SC.orange); g.addColorStop(.55, "rgba(255,90,31,.85)"); g.addColorStop(1, "rgba(255,90,31,0)");
-  c.fillStyle = g; c.fillRect(0, 0, SH.W, SH.H);
-  shHead(c, D, SC.ink, SC.ink);
+  const a = D.a, acc = D.acc;
+  shBg(c, acc); shHead(c, D, D.kind, acc);
   const num = shKm(a.km);
-  shFont(c, 560, 800, "disp", true); let size = 560; while (c.measureText(num).width > 760 && size > 300) { size -= 20; shFont(c, size, 800, "disp", true); }
-  const nw = shText(c, num, SH.X - 10, 1080, {size, weight: 800, fam: "disp", italic: true, color: SC.ink});
-  shText(c, "KM", SH.X + nw + 16, 1080, {size: 110, weight: 800, fam: "disp", color: SC.ink});
-  shStats(c, [["PACE", shP(D.pace)], [L("WAKTU", "TIME"), fmtDur(a.dur)], ["HR", a.hr ? String(a.hr) : "–"]], 1220, SC.ink, "rgba(26,8,0,.6)");
-  const st = shStatus(D); if (st) shPill(c, st.t, SH.X, 1440, SC.ink, SC.orange, 28);
-  shFoot(c, D, SC.ink, "rgba(26,8,0,.25)");
+  let size = 420; while (shMeasure(c, num, {size, weight: 800, fam: "disp"}) > 690 && size > 240) size -= 20;
+  const base = 950, nw = shText(c, num, SH.X - 10, base, {size, weight: 800, fam: "disp", color: SC.white});
+  shText(c, "km", SH.X + nw + 16, base, {size: 100, weight: 800, fam: "disp", color: acc});
+  let y = base + 64;
+  if (D.rows && D.rows.length > 1) { shStruct(c, D, y, acc); y += 150; } else y += 40;
+  y = shStats(c, [["PACE", shP(D.pace), "/km"], [L("WAKTU", "TIME"), fmtDur(a.dur)], [L("HR RATA2", "AVG HR"), a.hr ? String(a.hr) : "–", a.hr ? "bpm" : ""]], y);
+  const st = shStatus(D); if (st && st.ok) shBadge(c, st, SH.X, y + 110);
+  shFoot(c);
 }
-// 2 · RENCANA VS REALISASI
+// 2 · RENCANA VS REALISASI — per step, tanpa stempel
 function shRowsCompact(rows){
-  if (rows.length <= 7) return rows;
+  if (rows.length <= 6) return rows;
   const out = []; let grp = null;
   rows.forEach(r => {
     if (r.k === "rec") return;
@@ -2739,156 +2791,167 @@ function shRowsCompact(rows){
       grp.n++; grp.km += r.a[0]; grp.dur += r.a[1]; grp.hrW += (r.a[2] || 0) * r.a[1]; grp.hrmax = Math.max(grp.hrmax, r.a[3] || 0); if (r.c !== "ok" && r.c !== "na") grp.c = r.c; return; }
     grp = null; out.push(r);
   });
-  return out.map(r => r.n ? Object.assign(r, {tag: `REP ×${r.n}`, a: [r.km, r.dur, Math.round(r.hrW / r.dur) || null, r.hrmax || null]}) : r);
+  return out.map(r => r.n ? Object.assign(r, {tag: `${r.n} × REP`, a: [r.km, r.dur, Math.round(r.hrW / r.dur) || null, r.hrmax || null]}) : r);
+}
+function shPlanTxt(r){
+  if (!r.p) return "";
+  const dist = r.p[1] ? (r.n ? `${r.n} × ${fmt(r.p[1] / 1000)} km` : `${fmt(r.p[1] / 1000)} km`) : "";
+  return [dist, tgtTxt(r.p)].filter(Boolean).join(" · ");
 }
 function shPlan(c, D){
-  c.fillStyle = SC.navy; c.fillRect(0, 0, SH.W, SH.H);
-  const gl = c.createRadialGradient(SH.W, 0, 50, SH.W, 0, 1100); gl.addColorStop(0, "rgba(74,222,128,.16)"); gl.addColorStop(1, "rgba(74,222,128,0)");
-  c.fillStyle = gl; c.fillRect(0, 0, SH.W, SH.H);
-  shText(c, L("RENCANA VS REALISASI", "PLAN VS ACTUAL"), SH.X, SH.TOP + 20, {size: 28, weight: 800, color: SC.green, ls: 5});
-  let y = SH.TOP + 100 + shWrap(c, D.title, SH.X, SH.TOP + 100, SH.W - SH.X * 2, 74, {size: 64, weight: 800}, 2);
-  shText(c, D.when, SH.X, y - 20, {size: 28, weight: 700, color: SC.mute, ls: 3});
-  y += 40;
-  const rows = shRowsCompact(D.rows), rh = Math.min(132, (1370 - y) / rows.length);
-  const COL = {ok: SC.green, hi: SC.red, fast: SC.red, lo: SC.amber, slow: SC.amber, short: SC.amber, na: SC.mute};
-  rows.forEach((r, i) => {
-    const top = y + i * rh, x = r.a, pace = x[0] ? x[1] / x[0] : null;
-    c.fillStyle = "rgba(255,255,255,.05)"; shRR(c, SH.X, top, SH.W - SH.X * 2, rh - 14, 22); c.fill();
-    c.fillStyle = COL[r.c] || SC.mute; shRR(c, SH.X, top, 10, rh - 14, 5); c.fill();
-    const mid = top + (rh - 14) / 2;
-    shText(c, r.tag, SH.X + 36, mid + 10, {size: 30, weight: 700, fam: "mono", color: isMain(r.k) ? SC.green : SC.mute});
-    const plan = r.p ? `${r.p[1] ? fmt(r.p[1] / 1000) + " km · " : ""}${tgtTxt(r.p)}` : "";
-    shText(c, plan, SH.X + 230, mid - 14, {size: 26, weight: 600, color: SC.mute});
-    shText(c, `${shKm(x[0])} km · ${shP(pace)} · HR ${x[2] || "–"}`, SH.X + 230, mid + 30, {size: 34, weight: 700, fam: "mono", color: SC.white});
-    shText(c, r.c === "ok" ? "✓" : "!", SH.W - SH.X - 30, mid + 16, {size: 48, weight: 800, color: COL[r.c] || SC.mute, align: "right"});
+  const acc = D.acc, COL = {ok: SC.green, hi: SC.red, fast: SC.red, lo: SC.amber, slow: SC.amber, short: SC.amber, na: SC.mute};
+  shBg(c, acc);
+  const top = shHead(c, D, L("RENCANA VS REALISASI", "PLAN VS ACTUAL"), acc);
+  const rows = shRowsCompact(D.rows), area = SH.BOT - 150 - (top + 40), vH = 60;
+  const rh = Math.min(232, (area - vH) / rows.length), f = Math.max(.72, Math.min(1.26, rh / 176)), blockH = rows.length * rh;
+  let y = top + 40 + Math.max(0, (area - blockH - vH) * .55);
+  const W = SH.W - SH.X * 2, cx = SH.X + 36, vx = SH.X + 214;
+  rows.forEach(r => {
+    const h = rh - 18, mid = y + h / 2, x = r.a, pace = x[0] ? x[1] / x[0] : null, main = isMain(r.k), col = COL[r.c] || SC.mute;
+    c.fillStyle = main ? shA(acc, .07) : SC.card; shRR(c, SH.X, y, W, h, 26); c.fill();
+    c.strokeStyle = main ? shA(acc, .28) : SC.line; c.lineWidth = 2; shRR(c, SH.X, y, W, h, 26); c.stroke();
+    shText(c, r.tag, cx, mid + 9, {size: Math.round(26 * f), weight: 700, fam: "mono", color: main ? acc : SC.mute, ls: 1});
+    const plan = shPlanTxt(r);
+    if (plan) shText(c, shFit(c, L("Target ", "Target ") + plan, W - 214 - 230, {size: Math.round(23 * f), weight: 600}), vx, mid - 26 * f, {size: Math.round(23 * f), weight: 600, color: SC.mute});
+    const by = mid + (plan ? 40 : 18) * f;
+    let xx = vx + shText(c, shP(pace), vx, by, {size: Math.round(60 * f), weight: 800, fam: "disp", color: SC.white});
+    xx += 6 + shText(c, "/km", xx + 6, by, {size: Math.round(22 * f), weight: 700, color: SC.mute});
+    xx += 34 + shText(c, `${shKm(x[0])} km`, xx + 34, by, {size: Math.round(28 * f), weight: 600, fam: "mono", color: SC.ink2});
+    if (x[2]) shText(c, `HR ${x[2]}`, xx + 30, by, {size: Math.round(28 * f), weight: 600, fam: "mono", color: SC.ink2});
+    const lab = L(ST_TXT[r.c][0], ST_TXT[r.c][1]), lw = shMeasure(c, lab, {size: Math.round(22 * f), weight: 800});
+    shText(c, lab, SH.W - SH.X - 32, mid + 8, {size: Math.round(22 * f), weight: 800, color: col, align: "right"});
+    if (r.c !== "na") { c.fillStyle = col; c.beginPath(); c.arc(SH.W - SH.X - 32 - lw - 20, mid, 7, 0, 7); c.fill(); }
+    y += rh;
   });
-  const st = shStatus(D);
-  if (st) { c.save(); c.translate(SH.W - 250, 1440); c.rotate(-0.16); c.strokeStyle = st.c; c.lineWidth = 6; shRR(c, -190, -52, 380, 104, 20); c.stroke();
-    shText(c, st.t, 0, 14, {size: 40, weight: 800, color: st.c, align: "center", ls: 3}); c.restore(); }
-  shText(c, `${shKm(D.a.km)} km · ${fmtDur(D.a.dur)}${D.a.load ? " · load " + D.a.load : ""}`, SH.X, 1450, {size: 32, weight: 700, color: SC.white});
-  shFoot(c, D, SC.white);
+  // satu kalimat ringkas
+  const vY = y + 52, v0 = execVerdict(D.rows, D.a), vi = v0.indexOf(". "), v = vi > 0 ? v0.slice(0, vi + 1) : v0, st = shStatus(D);
+  c.fillStyle = st ? st.c : SC.mute; c.beginPath(); c.arc(SH.X + 10, vY - 10, 9, 0, 7); c.fill();
+  shWrap(c, v, SH.X + 36, vY, W - 36, 40, {size: 30, weight: 700, color: SC.white}, 2);
+  shFoot(c);
 }
-// 3 · SPLIT
+// 3 · SPLIT — bar horizontal (≤ 16 split) atau kolom (lari panjang)
 function shSplits(c, D){
-  const a = D.a, S = a.splits;
-  c.fillStyle = "#0a0f1c"; c.fillRect(0, 0, SH.W, SH.H);
-  shText(c, L("SPLIT PER KM", "PER-KM SPLITS"), SH.X, SH.TOP + 20, {size: 28, weight: 800, color: SC.sky, ls: 5});
-  const yT = SH.TOP + 100 + shWrap(c, D.title, SH.X, SH.TOP + 100, SH.W - SH.X * 2, 74, {size: 64, weight: 800}, 2);
-  shText(c, D.when, SH.X, yT - 20, {size: 28, weight: 700, color: SC.mute, ls: 3});
-  const x0 = SH.X, x1 = SH.W - SH.X, y0 = yT + 60, y1 = 1150, n = S.length, bw = (x1 - x0) / n, bH = (y1 - y0) * .6, hT = y0 + 10, hB = y0 + (y1 - y0) * .3;
-  const sp = S.map(v => v[0] ? v[0] / v[1] : 0), lo = Math.min(...sp) * .82, hi = Math.max(...sp);
-  const hrs = S.map(v => v[2]).filter(Boolean), hlo = Math.min(...hrs) - 8, hhi = Math.max(...hrs) + 4;
-  const fastest = sp.indexOf(Math.max(...sp));
-  S.forEach((v, i) => {
-    const h = (sp[i] - lo) / (hi - lo || 1) * (bH - 60) + 60, x = x0 + i * bw + bw * .12, w = bw * .76;
-    c.fillStyle = i === fastest ? SC.sky : "rgba(56,189,248,.45)"; shRR(c, x, y1 - h, w, h, Math.min(14, w / 3)); c.fill();
-    if (n <= 14) shText(c, shP(v[1] / v[0]), x + w / 2, y1 - h - 18, {size: n > 9 ? 22 : 28, weight: 700, fam: "mono", color: i === fastest ? SC.white : SC.mute, align: "center"});
-    if (n <= 24 || i % 2 === 0) shText(c, Math.abs(v[0] - 1) > .02 ? fmt(Math.round(v[0] * 10) / 10) : String(i + 1), x + w / 2, y1 + 44, {size: 26, weight: 700, fam: "mono", color: SC.mute, align: "center"});
-  });
-  if (hrs.length > 1) {
-    c.strokeStyle = SC.orange; c.lineWidth = 6; c.lineJoin = "round"; c.beginPath();
-    S.forEach((v, i) => { if (!v[2]) return; const x = x0 + i * bw + bw / 2, y = hT + (1 - (v[2] - hlo) / (hhi - hlo || 1)) * (hB - hT); i ? c.lineTo(x, y) : c.moveTo(x, y); });
-    c.stroke();
-    S.forEach((v, i) => { if (!v[2]) return; const x = x0 + i * bw + bw / 2, y = hT + (1 - (v[2] - hlo) / (hhi - hlo || 1)) * (hB - hT); c.fillStyle = "#0a0f1c"; c.beginPath(); c.arc(x, y, 11, 0, 7); c.fill(); c.strokeStyle = SC.orange; c.lineWidth = 5; c.stroke(); });
+  const a = D.a, S = a.splits, acc = D.acc;
+  shBg(c, acc);
+  const top = shHead(c, D, L("SPLIT PER KM", "PER-KM SPLITS"), acc);
+  const sp = S.map(v => v[0] ? v[1] / v[0] : null), ok = sp.filter(Boolean), fast = Math.min(...ok), slow = Math.max(...ok), fi = sp.indexOf(fast);
+  let cum = 0; const lab = S.map(v => { cum += v[0]; const r = Math.round(cum * 10) / 10; return fmt(r); });
+  const sY = SH.BOT - 290, y0 = top + 70, y1 = sY - 90, n = S.length;
+  const rel = p => p ? (slow - p) / (slow - fast || 1) : 0;
+  if (n <= 16) {
+    const rh = Math.min(96, (y1 - y0) / n), bx = SH.X + 92, hrW = 130, bw = SH.W - SH.X - hrW - bx, bh = Math.round(rh * .66);
+    shText(c, "KM", bx - 26, y0 - 22, {size: 20, weight: 600, fam: "mono", color: SC.mute, align: "right", ls: 2});
+    shText(c, "PACE", bx, y0 - 22, {size: 20, weight: 600, fam: "mono", color: SC.mute, ls: 2});
+    shText(c, "HR", SH.W - SH.X, y0 - 22, {size: 20, weight: 600, fam: "mono", color: SC.mute, align: "right", ls: 2});
+    S.forEach((v, i) => {
+      const yy = y0 + i * rh, mid = yy + bh / 2, w = bw * (.42 + .58 * rel(sp[i])), best = i === fi;
+      shText(c, lab[i], bx - 26, mid + 9, {size: 26, weight: 600, fam: "mono", color: best ? SC.white : SC.mute, align: "right"});
+      c.fillStyle = best ? acc : shA(acc, .22); shRR(c, bx, yy, w, bh, Math.min(14, bh / 2)); c.fill();
+      shText(c, shP(sp[i]), bx + 20, mid + bh * .26, {size: Math.round(bh * .74), weight: 800, fam: "disp", color: best ? SC.bg : SC.white});
+      shText(c, v[2] ? String(v[2]) : "–", SH.W - SH.X, mid + 9, {size: 26, weight: 600, fam: "mono", color: SC.ink2, align: "right"});
+    });
+  } else {
+    const gap = 6, cw = (SH.W - SH.X * 2) / n, H = y1 - y0 - 50;
+    S.forEach((v, i) => {
+      const h = H * (.3 + .7 * rel(sp[i])), x = SH.X + i * cw, best = i === fi;
+      c.fillStyle = best ? acc : shA(acc, .3); shRR(c, x + gap / 2, y1 - 50 - h, cw - gap, h, Math.min(10, (cw - gap) / 2)); c.fill();
+      if ((i + 1) % 5 === 0 || i === n - 1) shText(c, lab[i], x + cw / 2, y1, {size: 22, weight: 600, fam: "mono", color: SC.mute, align: "center"});
+    });
+    shText(c, shP(fast), SH.X + fi * cw + cw / 2, y1 - 50 - H - 20, {size: 40, weight: 800, fam: "disp", color: SC.white, align: "center"});
   }
-  shText(c, `▮ pace   ● HR`, SH.X, y1 + 100, {size: 26, weight: 700, color: SC.mute});
-  shStats(c, [[L("TERCEPAT", "FASTEST"), shP(S[fastest][1] / S[fastest][0])], [L("HR RATA2", "AVG HR"), a.hr ? String(a.hr) : "–"], [L("HR MAKS", "MAX HR"), a.hrmax ? String(a.hrmax) : "–"]], 1310, SC.white, SC.mute);
-  shFoot(c, D, SC.white);
+  shStats(c, [[L("RATA-RATA", "AVERAGE"), shP(D.pace), "/km"], [L("TERCEPAT", "FASTEST"), shP(fast), "/km"], [L("HR RATA2", "AVG HR"), a.hr ? String(a.hr) : "–", a.hr ? "bpm" : ""]], sY, 96);
+  shFoot(c);
 }
-// 4 · RUTE (bentuk garis saja)
+// 4 · RUTE — bentuk garis saja, tanpa peta asli
 function shRoute(c, D){
-  const a = D.a, R = D.route;
-  c.fillStyle = "#06090f"; c.fillRect(0, 0, SH.W, SH.H);
-  c.fillStyle = "rgba(255,255,255,.06)"; for (let x = 30; x < SH.W; x += 40) for (let y = 30; y < SH.H; y += 40) { c.beginPath(); c.arc(x, y, 2, 0, 7); c.fill(); }
-  shHead(c, D, SC.orange, SC.white);
-  const box = 700, bx = (SH.W - box) / 2, by = 480;
-  const P = []; for (let i = 0; i + 1 < R.length; i += 2) P.push([bx + R[i] / 1000 * box, by + R[i + 1] / 1000 * box]);
-  const g = c.createLinearGradient(bx, by, bx + box, by + box); g.addColorStop(0, SC.orange); g.addColorStop(1, "#ff2d87");
+  const a = D.a, R = D.route, acc = D.acc;
+  shBg(c, acc);
+  const top = shHead(c, D, D.kind, acc);
+  const sY = SH.BOT - 270, ax0 = SH.X + 30, ax1 = SH.W - SH.X - 30, ay0 = top + 70, ay1 = sY - 110;
+  const P0 = []; for (let i = 0; i + 1 < R.length; i += 2) P0.push([R[i], R[i + 1]]);
+  const xs = P0.map(p => p[0]), ys = P0.map(p => p[1]), mx0 = Math.min(...xs), my0 = Math.min(...ys), sw = Math.max(...xs) - mx0 || 1, shh = Math.max(...ys) - my0 || 1;
+  const k = Math.min((ax1 - ax0) / sw, (ay1 - ay0) / shh), ox = ax0 + ((ax1 - ax0) - sw * k) / 2, oy = ay0 + ((ay1 - ay0) - shh * k) / 2;
+  const P = P0.map(p => [ox + (p[0] - mx0) * k, oy + (p[1] - my0) * k]);
   const path = () => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); };
   c.lineJoin = "round"; c.lineCap = "round";
-  c.save(); c.shadowColor = "rgba(255,90,31,.9)"; c.shadowBlur = 40; c.strokeStyle = g; c.lineWidth = 16; path(); c.stroke(); c.restore();
-  c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 4; path(); c.stroke();
+  c.save(); c.shadowColor = shA(acc, .55); c.shadowBlur = 44; c.strokeStyle = acc; c.lineWidth = 14; path(); c.stroke(); c.restore();
+  c.strokeStyle = acc; c.lineWidth = 14; path(); c.stroke();
+  c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 3; path(); c.stroke();
   const s0 = P[0], s1 = P[P.length - 1];
-  c.fillStyle = SC.green; c.beginPath(); c.arc(s0[0], s0[1], 18, 0, 7); c.fill(); c.strokeStyle = "#06090f"; c.lineWidth = 6; c.stroke();
-  c.fillStyle = SC.white; c.beginPath(); c.arc(s1[0], s1[1], 18, 0, 7); c.fill(); c.strokeStyle = SC.orange; c.lineWidth = 6; c.stroke();
-  const nw = shText(c, shKm(a.km), SH.X, 1350, {size: 200, weight: 800, fam: "disp", italic: true, color: SC.white});
-  shText(c, "KM", SH.X + nw + 14, 1350, {size: 70, weight: 800, fam: "disp", color: SC.orange});
-  shText(c, `${shP(D.pace)}/km  ·  ${fmtDur(a.dur)}${a.hr ? "  ·  HR " + a.hr : ""}`, SH.X, 1420, {size: 36, weight: 700, fam: "mono", color: SC.mute});
-  shFoot(c, D, SC.white);
+  c.fillStyle = SC.bg; c.beginPath(); c.arc(s0[0], s0[1], 17, 0, 7); c.fill(); c.strokeStyle = SC.white; c.lineWidth = 6; c.stroke();
+  c.fillStyle = acc; c.beginPath(); c.arc(s1[0], s1[1], 15, 0, 7); c.fill(); c.strokeStyle = SC.white; c.lineWidth = 6; c.stroke();
+  shStats(c, [[L("JARAK", "DISTANCE"), shKm(a.km), "km"], ["PACE", shP(D.pace), "/km"], [L("WAKTU", "TIME"), fmtDur(a.dur)]], sY, 96);
+  shFoot(c);
 }
-// 5 · STRUK
+// 5 · STRUK — kertas di atas latar app
 function shReceipt(c, D){
   const a = D.a;
-  c.fillStyle = SC.sky; c.fillRect(0, 0, SH.W, SH.H);
-  c.save(); c.globalAlpha = .14; c.fillStyle = "#03131f"; for (let i = 0; i < 26; i++) c.fillRect(0, i * 80, SH.W, 30); c.restore();
-  const x0 = 150, x1 = SH.W - 150, y0 = SH.TOP, y1 = SH.BOT, zz = 22;
-  c.save(); c.shadowColor = "rgba(0,0,0,.25)"; c.shadowBlur = 40; c.shadowOffsetY = 18; c.fillStyle = SC.cream; c.beginPath(); c.moveTo(x0, y0 + zz);
-  for (let x = x0; x < x1; x += zz * 2) { c.lineTo(x + zz, y0); c.lineTo(x + zz * 2, y0 + zz); }
-  c.lineTo(x1, y1 - zz); for (let x = x1; x > x0; x -= zz * 2) { c.lineTo(x - zz, y1); c.lineTo(x - zz * 2, y1 - zz); } c.closePath(); c.fill(); c.restore();
-  const ink = "#1f1a14", mute = "#7a6f60", L0 = x0 + 50, R0 = x1 - 50, C = SH.W / 2;
-  let y = y0 + 110;
-  const row = (l, r, o) => { shText(c, l, L0, y, Object.assign({size: 30, weight: 600, fam: "mono", color: ink}, o)); shText(c, r, R0, y, Object.assign({size: 30, weight: 700, fam: "mono", color: ink, align: "right"}, o)); y += 50; };
-  const dash = () => { c.strokeStyle = mute; c.setLineDash([10, 10]); c.lineWidth = 3; c.beginPath(); c.moveTo(L0, y - 22); c.lineTo(R0, y - 22); c.stroke(); c.setLineDash([]); y += 26; };
-  shText(c, "TRAINING BLOCK", C, y, {size: 50, weight: 800, fam: "mono", color: ink, align: "center", ls: 4}); y += 50;
-  shText(c, L("STRUK LARI", "RUN RECEIPT"), C, y, {size: 26, weight: 600, fam: "mono", color: mute, align: "center", ls: 6}); y += 48;
-  shText(c, D.when, C, y, {size: 26, weight: 600, fam: "mono", color: mute, align: "center"}); y += 64;
+  shBg(c, SC.orange);
+  const ink = SC.pink, mute = SC.pmute, x0 = 168, x1 = SH.W - 168, L0 = x0 + 54, R0 = x1 - 54, C = SH.W / 2, zz = 18;
+  const ops = []; let y = 0;
+  const add = (h, fn) => { const yy = y; ops.push(() => fn(yy)); y += h; };
+  const row = (l, r, o) => add(50, yy => { shText(c, l, L0, yy, Object.assign({size: 28, weight: 600, fam: "mono", color: ink}, o)); shText(c, r, R0, yy, Object.assign({size: 28, weight: 700, fam: "mono", color: ink, align: "right"}, o)); });
+  const dash = () => add(52, yy => { c.strokeStyle = shA("#6b7385", .6); c.setLineDash([10, 10]); c.lineWidth = 3; c.beginPath(); c.moveTo(L0, yy - 6); c.lineTo(R0, yy - 6); c.stroke(); c.setLineDash([]); });
+  add(124, yy => { c.fillStyle = SC.orange; shRR(c, C - 14, yy + 44, 28, 28, 8); c.fill(); });
+  add(54, yy => shText(c, "TRAINING BLOCK", C, yy, {size: 44, weight: 800, fam: "mono", color: ink, align: "center", ls: 3}));
+  add(44, yy => shText(c, L("STRUK LARI", "RUN RECEIPT"), C, yy, {size: 24, weight: 600, fam: "mono", color: mute, align: "center", ls: 6}));
+  add(70, yy => shText(c, D.when, C, yy, {size: 24, weight: 600, fam: "mono", color: mute, align: "center"}));
   dash();
-  y += shWrap(c, shUp(D.title), L0, y, R0 - L0, 44, {size: 32, weight: 800, fam: "mono", color: ink}, 2) + 10;
+  shFont(c, 30, 800, "mono"); const tl = c.measureText(shUp(D.title)).width > R0 - L0 ? 2 : 1;
+  add(tl * 42 + 18, yy => shWrap(c, shUp(D.title), L0, yy, R0 - L0, 42, {size: 30, weight: 800, fam: "mono", color: ink}, 2));
   dash();
-  if (D.rows) shRowsCompact(D.rows).slice(0, 8).forEach(r => row(`${r.tag}`, `${shKm(r.a[0])} KM  ${shP(r.a[0] ? r.a[1] / r.a[0] : null)}`));
+  if (D.rows) shRowsCompact(D.rows).slice(0, 7).forEach(r => row(r.tag, `${shKm(r.a[0])} KM  ${shP(r.a[0] ? r.a[1] / r.a[0] : null)}`));
   else row(L("LARI", "RUN"), `${shKm(a.km)} KM`);
   dash();
-  row("TOTAL", `${shKm(a.km)} KM`, {size: 40, weight: 800});
+  add(62, yy => { shText(c, "TOTAL", L0, yy, {size: 38, weight: 800, fam: "mono", color: ink}); shText(c, `${shKm(a.km)} KM`, R0, yy, {size: 38, weight: 800, fam: "mono", color: ink, align: "right"}); });
   row(L("WAKTU", "TIME"), fmtDur(a.dur)); row("PACE", `${shP(D.pace)}/KM`);
-  if (a.hr) row(L("HR RATA2/MAKS", "HR AVG/MAX"), `${a.hr}${a.hrmax ? "/" + a.hrmax : ""}`);
-  if (a.load) row("TRAINING LOAD", String(a.load));
-  if (a.te) row("AEROBIC TE", fmt(a.te));
+  if (a.hr) row(L("HR RATA2", "AVG HR"), `${a.hr} BPM`);
   if (a.feel) row(L("RASA", "FELT"), shUp(FEEL[a.feel] ? L(FEEL[a.feel][0], FEEL[a.feel][1]) : a.feel));
   dash();
-  const st = shStatus(D); if (st) { shText(c, `STATUS: ${st.t}`, C, y, {size: 32, weight: 800, fam: "mono", color: ink, align: "center"}); y += 60; }
-  // barcode dari tanggal (dekoratif)
-  let seed = +D.date.replace(/-/g, ""); const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  let bx = C - 280; while (bx < C + 280) { const w = 3 + Math.floor(rnd() * 9); c.fillStyle = ink; c.fillRect(bx, y, w, 90); bx += w + 3 + Math.floor(rnd() * 8); }
-  y += 140;
-  shText(c, SH.HANDLE, C, y, {size: 34, weight: 800, fam: "mono", color: ink, align: "center"}); y += 46;
-  shText(c, L("terima kasih, sampai sesi berikutnya", "thank you, see you next session"), C, y, {size: 24, weight: 600, fam: "mono", color: mute, align: "center"});
+  add(130, yy => { let seed = +D.date.replace(/-/g, ""); const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    let bx = C - 230; while (bx < C + 230) { const w = 3 + Math.floor(rnd() * 8); c.fillStyle = ink; c.fillRect(bx, yy - 20, w, 80); bx += w + 3 + Math.floor(rnd() * 7); } });
+  add(44, yy => shText(c, SH.HANDLE, C, yy, {size: 30, weight: 800, fam: "mono", color: ink, align: "center"}));
+  add(40, yy => shText(c, L("terima kasih, sampai sesi berikutnya", "thank you, see you next session"), C, yy, {size: 22, weight: 600, fam: "mono", color: mute, align: "center"}));
+  const h = y + 30, y0 = Math.round(SH.TOP - 30 + Math.max(0, (SH.BOT - SH.TOP + 60 - h) / 2)), y1 = y0 + h;
+  c.save(); c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 60; c.shadowOffsetY = 24; c.fillStyle = SC.paper; c.beginPath(); c.moveTo(x0, y0 + zz);
+  for (let x = x0; x < x1; x += zz * 2) { c.lineTo(x + zz, y0); c.lineTo(Math.min(x + zz * 2, x1), y0 + zz); }
+  c.lineTo(x1, y1 - zz); for (let x = x1; x > x0; x -= zz * 2) { c.lineTo(x - zz, y1); c.lineTo(Math.max(x - zz * 2, x0), y1 - zz); } c.closePath(); c.fill(); c.restore();
+  c.save(); c.translate(0, y0); ops.forEach(f => f()); c.restore();
 }
-// 6 · PERJALANAN
+// 6 · PERJALANAN — posisi di program, bukan detail sesi
 function shJourney(c, D){
-  const a = D.a;
-  const g = c.createLinearGradient(0, 0, 0, SH.H); g.addColorStop(0, "#0b1222"); g.addColorStop(1, "#0f3b3a");
-  c.fillStyle = g; c.fillRect(0, 0, SH.W, SH.H);
-  shText(c, L("PERJALANAN", "THE JOURNEY"), SH.X, SH.TOP + 20, {size: 28, weight: 800, color: SC.green, ls: 5});
-  const w = D.w, phase = w && w.code ? `${L("MINGGU", "WEEK")} ${w.code.slice(1)}/${BLKN}` : L("PRA-BLOK", "PRE-BLOCK");
-  shText(c, phase, SH.X - 6, SH.TOP + 230, {size: 210, weight: 800, fam: "disp", italic: true, color: SC.white});
-  shText(c, w ? shUp(B[w.block].name) : "", SH.X, SH.TOP + 300, {size: 34, weight: 800, color: w ? B[w.block].color : SC.mute, ls: 4});
-  // bar perjalanan program
-  const bx0 = SH.X, bx1 = SH.W - SH.X, by = SH.TOP + 380, tot = weeks.length;
-  let x = bx0; blockOrder.forEach(id => { const n = weeks.filter(v => v.block === id).length, ww = n / tot * (bx1 - bx0); c.fillStyle = B[id].color; c.globalAlpha = .85; shRR(c, x + 2, by, ww - 4, 22, 11); c.fill(); x += ww; });
-  c.globalAlpha = 1;
-  const i0 = weeks.findIndex(v => v.start <= D.date && D.date <= v.end), pos = i0 < 0 ? 0 : (i0 + (pd(D.date) - pd(weeks[i0].start)) / 6048e5) / tot;
-  const mx = bx0 + pos * (bx1 - bx0);
-  c.fillStyle = SC.white; c.beginPath(); c.arc(mx, by + 11, 20, 0, 7); c.fill(); c.strokeStyle = "#0b1222"; c.lineWidth = 7; c.stroke();
-  // total sejak mulai
-  const runs = ACT.filter(v => v.type === "run" && v.date <= D.date), km = runs.reduce((t, v) => t + (v.km || 0), 0);
-  const gyms = ACT.filter(v => v.type === "gym" && v.date <= D.date && v.date >= "2026-12-01").length;
-  shStats(c, [[L("KM SEJAK 1 DES", "KM SINCE 1 DEC"), fmt(Math.round(km * 10) / 10)], [L("SESI LARI", "RUNS"), String(runs.filter(v => v.date >= "2026-12-01").length)], ["GYM", String(gyms)]], SH.TOP + 520, SC.white, SC.mute);
-  // race berikutnya
-  const nx = RACES.filter(r => r.date > D.date)[0], days = nx ? Math.round((pd(nx.date) - pd(D.date)) / 864e5) : null;
-  if (nx) {
-    const cy = SH.TOP + 700; c.fillStyle = "rgba(255,255,255,.06)"; shRR(c, SH.X, cy, SH.W - SH.X * 2, 300, 34); c.fill();
-    shText(c, L("RACE BERIKUTNYA", "NEXT RACE"), SH.X + 44, cy + 70, {size: 26, weight: 800, color: SC.orange, ls: 4});
-    const dw = shText(c, String(days), SH.X + 40, cy + 230, {size: 170, weight: 800, fam: "disp", italic: true, color: SC.white});
-    shText(c, L("hari", "days"), SH.X + 60 + dw, cy + 228, {size: 52, weight: 800, fam: "disp", color: SC.mute});
-    shWrap(c, `${nx.name} ${rYear(nx)}`, SH.X + 450, cy + 150, SH.W - SH.X * 2 - 490, 46, {size: 36, weight: 800}, 2);
-    shText(c, `${nx.dist || ""}`, SH.X + 450, cy + 250, {size: 28, weight: 600, color: SC.mute});
-  }
-  shText(c, `${L("Hari ini", "Today")}: ${D.title}`, SH.X, SH.TOP + 1060, {size: 32, weight: 700, color: SC.white});
-  shText(c, `${shKm(a.km)} km · ${shP(D.pace)}/km${a.hr ? " · HR " + a.hr : ""}`, SH.X, SH.TOP + 1110, {size: 32, weight: 600, fam: "mono", color: SC.mute});
-  shFoot(c, D, SC.white);
+  const a = D.a, tot = weeks.length, i0 = weeks.findIndex(v => v.start <= D.date && D.date <= v.end), w = i0 >= 0 ? weeks[i0] : D.w;
+  const acc = w ? B[w.block].color : SC.orange;
+  shBg(c, acc); shHead(c, D, L("PERJALANAN", "THE JOURNEY"), acc, true);
+  shText(c, L("MINGGU", "WEEK"), SH.X, 450, {size: 30, weight: 800, color: SC.ink2, ls: 6});
+  const nw = shText(c, String(i0 + 1), SH.X - 10, 720, {size: 300, weight: 800, fam: "disp", color: SC.white});
+  shText(c, `/ ${tot}`, SH.X + nw + 18, 720, {size: 104, weight: 800, fam: "disp", color: SC.mute});
+  if (w) { c.fillStyle = acc; c.beginPath(); c.arc(SH.X + 10, 790, 10, 0, 7); c.fill();
+    shText(c, (B[w.block].code ? B[w.block].code + " · " : "") + B[w.block].name, SH.X + 36, 800, {size: 34, weight: 800, color: SC.white}); }
+  // bar perjalanan program, warna per blok; yang sudah lewat lebih terang
+  const bx0 = SH.X, bx1 = SH.W - SH.X, by = 880, pos = i0 < 0 ? 0 : (i0 + (pd(D.date) - pd(weeks[i0].start)) / 6048e5) / tot, mx = bx0 + pos * (bx1 - bx0);
+  let x = bx0; blockOrder.forEach(id => { const n = weeks.filter(v => v.block === id).length, ww = n / tot * (bx1 - bx0);
+    c.fillStyle = shA(B[id].color, .28); shRR(c, x + 3, by, ww - 6, 20, 10); c.fill();
+    if (x < mx) { c.save(); c.beginPath(); c.rect(x, by - 4, mx - x, 30); c.clip(); c.fillStyle = B[id].color; shRR(c, x + 3, by, ww - 6, 20, 10); c.fill(); c.restore(); }
+    x += ww; });
+  c.fillStyle = SC.white; c.beginPath(); c.arc(mx, by + 10, 19, 0, 7); c.fill(); c.strokeStyle = SC.bg; c.lineWidth = 7; c.stroke();
+  const jrf = RACES.find(r => r.priority === "A") || RACES[RACES.length - 1];
+  shText(c, shUp(fd(START)), bx0, by + 70, {size: 22, weight: 600, fam: "mono", color: SC.mute});
+  if (jrf) shText(c, `${jrf.short || ""} · ${shUp(fd(jrf.date))}`, bx1, by + 70, {size: 22, weight: 600, fam: "mono", color: SC.mute, align: "right"});
+  const runs = ACT.filter(v => v.type === "run" && v.date >= START && v.date <= D.date), km = runs.reduce((t, v) => t + (v.km || 0), 0);
+  const days = jrf ? Math.round((pd(jrf.date) - pd(D.date)) / 864e5) : null;
+  shStats(c, [[L("KM TERKUMPUL", "KM LOGGED"), fmt(Math.round(km * 10) / 10)], [L("SESI LARI", "RUNS"), String(runs.length)], [L("HARI LAGI", "DAYS TO GO"), days != null ? String(days) : "–"]], 1060, 104);
+  // sesi hari ini
+  const cy = 1270, W = SH.W - SH.X * 2;
+  c.fillStyle = SC.card; shRR(c, SH.X, cy, W, 176, 28); c.fill(); c.strokeStyle = SC.line; c.lineWidth = 2; shRR(c, SH.X, cy, W, 176, 28); c.stroke();
+  c.fillStyle = D.acc; c.beginPath(); c.arc(SH.X + 46, cy + 52, 9, 0, 7); c.fill();
+  shText(c, `${L("HARI INI", "TODAY")} · ${D.kind}`, SH.X + 70, cy + 61, {size: 22, weight: 600, fam: "mono", color: SC.mute, ls: 2});
+  shText(c, shFit(c, D.title, W - 80, {size: 36, weight: 800}), SH.X + 36, cy + 112, {size: 36, weight: 800, color: SC.white});
+  shText(c, `${shKm(a.km)} km · ${shP(D.pace)} /km · ${fmtDur(a.dur)}`, SH.X + 36, cy + 152, {size: 26, weight: 600, fam: "mono", color: SC.ink2});
+  shFoot(c);
 }
 const SH_TPL = [
-  ["hero", "Hero", shHero, () => true],
+  ["hero", L("Ringkasan", "Summary"), shHero, () => true],
   ["plan", L("Rencana vs realisasi", "Plan vs actual"), shPlan, D => D.rows && D.rows.length],
   ["splits", "Split", shSplits, D => D.a.splits && D.a.splits.length > 1],
   ["route", L("Rute", "Route"), shRoute, D => D.route && D.route.length > 4],
