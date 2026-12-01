@@ -1941,12 +1941,12 @@ body[data-view="archive"] #v-archive{display:block}
     </div>
 
     <div class="panel" id="p-blocks"><button class="x" data-close>✕</button>
-      <h3>Penjelasan Tahap</h3><p class="ph-sub">Klik kartu untuk membuka minggu di tahap itu.</p>
+      <h3>Penjelasan Tahap</h3>
       <div id="blkSum"></div>
       <div class="blocks" id="blocks"></div></div>
 
     <div class="panel" id="p-chart"><button class="x" data-close>✕</button>
-      <h3>Volume Mingguan</h3><p class="ph-sub" id="chartSub">Total km terprogram per minggu. Klik batang untuk lompat ke minggunya.</p>
+      <h3>Volume Mingguan</h3><p class="ph-sub" id="chartSub">Total km terprogram per minggu.</p>
       <div class="chart-wrap"><svg id="chart" height="240"></svg><div class="tip" id="tip"></div></div><div class="hchart" id="hchart"></div></div>
 
     <div class="panel" id="p-zones"><button class="x" data-close>✕</button>
@@ -1975,12 +1975,12 @@ body[data-view="archive"] #v-archive{display:block}
 
     <div class="panel" id="p-progress"><button class="x" data-close>✕</button><div id="progressPanel"></div></div>
     <div class="panel" id="p-race"><button class="x" data-close>✕</button>
-      <h3>Race & Benchmark</h3><p class="ph-sub">Race utama, tune-up, dan benchmark sepanjang program. Tap untuk lihat menunya.</p>
+      <h3>Race & Benchmark</h3><p class="ph-sub">Race utama, tune-up, dan benchmark sepanjang program.</p>
       <div id="raceList"></div></div>
   </div>
 </header>
 
-<div class="wrap prog-head"><div class="vhead"><h2>Program</h2><p><span class="m-only">Geser kiri/kanan untuk ganti tahap · buka minggu, tap sesi untuk detail</span><span class="desk-only">Pilih tahap, buka minggu, klik sesi untuk detail</span></p></div></div>
+<div class="wrap prog-head"><div class="vhead"><h2>Program</h2></div></div>
 <div class="toolbar" id="toolbar">
   <div class="wrap">
     <div class="tabs" id="tabs"></div>
@@ -2153,7 +2153,7 @@ document.getElementById("hols").innerHTML = DATA.holidays.map(h => {
 
 function drawHChart(){
   const el = document.getElementById("hchart"), max = Math.max(...weeks.map(w => w.total));
-  document.getElementById("chartSub").textContent = "Total km terprogram per minggu. Tap baris untuk membuka minggunya.";
+  document.getElementById("chartSub").textContent = "Total km terprogram per minggu.";
   let html = "";
   blockOrder.forEach(id => {
     const ws = bWeeks(id), km = ws.reduce((a, w) => a + w.total, 0);
@@ -2171,14 +2171,13 @@ function drawHChart(){
         <span class="hk">${fmt(w.total)}</span></button>`;
     });
   });
-  html += `<div class="hc-legend"><span>Angka kanan = km/minggu</span><span>🌙 Ramadhan</span><span>Puncak = minggu terberat</span></div>`;
   el.innerHTML = html;
   el.querySelectorAll(".hrow").forEach(b => b.addEventListener("click", () => jump(b.dataset.l)));
 }
 
 function drawChart(){
   if (isMobile()) { drawHChart(); return; }
-  document.getElementById("chartSub").textContent = "Total km terprogram per minggu. Klik batang untuk lompat ke minggunya.";
+  document.getElementById("chartSub").textContent = "Total km terprogram per minggu.";
   const svg = document.getElementById("chart");
   const W = Math.max(svg.parentElement.clientWidth, 760), H = 240, pl = 34, pr = 8, pt = 16, pb = 34;
   svg.setAttribute("width", W); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -2200,7 +2199,6 @@ function drawChart(){
     const tk = w.code ? (i % 2 === 0 ? w.code : "") : (i === 0 || pd(w.start).getMonth() !== pd(weeks[i-1].start).getMonth() ? MON[pd(w.start).getMonth()] : "");
     if (tk) g += `<text x="${x + bw*0.36}" y="${H-pb+14}" text-anchor="middle" font-size="9" fill="#8a90a0" font-family="JetBrains Mono, monospace">${tk}</text>`;
   });
-  g += `<text x="${pl}" y="${H-4}" font-size="10" fill="#8a90a0">km/minggu · warna = tahap · garis putus = training block mulai</text>`;
   svg.innerHTML = g;
   const tip = document.getElementById("tip");
   svg.querySelectorAll(".bar").forEach(r => {
@@ -2375,7 +2373,6 @@ function weekHTML(w){
     ${isOpen ? `<div class="wk-body">
       ${w.note ? `<div class="wk-note"><b>Catatan:</b> ${esc(w.note)}</div>` : ""}
       ${FUEL[w.fuel] ? `<div class="wk-fuel" style="--fc:${FUEL[w.fuel].color}"><i></i><span><b>${L("Nutrisi", "Nutrition")} · ${esc(FUEL[w.fuel].name)}.</b> ${esc(FUEL[w.fuel].desc)}</span></div>` : ""}
-      ${selDay ? "" : `<div class="hint">👆 ${isMobile() ? "Tap" : "Klik"} sesi untuk lihat detail: lari (WU / Main / CD) atau gym (gerakan & set)</div>`}
       ${weekProgHTML(w)}
       <div class="days">${w.days.map(d => dayHTML(w, d)).join("")}</div>
       ${selDay ? detailHTML(w, selDay) : ""}
@@ -2390,7 +2387,7 @@ function blockHead(id){
 }
 
 function pickerHTML(){
-  return `<div class="picker"><h3>Pilih tahap untuk melihat menunya</h3><p>${isMobile() ? "Pilih kartu di bawah, tab di bar bawah, atau geser kiri/kanan." : "Semua minggu tertutup. Klik tab di atas atau salah satu kartu di bawah ini."}</p>
+  return `<div class="picker"><h3>Pilih tahap untuk melihat menunya</h3>
     <div class="pick-grid">${blockOrder.map(id => { const i = bInfo(id);
       return `<div class="pick" data-pick="${id}" data-code="${B[id].code || L("PRA", "PRE")}" style="--bc:${B[id].color}"><div class="pn">${BL(id).toUpperCase()}</div><div class="pt">${esc(B[id].name)}</div>
         <div class="pm">${fd(bS(i))} – ${fd(i.last.end)} · ${i.ws.length} mgg · ${fmt(i.km)} km</div></div>`; }).join("")}</div></div>`;
@@ -2648,8 +2645,7 @@ function renderToday(dir){
   if (todayOff === 0) html += `<div class="vsec wx-sec" hidden><h3>${L("Cuaca latihan", "Training weather")}</h3><div class="vcard wx-box"></div></div>`;
   const wk = wkOf || stripWeek();
   html += `<div class="vsec"><div class="d-card d-week" id="tWeek" style="cursor:default">${weekStripHTML(wk, iso)}</div>
-    <button class="vbtn" id="todayOpen">${L("Buka minggu ini di Program", "Open this week in Program")} →</button></div>
-    <p class="swipe-hint">${L("Geser kiri/kanan untuk lihat hari lain", "Swipe left/right to see other days")}</p>`;
+    <button class="vbtn" id="todayOpen">${L("Buka minggu ini di Program", "Open this week in Program")} →</button></div>`;
   el.innerHTML = html;
   bindStrip(el.querySelector("#tWeek"));
   el.querySelectorAll(".t-next").forEach(b => b.addEventListener("click", () => openSession(b.dataset.w, +b.dataset.dow)));
@@ -2778,7 +2774,7 @@ function execHTML(d){
         <div class="ac">${fmt(Math.round(x[0] * 100) / 100)}<small> km</small> · ${fmtPace(pace)} · HR ${x[2] || "–"}${x[3] ? `<small> (${L("maks", "max")} ${x[3]})</small>` : ""}</div></div><span class="ex-st ${r.c}">${L(ST_TXT[r.c][0], ST_TXT[r.c][1])}</span></div>`;
     }).join("")}</div>
     <div class="ex-m">${a.load ? `<span>Training load <b>${a.load}</b></span>` : ""}${a.te ? `<span>Aerobic TE <b>${fmt(a.te)}</b></span>` : ""}${a.cad ? `<span>Cadence <b>${a.cad}</b></span>` : ""}${a.elev != null ? `<span>${L("Elevasi", "Elevation")} <b>+${a.elev} m</b></span>` : ""}${feel ? `<span>${L("Rasa", "Felt")} <b>${esc(feel)}</b></span>` : ""}</div>
-    ${sp ? `<details class="ex-sp"><summary>${L("Split per km", "Per-km splits")} (${a.splits.length})</summary><div class="ex-spl">${sp}</div><div class="ex-note">${L("Garis = HR rata-rata per km · area hijau = target HR inti", "Mark = average HR per km · green area = main-set HR target")}</div></details>` : ""}
+    ${sp ? `<details class="ex-sp"><summary>${L("Split per km", "Per-km splits")} (${a.splits.length})</summary><div class="ex-spl">${sp}</div></details>` : ""}
   </div>`;
 }
 // ringkasan eksekusi per sesi (untuk Progres): status inti sesi
@@ -3307,8 +3303,7 @@ async function openShare(date){
   body.innerHTML = `<div class="sheet-h"><b>${L("Bagikan ke Story", "Share to Story")}</b><button class="x" data-sheetclose aria-label="${L("Tutup", "Close")}">✕</button></div>
     <div class="shr-car">${shFiles.map((f, i) => `<figure data-i="${i}"><img src="${f.url}" alt="${esc(f.name)}"><figcaption>${i + 1}. ${esc(f.name)}</figcaption></figure>`).join("")}</div>
     <div class="shr-dots">${shFiles.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
-    <div class="shr-act"><button class="shr-go" data-shr="one">${L("Bagikan yang ini", "Share this one")}</button><button class="shr-all" data-shr="all">${L(`Simpan semua (${shFiles.length})`, `Save all (${shFiles.length})`)}</button></div>
-    <p class="shr-tip">${L("Ukuran 1080×1920 untuk Story. Bagian atas & bawah sengaja dikosongkan supaya tidak ketutup tulisan Instagram/TikTok.", "1080×1920 for Stories. Top & bottom are left empty so Instagram/TikTok overlays don't cover anything.")}</p>`;
+    <div class="shr-act"><button class="shr-go" data-shr="one">${L("Bagikan yang ini", "Share this one")}</button><button class="shr-all" data-shr="all">${L(`Simpan semua (${shFiles.length})`, `Save all (${shFiles.length})`)}</button></div>`;
   body.querySelectorAll("[data-sheetclose]").forEach(x => x.addEventListener("click", closeSheet));
   const car = body.querySelector(".shr-car"), dots = [...body.querySelectorAll(".shr-dots i")];
   let cur = 0;
@@ -3423,14 +3418,14 @@ const syncIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function syncState(){ try { return JSON.parse(localStorage.getItem(SYNC_KEY) || "null"); } catch(e){ return null; } }
 function syncBar(){
   const st = syncState(), now = Date.now();
-  let msg = L("Tarik data Strava & Coros 30 hari terakhir. Butuh PIN.", "Pull the last 30 days from Strava & Coros. PIN required.");
+  let msg = "";
   if (st && now - st.t < 20*60*1000) {
     const hm = new Date(st.t).toLocaleTimeString(LANG === "en" ? "en-GB" : "id-ID", {hour: "2-digit", minute: "2-digit"});
     msg = `⏳ ${L("Sinkron diminta pukul", "Sync requested at")} ${hm}. ${L("Data muncul ±3–5 menit; buka ulang halaman nanti.", "Data appears in ~3–5 min; reopen the page later.")}`;
   }
   const upd = DATA.actuals && DATA.actuals.updated;
   return `<div class="sync sync-big"><div class="sync-top"><span class="sync-ic">${syncIcon}</span><div class="sync-tx"><div class="sync-t">Strava & Coros</div><div class="sync-d">${upd ? `${L("Data terakhir", "Latest data")}: <b>${fd(upd, true)}</b>` : L("Belum ada data", "No data yet")}</div></div></div>
-    <button class="sync-btn" type="button" data-sync>${syncIcon}${L("Sinkronkan sekarang", "Sync now")}</button><div class="sync-st">${msg}</div></div>`;
+    <button class="sync-btn" type="button" data-sync>${syncIcon}${L("Sinkronkan sekarang", "Sync now")}</button>${msg ? `<div class="sync-st">${msg}</div>` : ""}</div>`;
 }
 function openPin(){
   if (document.querySelector(".pin-ov")) return;
@@ -3540,7 +3535,6 @@ function efCard(){
   return `<div class="pg-card ef" data-ef='${JSON.stringify(E.map(e => [e.w, Math.round(e.sec), e.hr, e.n]))}'>
     <div class="ef-head"><div class="ef-big">${fmtPace(last.sec)}<small> @${EF_REF} bpm</small></div><div class="ef-delta">${dl < -2 ? "▲ " : dl > 2 ? "▼ " : ""}${trend}</div></div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Pace setara per minggu", "Equivalent pace per week")}">${grid}<polyline class="ln" points="${pts}"/>${dots}${xl}</svg>
-    <div class="ef-read">${L("Tap titik untuk detail minggu itu.", "Tap a point for that week's details.")}</div>
     <div class="ef-note">${L(`Pace easy, long & recovery run yang disetarakan ke HR ${EF_REF} bpm (estimasi dari kecepatan ÷ HR rata-rata). Garis naik = makin cepat di detak jantung yang sama. Sumbu: lebih cepat di atas.`, `Easy, long & recovery pace normalised to ${EF_REF} bpm (estimated from speed ÷ average HR). Line going up = faster at the same heart rate. Axis: faster is up.`)}</div></div>`;
 }
 document.addEventListener("pointerover", efPick); document.addEventListener("click", efPick);
@@ -3558,7 +3552,7 @@ function execLog(){
   return `<div class="vsec"><h3>${L("Eksekusi per sesi", "Session execution")} <span style="font-weight:600;color:var(--ink3);font-size:13px">· ${nOk}/${rows.length} ${L("inti sesuai target", "main sets on target")}</span></h3><div class="pg-card"><div class="xlog">${rows.slice().reverse().slice(0, 12).map(({w, d, x}) => {
     const m = x.main, a = m && m.a, pace = a && a[0] ? a[1] / a[0] : null;
     return `<button class="xl-r" data-xw="${w.label}" data-xd="${d.dow}"><span class="d">${DAYS[d.dow].slice(0, 3)} ${fd(d.date)}</span><span class="t">${esc(d.session.title)}<small>${m ? `${L("Inti", "Main")}: ${fmtPace(pace)} · HR ${a[2] || "–"}${m.p ? ` · target ${tgtTxt(m.p)}` : ""}` : ""}</small></span><span class="ex-st ${x.c}">${L(ST_TXT[x.c][0], ST_TXT[x.c][1])}</span></button>`;
-  }).join("")}</div><div style="font-size:11px;color:var(--ink3);margin-top:6px">${L("Dari lap workout Coros. Tap sesi untuk rincian per step & split per km.", "From Coros workout laps. Tap a session for per-step detail & per-km splits.")}</div></div></div>`;
+  }).join("")}</div></div></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".xl-r"); if (b) openSession(b.dataset.xw, +b.dataset.xd); });
 function setProgTab(t, el, page, dir){
@@ -3602,7 +3596,7 @@ function renderProgress(el, page){
       html += `<div class="vsec"><h3>${L("Rencana vs aktual per minggu", "Planned vs actual per week")}</h3><div class="pg-card">${done.slice().reverse().map(w => {
         const a = weekActual(w) || 0;
         return `<button class="pw-row" data-l="${w.label}"><span class="hl">${WL(w)}</span><span class="ht"><span class="plan" style="width:${w.total/max*100}%;background:${B[w.block].color}"></span><span class="act" style="width:${a/max*100}%;background:${B[w.block].color}"></span></span><span class="hk">${fmt(a)}<small>/${fmt(w.total)}</small></span></button>`;
-      }).join("")}<div style="font-size:11px;color:var(--ink3);margin-top:6px">${L("Batang samar = rencana · batang solid = aktual · terbaru di atas", "Faded bar = plan · solid bar = actual · newest on top")}</div></div></div>`;
+      }).join("")}</div></div>`;
       html += execLog();
       html += `<div class="vsec"><h3>${L("Efisiensi aerobik", "Aerobic efficiency")}</h3>${efCard()}</div>`;
     }
@@ -3621,7 +3615,7 @@ function renderProgress(el, page){
       html += `<div class="pg-grid" style="grid-template-columns:1fr 1fr"><div class="pg-card"><div class="k">${L("Sesi gym dijalankan", "Gym sessions done")}</div><div class="v">${pc(tot[0], tot[1])}<small>%</small></div><div class="s">${tot[0]} ${L("dari", "of")} ${tot[1]} ${L("sesi", "sessions")}</div></div>
         <div class="pg-card"><div class="k">${L("Minggu gym lengkap", "Full gym weeks")}</div><div class="v">${perW.filter(x => x.pl && x.dn >= x.pl).length}<small> / ${perW.filter(x => x.pl).length}</small></div><div class="s">${L("semua sesi gym minggu itu terlaksana", "every gym session that week done")}</div></div></div>`;
       html += `<div class="vsec"><h3>${L("Per jenis sesi", "By session type")}</h3><div class="pg-card">${Object.entries(T).map(([c, [d, p]]) => `<div class="gym-row"><span class="gc">${c}</span><span><div class="gn">${NAMES[c]}</div><div class="pg-bar"><i style="width:${pc(d, p)}%"></i></div></span><span class="gk">${d}<small> / ${p}</small></span></div>`).join("")}</div></div>`;
-      html += `<div class="vsec"><h3>${L("Per minggu", "By week")}</h3><div class="pg-card"><div class="gwk">${perW.filter(x => x.pl).map(x => `<div><i class="f${Math.min(3, x.dn)}" title="${x.dn}/${x.pl}"></i>${WL(x.w)}</div>`).join("")}</div><div style="font-size:11px;color:var(--ink3);margin-top:8px">${L("Makin pekat = makin banyak sesi gym terlaksana (maks 3/minggu)", "Darker = more gym sessions done (max 3/week)")}</div></div></div>`;
+      html += `<div class="vsec"><h3>${L("Per minggu", "By week")}</h3><div class="pg-card"><div class="gwk">${perW.filter(x => x.pl).map(x => `<div><i class="f${Math.min(3, x.dn)}" title="${x.dn}/${x.pl}"></i>${WL(x.w)}</div>`).join("")}</div></div></div>`;
     }
   }
 
@@ -3665,11 +3659,11 @@ function renderMore(){
     ["p-rules", "📌", "Aturan Main", "Prinsip yang berlaku di seluruh program"],
     ["p-hols", "🇮🇩", "Libur 2027", "Libur nasional & cuti bersama yang dikosongkan"],
   ];
-  let html = `<div class="vhead"><h2>More</h2><p>Penjelasan detail & pengaturan</p></div><div class="more-list"><button class="more-item" data-act="races"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span><div class="mt">Races</div><div class="ms2" style="font-size:12px;color:var(--ink3)">${L("Riwayat race 2026, split detail & arsip training block", "2026 race history, detailed splits & training block archive")}</div></span><span class="mc">›</span></button>` + items.map(([id, ic, tt, st]) =>
+  let html = `<div class="vhead"><h2>More</h2></div><div class="more-list"><button class="more-item" data-act="races"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span><div class="mt">Races</div><div class="ms2" style="font-size:12px;color:var(--ink3)">${L("Riwayat race 2026, split detail & arsip training block", "2026 race history, detailed splits & training block archive")}</div></span><span class="mc">›</span></button>` + items.map(([id, ic, tt, st]) =>
     `<button class="more-item" data-page="${id}"><span class="mi">${ic}</span><span><div class="mt">${tt}</div><div class="ms2" style="font-size:12px;color:var(--ink3)">${st}</div></span><span class="mc">›</span></button>`).join("");
-  if (window.__canInstall && window.__canInstall()) html += `<button class="more-item" data-act="install"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><span><div class="mt">Install app</div><div style="font-size:12px;color:var(--ink3)">Pasang di layar utama, buka seperti aplikasi</div></span><span class="mc">›</span></button>`;
-  html += `<button class="more-item" data-act="lang"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><div class="mt">${LANG === "en" ? "Language" : "Bahasa"}</div><div style="font-size:12px;color:var(--ink3)">${LANG === "en" ? "English · tap for Bahasa Indonesia" : "Bahasa Indonesia · tap untuk English"}</div></span><span class="mc">›</span></button>`;
-  html += `<button class="more-item" data-act="theme"><span class="mi">${THEME_ICON[themeMode()]}</span><span><div class="mt">Tampilan</div><div style="font-size:12px;color:var(--ink3)">${THEME_LABEL[themeMode()]} · ${L("tap untuk ganti", "tap to change")}</div></span><span class="mc">›</span></button>`;
+  if (window.__canInstall && window.__canInstall()) html += `<button class="more-item" data-act="install"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><span><div class="mt">Install app</div></span><span class="mc">›</span></button>`;
+  html += `<button class="more-item" data-act="lang"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><div class="mt">${LANG === "en" ? "Language" : "Bahasa"}</div><div style="font-size:12px;color:var(--ink3)">${LANG === "en" ? "English" : "Bahasa Indonesia"}</div></span><span class="mc">›</span></button>`;
+  html += `<button class="more-item" data-act="theme"><span class="mi">${THEME_ICON[themeMode()]}</span><span><div class="mt">Tampilan</div><div style="font-size:12px;color:var(--ink3)">${THEME_LABEL[themeMode()]}</div></span><span class="mc">›</span></button>`;
   html += `<button class="more-item" data-act="about"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span><div class="mt">Tentang program ini</div><div style="font-size:12px;color:var(--ink3)">Dipersonalisasi untuk @ryanepwijaya, disusun dengan AI</div></span><span class="mc">›</span></button></div>`;
   html += `<p class="more-foot">${footHTML()}</p>`;
   const el = document.getElementById("v-more"); el.innerHTML = html;
@@ -3725,13 +3719,13 @@ function renderRaces(sub){
       [L("HR rata-rata", "Avg HR"), r => r.st.hr + " bpm", r => r.st.hr], [L("Paruh 1 → 2", "1st → 2nd half"), r => fmtDur(r.st.h1.sec) + " → " + fmtDur(r.st.h2.sec), null],
       [L("Selisih paruh", "Half split"), r => sgn(r.st.split_diff), r => r.st.split_diff], ["HR drift", r => (r.st.decouple > 0 ? "+" : "") + fmt(r.st.decouple) + "%", r => r.st.decouple],
       [L("Waktu di Z4–Z5", "Time in Z4–Z5"), r => fmt(r.st.zones[3] + r.st.zones[4]) + "%", null], [L("Sepatu", "Shoes"), r => esc(r.shoe), null, "t"]];
-    h += `<div class="rh-sec"><h3>${L("Perbandingan half marathon", "Half marathon comparison")}</h3><p>${L("Hijau = lebih baik di baris itu.", "Green = better on that row.")}</p>
+    h += `<div class="rh-sec"><h3>${L("Perbandingan half marathon", "Half marathon comparison")}</h3>
       <div class="rh-scroll"><table class="rh-cmp"><thead><tr><th></th>${hms.map(r => `<th>${esc(r.short)} ${r.date.slice(0, 4)}</th>`).join("")}</tr></thead><tbody>` +
       rows.map(([k, f, v, t]) => { const vals = v ? hms.map(v) : null, best = vals ? Math.min(...vals) : null;
         return `<tr><th>${k}</th>${hms.map((r, i) => `<td class="${t ? "t" : "n"}${vals && vals[i] === best && vals.some(x => x !== best) ? " better" : ""}">${f(r)}</td>`).join("")}</tr>`; }).join("") + `</tbody></table></div></div>`;
   }
   // arsip training block
-  if (SEASONS.length) h += `<div class="rh-sec"><h3>Training blocks</h3><p>${L("Satu block per tahun, satu race utama. Block lama tetap bisa dibuka.", "One block a year, one A race. Past blocks stay open.")}</p><div class="rh-blocks">` +
+  if (SEASONS.length) h += `<div class="rh-sec"><h3>Training blocks</h3><div class="rh-blocks">` +
     SEASONS.map(s => `<button class="rh-blk" ${s.status === "active" ? 'data-go-prog="1"' : s.link ? `data-link="${s.link}"` : "disabled"} style="--bc:${s.color}"><span class="yr">${esc(s.badge)}</span><span><div class="bt">${esc(s.name)}</div><div class="bs">${esc(s.sub)}</div></span><span class="st${s.status === "active" ? " on" : ""}">${s.status === "active" ? L("Aktif", "Active") : esc(s.statusLabel || L("Arsip", "Archive"))}</span></button>`).join("") + `</div></div>`;
   el.innerHTML = h;
   el.querySelectorAll("[data-race]").forEach(b => b.addEventListener("click", () => navigate("races/" + b.dataset.race)));
@@ -3819,7 +3813,7 @@ function fillRaceBody(r, d){
   const splits = `<div class="sp-list" style="--rows:${Math.ceil(d.splits.length / 2)}">${spHead}${spHead.replace('class="sp sp-h"', 'class="sp sp-h sp-h2"')}${spRows}</div>
     <details class="rd-more"><summary>${L("Tabel lengkap: cadence, power, elevasi", "Full table: cadence, power, elevation")}</summary>${splitsTbl}</details>`;
   b.innerHTML = `
-    <div class="rd-card c12"><h4>${L("Pace, HR & elevasi", "Pace, HR & elevation")} <span>${L("geser/arahkan untuk detail", "hover or drag for detail")}</span></h4><div class="rd-chart" id="rdChart"></div></div>
+    <div class="rd-card c12"><h4>${L("Pace, HR & elevasi", "Pace, HR & elevation")}</h4><div class="rd-chart" id="rdChart"></div></div>
     <div class="rd-card c7"><h4>${L("Rute", "Route")} <span>${L("warna = pace per km", "colour = pace per km")}</span></h4>${map}</div>
     <div class="rd-card c5"><h4>${L("Paruh pertama vs kedua", "First vs second half")}</h4>${halves}<h4 style="margin-top:20px">${L("Zona HR", "HR zones")}</h4>${zones}</div>
     <div class="rd-card c12"><h4>${L("Split per km", "Splits per km")} <span>${L("batang lebih panjang = lebih cepat", "longer bar = faster")}</span></h4>${splits}</div>
@@ -3939,11 +3933,11 @@ function fillArchive(el, s, a){
     </section>
     ${LANG === "en" ? `<p class="ar-lang">Archive notes are in Indonesian, as written during the block.</p>` : ""}
     <div class="rd-grid" style="--rc:${s.color}">
-      <div class="rd-card c12"><h4>${L("Volume mingguan", "Weekly volume")} <span>${L("garis putus = plan · batang = realisasi", "dashed = plan · bar = actual")}</span></h4>${vol}</div>
-      <div class="rd-card c7"><h4>${L("Hasil utama", "Key results")} <span>${L("ketuk untuk baca lengkap", "tap to read in full")}</span></h4><ol class="rd-lessons clamp">${a.highlights.map(x => `<li class="${x.length > 170 ? "long" : ""}"><span class="lt">${mdb(x)}</span></li>`).join("")}</ol></div>
-      <div class="rd-card c5"><h4>${L("Pola yang terlihat", "Patterns in the data")} <span>${L("ketuk untuk baca lengkap", "tap to read in full")}</span></h4><ol class="rd-lessons clamp">${a.patterns.map(x => `<li class="${x.length > 170 ? "long" : ""}"><span class="lt">${mdb(x)}</span></li>`).join("")}</ol></div>
+      <div class="rd-card c12"><h4>${L("Volume mingguan", "Weekly volume")}</h4>${vol}</div>
+      <div class="rd-card c7"><h4>${L("Hasil utama", "Key results")}</h4><ol class="rd-lessons clamp">${a.highlights.map(x => `<li class="${x.length > 170 ? "long" : ""}"><span class="lt">${mdb(x)}</span></li>`).join("")}</ol></div>
+      <div class="rd-card c5"><h4>${L("Pola yang terlihat", "Patterns in the data")}</h4><ol class="rd-lessons clamp">${a.patterns.map(x => `<li class="${x.length > 170 ? "long" : ""}"><span class="lt">${mdb(x)}</span></li>`).join("")}</ol></div>
       <div class="rd-card c12"><h4>${L("Long run: plan vs realisasi", "Long runs: plan vs actual")}</h4>${lr}</div>
-      <div class="rd-card c12"><h4>${L("20 minggu, sesi per sesi", "20 weeks, session by session")} <span>${L("ketuk minggu untuk membuka", "tap a week to open")}</span></h4><div class="ar-wks">${weeks}</div></div>
+      <div class="rd-card c12"><h4>${L("20 minggu, sesi per sesi", "20 weeks, session by session")}</h4><div class="ar-wks">${weeks}</div></div>
       <div class="rd-card c12"><details class="ar-src"><summary>${L("Catatan sumber data & keterbatasan", "Data sources & limitations")}</summary><ul>${a.sources.map(x => `<li>${mdb(x)}</li>`).join("")}</ul></details></div>
     </div>`;
   el.querySelector("[data-back]").addEventListener("click", () => navigate("races"));
