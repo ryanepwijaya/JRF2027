@@ -1697,6 +1697,61 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .hplan-b{padding:0 14px 14px;opacity:.78}
 .hplan-b .hstats{margin-top:4px}
 .hplan-b .hkm{font-size:44px}
+
+/* ---------- Home: kartu race (gradasi + potongan peta), ringkasan, penanda perjalanan ---------- */
+.d-bibs{padding-bottom:40px}
+.bcard.bc2{--c:var(--brand);color:#eef2f8;padding:20px 22px 18px;min-height:276px;border-radius:28px;
+  background:radial-gradient(120% 95% at 100% 0%,color-mix(in srgb,var(--c) 62%,transparent),transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--c) 30%,#101a30),#0e1628 72%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,transparent),0 18px 40px -18px color-mix(in srgb,var(--c) 60%,transparent)}
+.bcard.bc2::before{content:none}
+.bcard.bc2[data-d="1"]{transform:translateY(18px) scale(.94);filter:brightness(.72) saturate(.9)}
+.bcard.bc2[data-d="2"]{transform:translateY(34px) scale(.88);filter:brightness(.5) saturate(.8)}
+.bcard.bc2[data-d="far"]{transform:translateY(34px) scale(.88)}
+.bmap{position:absolute;inset:-6px -10px -6px 36%;pointer-events:none;z-index:-1}
+.bmap svg{width:100%;height:100%;display:block}
+.bmap.bl{filter:blur(2.6px);opacity:.26;-webkit-mask:linear-gradient(90deg,transparent 0,#000 32%,#000 88%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 32%,#000 88%,transparent 100%)}
+.bmap.sh{opacity:.32;-webkit-mask:radial-gradient(56% 58% at 64% 58%,#000 30%,transparent 78%);mask:radial-gradient(56% 58% at 64% 58%,#000 30%,transparent 78%)}
+.bc-top{display:flex;align-items:center;justify-content:space-between}
+.bcard.bc2 .bib-eye{color:color-mix(in srgb,var(--c) 55%,#fff)}
+.bc-n{font-family:var(--mono);font-size:12px;font-weight:700;color:rgba(238,242,248,.6)}
+.bc-name{font-size:27px;font-weight:800;line-height:1.12;letter-spacing:-.015em;max-width:76%;margin-top:8px;color:#fff;text-wrap:balance}
+.bc-name.long{font-size:22px;max-width:86%}
+.bcard.bc2 .bib-num{font-style:normal;font-size:104px;line-height:.82;letter-spacing:-.02em;margin:auto 0 0;padding-top:14px;color:#fff}
+.bcard.bc2 .bib-num small{font-size:17px;font-weight:700;color:rgba(238,242,248,.8);margin-left:8px}
+.bc-bot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-size:13.5px;font-weight:700;color:rgba(238,242,248,.82)}
+.bc-ph{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.bc-ph i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+@media (min-width:901px){ .bcard.bc2 .bib-num{font-size:128px} .bcard.bc2{min-height:100%} }
+/* ringkasan */
+.ks-wk{display:block;width:100%;border:0;background:none;padding:0;margin-top:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ks-h{display:flex;align-items:flex-end;justify-content:space-between}
+.ks-h .k,.km-i .k{font-size:12px;font-weight:700;color:var(--ink3)}
+.ks-h .v{font-family:var(--disp);font-size:56px;font-weight:800;line-height:.9;margin-top:4px;color:var(--ink)}
+.ks-h .v small{font-family:var(--font);font-size:15px;font-weight:700;color:var(--ink3);margin-left:6px}
+.ks-pc{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink2)}
+.ks-seg{display:flex;gap:6px;margin-top:12px}
+.ks-s{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ks-s i{display:block;height:10px;border-radius:6px;background:color-mix(in srgb,var(--ink3) 18%,transparent)}
+.ks-s.s-done i{background:var(--kc)}.ks-s.s-part i{background:var(--gold)}
+.ks-s.s-miss i{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink3) 30%,transparent) 0 3px,transparent 3px 6px)}
+.ks-s.s-today i{background:transparent;box-shadow:inset 0 0 0 2px var(--accent)}
+.ks-s span{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase}
+.ks-s.s-today span{color:var(--accent)}
+.ks-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.km-i{border:0;background:none;font:inherit;color:inherit;text-align:left;padding:0 10px;border-left:1px solid var(--line);cursor:pointer;min-width:0}
+.km-i:first-child{border-left:0;padding-left:0}
+.km-i .k{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.km-i .v{font-family:var(--disp);font-size:30px;font-weight:800;line-height:1.05;margin-top:4px;color:var(--ink);white-space:nowrap}
+.km-i .v small{font-family:var(--font);font-size:11px;font-weight:700;color:var(--ink3);margin-left:2px}
+.km-i .s{font-size:11px;font-weight:600;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:901px){ .ks-h .v{font-size:64px} .km-i .v{font-size:36px} }
+/* penanda benchmark & race di bar perjalanan */
+.jev{position:absolute;top:-7px;bottom:-7px;width:2px;border-radius:2px;background:var(--ink2);transform:translateX(-50%);z-index:1;box-shadow:0 0 0 1.5px var(--paper)}
+.jev.j-race{width:3px;top:-9px;bottom:-9px;background:var(--race)}
+.jev.j-main{width:3px;top:-10px;bottom:-10px;background:var(--brand)}
+.jev.past{opacity:.45}
+.jl-bm,.jl-race{width:2px;height:12px;border-radius:2px;background:var(--ink2);flex:none;margin-left:8px}
+.jl-race{width:3px;background:var(--race)}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -4107,13 +4162,19 @@ function kpiHTML(){
   const planAll = weeks.reduce((t, w) => t + w.total, 0), actAll = ACT.reduce((t, a) => t + (a.type === "run" ? a.km || 0 : 0), 0);
   // berat badan
   const E = (BODY.entries || []).slice().sort((x, y) => x.date < y.date ? -1 : 1), tgt = BODY.target_kg || 63, lastE = E[E.length - 1];
-  const tile = (go, k, v, sub, bar) => `<button class="kpi" data-go="${go}"><div class="k">${k}</div><div class="v">${v}</div>${bar != null ? `<div class="pg-bar"><i style="width:${Math.min(100, bar)}%"></i></div>` : ""}<div class="s">${sub}</div></button>`;
-  return `<div class="d-lbl"><span>${L("Ringkasan", "Summary")}</span><span class="go">›</span></div><div class="kpi-grid">
-    ${tile("lari", cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week"), `${wa != null ? fmt(wa) : "–"}<small> / ${fmt(wk.total)} km</small>`, wa != null ? `${pc(wa, wk.total)}% ${L("dari rencana", "of plan")}` : L("aktual muncul setelah sinkron", "actuals appear after sync"), wa != null ? pc(wa, wk.total) : null)}
-    ${tile("lari", L("Kepatuhan 4 minggu", "4-week adherence"), nP ? `${pc(nD, nP)}<small>%</small>` : "–", nP ? `${nD} ${L("dari", "of")} ${nP} ${L("sesi", "sessions")}` : L("mulai setelah sinkron", "starts after sync"), nP ? pc(nD, nP) : null)}
-    ${tile("lari", L("Total program", "Program total"), `${fmt(Math.round(actAll))}<small> / ${fmt(Math.round(planAll))} km</small>`, any ? `${pc(actAll, planAll)}% ${L("dari total rencana", "of total plan")}` : `${weeks.length} ${L("minggu", "weeks")} · ${blockOrder.length} ${L("tahap", "stages")}`, pc(actAll, planAll))}
-    ${tile("tubuh", L("Berat badan", "Body weight"), lastE ? `${fmt(lastE.weight)}<small> kg</small>` : `–<small> kg</small>`, lastE ? `${L("target", "target")} ${tgt} kg · ${L("sisa", "to go")} ${fmt(Math.max(0, lastE.weight - tgt))} kg` : `${L("target", "target")} ${tgt} kg · ${L("belum ada data", "no data yet")}`, null)}
-  </div>`;
+  // minggu ini: bar per sesi lari (lebar = km rencana)
+  const rd = wk.days.filter(d => d.type === "run");
+  const seg = rd.map(d => { const k = dayState(d); return `<div class="ks-s k-${d.session.kind} ${k ? "s-" + k : ""}" style="flex:${Math.max(1, d.session.km)}"><i></i><span>${DAYS[d.dow].slice(0, 3)}</span></div>`; }).join("");
+  const m = (go, k, v, sub) => `<button class="km-i" data-go="${go}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></button>`;
+  return `<div class="d-lbl"><span>${L("Ringkasan", "Summary")}</span><span class="go">›</span></div>
+    <button class="ks-wk" data-go="lari"><div class="ks-h"><div><div class="k">${cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week")}</div>
+      <div class="v">${wa != null ? fmt(wa) : "–"}<small>/ ${fmt(wk.total)} km</small></div></div><div class="ks-pc">${wa != null ? pc(wa, wk.total) + "%" : ""}</div></div>
+      ${rd.length ? `<div class="ks-seg">${seg}</div>` : ""}</button>
+    <div class="ks-mini">
+      ${m("lari", L("Kepatuhan", "Adherence"), nP ? `${pc(nD, nP)}<small>%</small>` : "–", L("4 minggu", "4 weeks"))}
+      ${m("lari", "Total", `${fmt(Math.round(actAll))}<small>km</small>`, `${L("dari", "of")} ${fmt(Math.round(planAll))} km`)}
+      ${m("tubuh", L("Berat", "Weight"), lastE ? `${fmt(lastE.weight)}<small>kg</small>` : "–", lastE ? `${L("sisa", "to go")} ${fmt(Math.max(0, lastE.weight - tgt))} kg` : `${L("target", "target")} ${tgt} kg`)}
+    </div>`;
 }
 function footHTML(){
   return `© 2026 Ryan · <a href="https://www.threads.net/@ryanepwijaya" target="_blank" rel="noopener">@ryanepwijaya</a>. ${L("Hak cipta dilindungi.", "All rights reserved.")}<br>
@@ -4162,13 +4223,17 @@ function renderDash(){
     labels += B[id].code ? `<span style="flex:${len}">${B[id].code}</span>` : (id === blockOrder[0] ? `<span style="flex:${nP(1)}">${L("Pra-blok", "Pre-block")}</span>` : "");
     i0 += len;
   });
-  const jkPos = (weeks.findIndex(w => w.label === JK_WEEK) + 6.5/7) / N * 100;
+  // penanda: benchmark/simulasi (garis tipis) dan race (garis tebal); race utama = ujung bar
+  const evPos = date => { const wi = weeks.findIndex(w => w.start <= date && date <= w.end); return wi < 0 ? null : (wi + (pd(date) - pd(weeks[wi].start)) / 6048e5 + .5 / 7) / N * 100; };
+  const evs = [...weeks.flatMap(w => w.days.filter(d => d.type === "run" && /Time Trial|Dress Rehearsal/i.test(d.session.title) && !RACES.some(r => r.date === d.date)).map(d => ({date: d.date, k: "bm"}))),
+    ...RACES.map(r => ({date: r.date, k: r.priority === "A" ? "main" : "race"}))];
+  const marks = evs.map(e => { const x = evPos(e.date); return x == null ? "" : `<span class="jev j-${e.k}${e.date < isoToday ? " past" : ""}" style="left:${Math.min(99.6, x).toFixed(2)}%"></span>`; }).join("");
   const right = ci >= 0 ? `${cur.code || L("Pra-blok", "Pre-block")} · ${Math.round(pos * 100)}%` : (pos === 0 ? "Mulai 1 Des" : "Selesai");
   const jb = document.getElementById("dJourney");
   jb.innerHTML = `<div class="d-lbl"><span>Perjalanan program</span><span>${right} <span class="go">›</span></span></div>
-    <div class="jbar">${segs}<span class="jdot" style="left:${jkPos}%"></span>${pos > 0 && pos < 1 ? `<span class="jmark" data-l="${cur ? cur.label : ""}" style="left:${pos*100}%"></span>` : ""}</div>
+    <div class="jbar">${segs}${marks}${pos > 0 && pos < 1 ? `<span class="jmark" data-l="${cur ? cur.label : ""}" style="left:${pos*100}%"></span>` : ""}</div>
     <div class="jlabels">${labels}</div>
-    <div class="jcap"><span><i class="jl-you"></i>${L("Posisi kamu", "You are here")}${TUNE ? `<i class="jl-tune"></i>${esc(TUNE.short)} ${fd(TUNE.date)}` : ""}</span><span>🏁 ${esc(MAIN.short)} ${fd(MAIN.date)}</span></div>`;
+    <div class="jcap"><span><i class="jl-you"></i>${L("Posisi kamu", "You are here")}<i class="jl-bm"></i>Benchmark<i class="jl-race"></i>Race</span><span>${L("Minggu", "Week")} ${Math.min(N, (ci >= 0 ? ci : 0) + 1)} ${L("dari", "of")} ${N}</span></div>`;
   jb.onclick = () => { navigate("program"); window.scrollTo(0, 0); };
   // minggu ini (strip 7 hari, desktop)
   const wk = stripWeek();
@@ -4181,7 +4246,7 @@ function renderDash(){
   // KPI
   const kp = document.getElementById("dKpi");
   kp.innerHTML = kpiHTML();
-  kp.querySelectorAll("[data-go]").forEach(x => x.addEventListener("click", () => goProgress(x.dataset.go)));
+  kp.querySelectorAll("[data-go]").forEach(x => x.addEventListener("click", e => { e.stopPropagation(); goProgress(x.dataset.go); }));
   // race berikutnya
   const hmtt = runs.find(x => /HM Time Trial/i.test(x.d.session.title));
   const races = [
@@ -4196,8 +4261,10 @@ function renderDash(){
   renderDeck(up, runs);
 }
 // ---------- kartu race & benchmark bertumpuk (geser kiri/kanan) ----------
+const BC_MAP = `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-linecap="round"><g stroke-opacity=".55"><path d="M-10 150 C 60 140 120 120 190 128 S 300 150 340 140" stroke-width="7"/><path d="M205 -10 C 200 50 214 100 226 140 S 250 200 262 240" stroke-width="9"/><path d="M-10 70 C 80 80 150 60 230 50 S 300 40 340 30" stroke-width="3"/><path d="M120 -10 C 130 40 150 90 160 130 S 170 200 168 240" stroke-width="3"/><path d="M270 -10 L 300 240" stroke-width="2"/><path d="M60 -10 C 70 60 90 120 80 240" stroke-width="2"/><path d="M-10 200 C 100 190 200 200 340 190" stroke-width="2"/><path d="M240 60 L 330 110" stroke-width="2"/><path d="M150 20 L 240 20" stroke-width="1.5"/><path d="M180 90 L 300 92" stroke-width="1.5"/><path d="M240 165 L 320 172" stroke-width="1.5"/><path d="M95 100 L 200 104" stroke-width="1.5"/><path d="M250 0 C 262 40 280 70 320 80" stroke-width="1.5"/><circle cx="226" cy="136" r="15" stroke-width="3"/><circle cx="226" cy="136" r="6" stroke-width="2"/><rect x="250" y="100" width="34" height="26" rx="4" stroke-width="1.5"/><rect x="170" y="150" width="26" height="30" rx="4" stroke-width="1.5"/></g><path d="M150 210 C 160 170 170 150 200 140 S 230 120 236 80 S 262 40 300 34" stroke-width="3.2" stroke-opacity=".95"/><circle cx="300" cy="34" r="4.5" fill="#fff" stroke="none"/><circle cx="150" cy="210" r="3.5" stroke-width="2"/></svg>`;
 const BM_DIST = n => /^HM/.test(n) ? `${fmt(21.1)} km` : /10K/.test(n) ? "10 km" : /5K/.test(n) ? "5 km" : /33K/.test(n) ? "33 km" : "";
 let deckIdx = 0;
+const SHORTDAY = iso => { const t = pd(iso), d = t.toLocaleDateString(LANG === "en" ? "en-GB" : "id-ID", {weekday: "short"}).replace(".", ""); return `${d}, ${fd(iso, true)}`; };
 function renderDeck(up, runs){
   const el = document.getElementById("dBib");
   const wkOf = date => weeks.find(w => w.start <= date && date <= w.end);
@@ -4210,13 +4277,16 @@ function renderDeck(up, runs){
     const rr = RACES.find(x => x.date === r.date);
     const name = rr ? `${esc(rr.name)} ${rYear(rr)}` : esc(r.name);
     const dist = rr ? esc(rr.dist || "") : BM_DIST(r.name);
-    return `<div class="bcard${race ? "" : " bm"}" data-date="${r.date}" role="button" tabindex="${i === deckIdx ? 0 : -1}" aria-label="${esc(r.name)}">
-      <div class="bib-eye">${eye} · ${name}</div>
+    const col = r.main ? "var(--brand)" : /Time Trial/.test(r.name) && !race ? "#38bdf8" : "#a78bfa";
+    return `<div class="bcard bc2${race ? "" : " bm"}" style="--c:${col}" data-date="${r.date}" role="button" tabindex="${i === deckIdx ? 0 : -1}" aria-label="${esc(r.name)}">
+      <div class="bmap bl" aria-hidden="true">${BC_MAP}</div><div class="bmap sh" aria-hidden="true">${BC_MAP}</div>
+      <div class="bc-top"><span class="bib-eye">${eye}</span>${up.length > 1 ? `<span class="bc-n">${i + 1} / ${up.length}</span>` : ""}</div>
+      <div class="bc-name${name.length > 26 ? " long" : ""}">${name}</div>
       <div class="bib-num">${left > 0 ? left : "🏁"}<small>${left > 0 ? L("hari lagi", "days to go") : L("hari ini", "today")}</small></div>
-      <div class="bib-race">${dist ? dist + " · " : ""}${LONGDAY(pd(r.date))}</div>
-      <div class="bib-row"><span class="bib-pill">${pill(wkOf(r.date))}</span></div></div>`;
+      <div class="bc-bot"><span>${dist ? dist + " · " : ""}${SHORTDAY(r.date)}</span><span class="bc-ph"><i></i>${pill(wkOf(r.date))}</span></div></div>`;
   }).join("");
-  el.innerHTML = `<div class="bdeck" aria-roledescription="carousel">${cards}</div>${up.length > 1 ? `<div class="bdots">${up.map(() => "<i></i>").join("")}</div>` : ""}`;
+  el.innerHTML = `<div class="bdeck" aria-roledescription="carousel">${cards}</div>`;
+
   const deck = el.querySelector(".bdeck"), cs = [...deck.children], dots = [...el.querySelectorAll(".bdots i")], n = cs.length;
   const lay = () => {
     cs.forEach((c, i) => { const d = (i - deckIdx + n) % n;
