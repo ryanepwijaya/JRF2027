@@ -3186,14 +3186,14 @@ function shGymLog(c, D){
   const layout = (f, compact) => { let H = 0; const L2 = D.ex.map(e => {
       const chips = compact ? merge(e.sets) : e.sets.map(gymSetTxt), cw = chips.map(t => shMeasure(c, t, {size: Math.round(23 * f), weight: 600, fam: "mono"}) + 36 * f);
       let lines = 1, x = 0; cw.forEach(w => { if (x + w > W - 64 && x > 0) { lines++; x = 0; } x += w + 12 * f; });
-      const h = (62 + lines * 52) * f + 16; H += h; return {e, chips, cw, h}; }); return {H, L2}; };
+      const h = (90 + lines * 52) * f + 18; H += h; return {e, chips, cw, h}; }); return {H, L2}; };
   // utamakan semua set tampil; baru digabung (mis. "4 × 15 · 6 kg") kalau terlalu sempit
   let f = 1, compact = false, lay = layout(f, compact);
   while (lay.H > avail && f > .8) { f -= .04; lay = layout(f, compact); }
   if (lay.H > avail) { compact = true; f = 1; lay = layout(f, compact); while (lay.H > avail && f > .62) { f -= .04; lay = layout(f, compact); } }
   let y = top + 36 + Math.max(0, (avail - lay.H) * .35);
   lay.L2.forEach(({e, chips, cw, h}, i) => {
-    const hh = h - 16; c.fillStyle = SC.card; shRR(c, SH.X, y, W, hh, 24); c.fill(); c.strokeStyle = SC.line; c.lineWidth = 2; shRR(c, SH.X, y, W, hh, 24); c.stroke();
+    const hh = h - 18; c.fillStyle = SC.card; shRR(c, SH.X, y, W, hh, 24); c.fill(); c.strokeStyle = SC.line; c.lineWidth = 2; shRR(c, SH.X, y, W, hh, 24); c.stroke();
     const ty = y + 50 * f, num = String(i + 1).padStart(2, "0");
     const nw = shText(c, num, SH.X + 30, ty, {size: Math.round(24 * f), weight: 700, fam: "mono", color: acc});
     const okP = e.plan == null ? null : e.sets.length >= e.plan, ps = e.plan == null ? `${e.sets.length} set` : `${e.sets.length}/${e.plan} set`;
