@@ -1625,6 +1625,79 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
   .toast{bottom:calc(var(--bnav-h, 78px) + 30px)}
   .ptabs.pt-bottom{bottom:calc(var(--bnav-h, 78px) + 26px)}
 }
+
+/* ---------- keadaan sesi: selesai (blok terang bertekstur) · terlewat (redup, arsir) · hari ini ---------- */
+.sbadge{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:.06em;vertical-align:1px;text-transform:uppercase}
+.sbadge.s-done{background:var(--kc,var(--ok));color:var(--bg)}
+.sbadge.s-part{background:var(--gold);color:#1a1200}
+.sbadge.s-miss{background:color-mix(in srgb,var(--ink3) 22%,transparent);color:var(--ink3)}
+.sbadge.s-today{background:var(--accent);color:var(--on-brand)}
+.day.st-done,.day.st-part{--sc:var(--kc);
+  background:
+    radial-gradient(130% 160% at 100% 0%,color-mix(in srgb,var(--sc) 30%,transparent),transparent 58%),
+    linear-gradient(90deg,color-mix(in srgb,var(--sc) 14%,var(--soft)) 35%,transparent 85%),
+    radial-gradient(color-mix(in srgb,var(--sc) 34%,transparent) 1.1px,transparent 1.7px) 0 0/12px 12px,
+    color-mix(in srgb,var(--sc) 14%,var(--soft));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 42%,transparent)}
+.day.st-part{--sc:var(--gold)}
+.day.st-done::before,.day.st-part::before{width:5px!important;background:var(--sc)!important}
+.day.st-done .ttl,.day.st-part .ttl{color:var(--ink)}
+.day.st-done .km,.day.st-part .km{color:var(--ink)}
+.day.st-done .km small,.day.st-part .km small{color:color-mix(in srgb,var(--sc) 60%,var(--ink2))}
+.day .dact{font-family:var(--mono);font-size:11.5px;font-weight:600;color:color-mix(in srgb,var(--sc,var(--kc)) 55%,var(--ink2))}
+.day.st-miss{background:repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--ink3) 7%,transparent) 9px 10px),color-mix(in srgb,var(--bg) 55%,var(--soft));box-shadow:inset 0 0 0 1px var(--line2)}
+.day.st-miss::before{background:color-mix(in srgb,var(--ink3) 45%,transparent)!important}
+.day.st-miss :is(.ttl,.km,.dn,.dd){color:var(--ink3)!important;opacity:.75}
+.day.st-miss .kind{color:var(--ink3)}
+.day.st-miss::after{color:var(--ink3)}
+.day.st-today{box-shadow:inset 0 0 0 2px var(--accent)}
+@media (max-width: 900px){ .day .dact{grid-column:2 / span 2;grid-row:3;margin-top:2px} }
+.wprog{margin:2px 16px 12px}
+#v-today .wprog{margin-left:0;margin-right:0}
+.wp-h{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:7px}
+.wp-h b{font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.wp-bar{display:flex;gap:5px}
+.wp-bar i{flex:1;height:8px;border-radius:5px;background:color-mix(in srgb,var(--ink3) 18%,transparent)}
+.wp-bar i.s-done{background:var(--kc)}
+.wp-bar i.s-part{background:var(--gold)}
+.wp-bar i.s-miss{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink3) 30%,transparent) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink3) 30%,transparent)}
+.wp-bar i.s-today{background:transparent;box-shadow:inset 0 0 0 2px var(--accent)}
+.wd{position:relative}
+.wd.st-done,.wd.st-part{--sc:var(--kc);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--sc) 34%,transparent),transparent 70%),radial-gradient(color-mix(in srgb,var(--sc) 30%,transparent) 1px,transparent 1.5px) 0 0/9px 9px,color-mix(in srgb,var(--sc) 14%,var(--soft));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 45%,transparent)}
+.wd.st-part{--sc:var(--gold)}
+.wd .wck{position:absolute;top:-5px;right:-5px;z-index:1;box-shadow:0 0 0 2px var(--bg);width:16px;height:16px;border-radius:50%;background:var(--sc,var(--kc));color:var(--bg);font-size:9.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.wd.st-miss{background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ink3) 8%,transparent) 6px 7px),color-mix(in srgb,var(--bg) 55%,var(--soft));opacity:.6}
+.wd.st-miss .wb{background:color-mix(in srgb,var(--ink3) 40%,transparent)!important}
+.wd.st-miss .wv{color:var(--ink3)!important}
+/* card detail */
+.det.hero2.st-done::before{background:radial-gradient(130% 75% at 100% 0%,color-mix(in srgb,var(--kc) 46%,transparent),transparent 62%),radial-gradient(color-mix(in srgb,var(--kc) 22%,transparent) 1.1px,transparent 1.7px) 0 0/14px 14px;-webkit-mask:linear-gradient(180deg,#000,rgba(0,0,0,.25) 55%);mask:linear-gradient(180deg,#000,rgba(0,0,0,.25) 55%)}
+.det.hero2.st-miss{background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(255,255,255,.025) 11px 12px),color-mix(in srgb,var(--hero) 55%,#05080f)}
+.det.hero2.st-miss::before{display:none}
+.det.hero2.st-miss .hchip{background:rgba(148,163,184,.14);color:#8592aa}
+.det.hero2.st-miss .htitle{color:#8592aa}
+.det.hero2.st-miss .sbadge{margin-left:0}
+.hmiss{margin-top:6px;font-size:14px;color:#6b7690}
+.ahero{margin-top:14px;padding:14px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--kc) 16%,transparent),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kc) 32%,transparent)}
+.ah-top{display:flex;align-items:center;gap:8px}
+.ah-top .sbadge{margin-left:0;font-size:10.5px;padding:3px 9px}
+.ah-top .shr-btn{margin-left:auto}
+.ah-km{font-family:var(--disp);font-size:64px;font-weight:800;line-height:1;margin-top:10px;color:#fff;letter-spacing:-.01em}
+.ah-km small{font-family:var(--font);font-size:15px;font-weight:700;color:color-mix(in srgb,var(--kc) 70%,#fff);margin-left:6px;letter-spacing:0}
+.ah-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.ah-grid span{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;font-size:11px;font-weight:600;color:#8f9bb3}
+.ah-grid b{display:block;font-family:var(--disp);font-size:24px;font-weight:800;color:#fff;line-height:1.1}
+.ah-grid b small{font-family:var(--font);font-size:12px;color:#8f9bb3;margin-left:1px}
+.ahero .gx{border-top:1px dashed rgba(255,255,255,.12);margin-top:12px}
+.ahero .gx-r{color:#aeb9cc;flex-direction:column;gap:1px;padding:6px 0}.ahero .gx-r b{color:#fff;white-space:normal;font-size:12px}
+.hplan{margin-top:14px;border-radius:14px;border:1px dashed rgba(174,185,204,.22);background:rgba(255,255,255,.02)}
+.hplan summary{white-space:nowrap;list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7c879e}
+.hplan summary::-webkit-details-marker{display:none}
+.hplan summary em{font-style:normal;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#5f6a80;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hplan summary::after{content:"▾";color:#7c879e;transition:transform .2s}
+.hplan[open] summary::after{transform:rotate(180deg)}
+.hplan-b{padding:0 14px 14px;opacity:.78}
+.hplan-b .hstats{margin-top:4px}
+.hplan-b .hkm{font-size:44px}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -2503,15 +2576,39 @@ function renderTabs(){
 }
 
 // ---------- WEEKS ----------
+// rencana awal yang dilipat (setelah hari dijalani / terlewat)
+const planFold = (sum, body) => `<details class="hplan"><summary><span>${L("Rencana awal", "Original plan")}</span><em>${sum}</em></summary><div class="hplan-b">${body}</div></details>`;
+// realisasi di posisi utama (lari)
+function actHeroHTML(d, st){
+  const a = st.a, s = d.session;
+  return `<div class="ahero"><div class="ah-top">${stBadge(st.cls === "ok" ? "done" : "part")}${st.hot ? `<span class="st hot">🔥 ${st.hot}</span>` : ""}<button class="shr-btn" data-share="${d.date}" aria-label="${L("Bagikan ke Story", "Share to Story")}">↗ ${L("Bagikan", "Share")}</button></div>
+    <div class="ah-km">${fmt(a.km)}<small>/ ${fmt(s.km)} km</small></div>
+    <div class="ah-grid"><span><b>${fmtPace(a.pace).replace("/km", "")}</b>pace /km</span><span><b>${fmtDur(a.dur)}</b>${L("durasi", "duration")}</span><span><b>${a.hr || "–"}</b>${L("HR rata-rata", "avg HR")}</span></div></div>`;
+}
+function gymActHeroHTML(d){
+  const acts = gymOn(d.date), s = d.session, dur = acts.reduce((t, a) => t + (a.dur || 0), 0), ex = acts.flatMap(a => a.ex || []);
+  const work = ex.filter(e => !/^(warm ?up|stretch|cool ?down)/i.test(e.n)), nSets = work.reduce((t, e) => t + (e.sets ? e.sets.length : 0), 0), hr = (acts.find(a => a.hr) || {}).hr;
+  return `<div class="ahero"><div class="ah-top">${stBadge("done")}<button class="shr-btn" data-share="${d.date}" aria-label="${L("Bagikan ke Story", "Share to Story")}">↗ ${L("Bagikan", "Share")}</button></div>
+    <div class="ah-km">${Math.round(dur / 60)}<small>${L("menit", "min")}</small></div>
+    <div class="ah-grid"><span><b>${work.length}</b>${L("gerakan", "exercises")}</span><span><b>${nSets}${s.sets ? `<small>/${s.sets}</small>` : ""}</b>set</span><span><b>${hr || "–"}</b>${L("HR rata-rata", "avg HR")}</span></div>
+    ${ex.length ? `<div class="gx">${ex.map(e => `<div class="gx-r"><span>${esc(e.n)}</span><b>${exSummary(e.sets)}</b></div>`).join("")}</div>` : ""}</div>`;
+}
+const missHTML = () => `<div class="hmiss">${L("Tidak ada aktivitas tercatat di hari ini.", "No activity was logged on this day.")}</div>`;
 function gymDetailHTML(w, d){
   const s = d.session;
   const when = `${DAYS[d.dow].slice(0,3)} ${fd(d.date)}${WSUF(w)}`;
   const items = s.items || [];
   const rows = items.map((i, n) => `<li><span class="tg">${String(n + 1).padStart(2, "0")}</span><div class="ds">${esc(i.name)}</div><span class="kk">${typeof i.sets === "number" ? `${i.sets}<small> set</small>` : `<small>${esc(i.sets)}</small>`}</span></li>`).join("");
+  const k = dayState(d), plate = `<svg class="hplate" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="56"/><circle cx="80" cy="80" r="16"/><circle class="hole" cx="80" cy="80" r="6"/><path d="M80 10v16M80 134v16M10 80h16M134 80h16"/></svg>`;
+  const top = `<div class="htop"><span class="hchip">Gym · ${esc(s.focus)}</span><span class="hwhen">${when}</span><button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button></div>
+    <h3 class="htitle">${esc(s.title)}</h3>`;
+  const planBody = `<ol class="hph hgym">${rows}</ol>${s.note ? `<div class="hnote">${INFO_SVG}<span>${esc(s.note)}</span></div>` : ""}`;
+  const sum = s.sets ? `${items.length} ${L("gerakan", "exercises")} · ${s.sets} set` : "Mobility";
+  if (k === "done" || k === "part") return `<div class="details"><div class="det hero2 k-gym st-done" data-theme="dark">${plate}${top}${gymActHeroHTML(d)}${planFold(sum, planBody)}</div></div>`;
+  if (k === "miss") return `<div class="details"><div class="det hero2 k-gym st-miss" data-theme="dark">${top.replace('<span class="hwhen">', stBadge("miss") + '<span class="hwhen">')}${missHTML()}${planFold(sum, planBody)}</div></div>`;
   return `<div class="details"><div class="det hero2 k-gym" data-theme="dark">
-    <svg class="hplate" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="56"/><circle cx="80" cy="80" r="16"/><circle class="hole" cx="80" cy="80" r="6"/><path d="M80 10v16M80 134v16M10 80h16M134 80h16"/></svg>
-    <div class="htop"><span class="hchip">Gym · ${esc(s.focus)}</span><span class="hwhen">${when}</span><button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button></div>
-    <h3 class="htitle">${esc(s.title)}</h3>
+    ${plate}
+    ${top}
     <div class="hstats"><div class="hkm">${s.sets ? s.sets : items.length}<small>${s.sets ? "set" : L("gerakan", "moves")}</small></div>
       <div class="htarget"><span class="mode Feel">${s.sets ? `${items.length} ${L("gerakan", "exercises")}` : "Mobility"}</span><span class="hrange">${esc(s.focus)}</span></div></div>
     <ol class="hph hgym">${rows}</ol>
@@ -2530,6 +2627,18 @@ function detailHTML(w, d, o){
   const seg = (cls, tag, km) => km > 0 ? `<div class="${cls}" style="flex:${km}"><i></i><span>${tag} ${fmt(km)}</span></div>` : "";
   const when = `${o.lbl ? o.lbl + " · " : ""}${DAYS[d.dow].slice(0,3)} ${fd(d.date)}${WSUF(w)}`;
   const ph = (cls, tag, p) => `<li class="${cls}"><span class="tg">${tag}</span><div class="ds">${esc(p.desc)}${cls === "m" ? steps : ""}</div><span class="kk">${fmt(p.km)}<small> km</small></span></li>`;
+  const k = dayState(d);
+  if (k === "done" || k === "part" || k === "miss") {
+    const route = `<svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>`;
+    const top = `<div class="htop"><span class="hchip">${KIND[s.kind]}</span>${k === "miss" ? stBadge("miss") : ""}<span class="hwhen">${when}</span>${o.cta ? "" : `<button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button>`}</div><h3 class="htitle">${esc(s.title)}</h3>`;
+    const planBody = `<div class="hstats"><div class="hkm">${fmt(s.km)}<small>km</small></div><div class="htarget"><span class="mode ${t.mode}">${t.mode}</span><span class="hrange">${esc(t.range)}</span></div></div>
+      <div class="hsplit">${seg("", "WU", s.wu.km)}${seg("m", "MAIN", s.main.km)}${seg("", "CD", s.cd.km)}</div>
+      <ol class="hph">${ph("", "WU", s.wu)}${ph("m", "MAIN", s.main)}${ph("", "CD", s.cd)}</ol>
+      ${t.note ? `<div class="hnote">${INFO_SVG}<span>${esc(t.note)}</span></div>` : ""}${s.notes ? `<div class="dnotes">📝 ${esc(s.notes)}</div>` : ""}`;
+    const fold = planFold(`${fmt(s.km)} km · ${esc(t.range)}`, planBody), foot = o.cta ? `<div class="hfoot"><span>${o.extra || ""}</span><span class="go">Detail ›</span></div>` : "";
+    if (k === "miss") return `<div class="details"><div class="det hero2 k-${s.kind} st-miss" data-theme="dark">${top}${missHTML()}${fold}${foot}</div></div>`;
+    return `<div class="details"><div class="det hero2 k-${s.kind} st-done" data-theme="dark">${route}${top}${actHeroHTML(d, statusOf(d))}${o.cta ? "" : execHTML(d)}${fold}${foot}</div></div>`;
+  }
   return `<div class="details"><div class="det hero2 k-${s.kind}" data-theme="dark">
     <svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>
     <div class="htop"><span class="hchip">${KIND[s.kind]}</span>${o.cta ? `<span class="hwhen">${when}</span>` : `<span class="hwhen">${when}</span><button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button>`}</div>
@@ -2546,20 +2655,42 @@ function detailHTML(w, d, o){
   </div></div>`;
 }
 
+// keadaan hari: done (dijalani) · part (kurang) · miss (terlewat, data sudah tersinkron) · today · "" (akan datang)
+function dayState(d){
+  if (d.type !== "run" && d.type !== "gym") return "";
+  if (d.type === "gym" && d.session && d.session.mode === "skip" && !gymOn(d.date).length) return d.date === isoToday ? "today" : "";
+  const st = statusOf(d);
+  if (st) return st.cls === "ok" ? "done" : st.cls === "part" ? "part" : st.cls === "miss" ? "miss" : "";
+  return d.date === isoToday ? "today" : "";
+}
+const STATE_TXT = {done: ["Selesai", "Done"], part: ["Kurang", "Short"], miss: ["Terlewat", "Missed"], today: ["Hari ini", "Today"]};
+const stBadge = k => k ? `<span class="sbadge s-${k}">${k === "done" ? "✓ " : ""}${L(STATE_TXT[k][0], STATE_TXT[k][1])}</span>` : "";
+// bar progres minggu: satu kotak per sesi (lari & gym)
+function weekProgHTML(w){
+  const ds = w.days.filter(d => (d.type === "run" || d.type === "gym") && !(d.type === "gym" && d.session.mode === "skip"));
+  if (!ds.length) return "";
+  const st = ds.map(dayState), n = st.filter(k => k === "done" || k === "part").length;
+  return `<div class="wprog"><div class="wp-h"><span>${L("Progres minggu", "Week progress")}</span><b>${n} ${L("dari", "of")} ${ds.length} ${L("sesi", "sessions")}</b></div>
+    <div class="wp-bar">${ds.map((d, i) => `<i class="${st[i] ? "s-" + st[i] : ""} k-${d.type === "gym" ? "gym" : d.session.kind}"></i>`).join("")}</div></div>`;
+}
 function dayHTML(w, d){
   const dn = `<div class="dn"><span class="dfull">${DAYS[d.dow]}</span><span class="dshort">${DAYS[d.dow].slice(0,3)}</span>${d.ramadan?'<span title="Ramadhan">🌙</span>':""}</div>`;
   const date = `<span class="dd">${fd(d.date)}</span>`;
   const hol = d.holiday ? `<div class="hol">🇮🇩 ${esc(d.holiday)}</div>` : "";
   if (d.type === "none") return `<div class="day none">${dn}${date}<div class="ttl" style="color:var(--ink3)">${L("Sebelum program", "Before program")}</div></div>`;
   if (d.type === "gym") { const g = d.session, sel = openSess[w.label] === d.dow;
-    return `<div class="day run k-gym${sel?" sel":""}" data-w="${w.label}" data-dow="${d.dow}">${dn}${date}<span class="kind">Gym${(st => st ? ` · <span class="done-dot">${st.txt}</span>` : "")(statusOf(d))}</span><div class="ttl">${esc(g.title)}</div><div class="km">${g.sets ? g.sets+"<small> set</small>" : "<small>tanpa beban</small>"}</div></div>`; }
+    const k = dayState(d), acts = gymOn(d.date), done = (k === "done" || k === "part") && acts.length;
+    const nSet = done ? acts.flatMap(a => a.ex || []).filter(e => !/^(warm ?up|stretch|cool ?down)/i.test(e.n)).reduce((t, e) => t + (e.sets ? e.sets.length : 0), 0) : 0, dur = done ? acts.reduce((t, a) => t + (a.dur || 0), 0) : 0;
+    const km = done && nSet ? `${nSet}<small>${g.sets ? " / " + g.sets : ""} set</small>` : g.sets ? g.sets+"<small> set</small>" : "<small>tanpa beban</small>";
+    return `<div class="day run k-gym${sel?" sel":""}${k ? " st-" + k : ""}" data-w="${w.label}" data-dow="${d.dow}">${dn}${date}<span class="kind">Gym${stBadge(k)}</span><div class="ttl">${esc(g.title)}</div><div class="km">${km}</div>${done ? `<div class="dact">${Math.round(dur / 60)} ${L("menit", "min")}${acts[0] && acts[0].hr ? " · HR " + acts[0].hr : ""}</div>` : ""}</div>`; }
   if (d.type === "off") return `<div class="day off">${dn}${date}${hol}<div class="ttl">😴 Off / istirahat</div></div>`;
   if (d.type === "holiday") return `<div class="day holiday">${dn}${date}<div class="ttl" style="font-weight:800">🇮🇩 ${esc(d.holiday)}</div><div class="hol" style="color:var(--ink2);font-weight:600">Libur → isi sendiri</div></div>`;
   const s = d.session, sel = openSess[w.label] === d.dow;
   const jkd = d.date === JK_DATE ? " jkd" : "";
-  return `<div class="day run k-${s.kind}${sel?" sel":""}${jkd}" data-w="${w.label}" data-dow="${d.dow}">${dn}${date}${hol}
-    <span class="kind">${KIND[s.kind]}${(st => st ? ` · <span class="done-dot">${st.txt}${st.hot ? " 🔥" : ""}</span>` : "")(statusOf(d))}</span><div class="ttl">${esc(s.title)}</div>
-    <div class="km">${fmt(s.km)}<small> km</small></div></div>`;
+  const k = dayState(d), a = (k === "done" || k === "part") ? actualOn(d.date) : null;
+  return `<div class="day run k-${s.kind}${sel?" sel":""}${jkd}${k ? " st-" + k : ""}" data-w="${w.label}" data-dow="${d.dow}">${dn}${date}${hol}
+    <span class="kind">${KIND[s.kind]}${stBadge(k)}</span><div class="ttl">${esc(s.title)}</div>
+    <div class="km">${a ? `${fmt(a.km)}<small> / ${fmt(s.km)} km</small>` : `${fmt(s.km)}<small> km</small>`}</div>${a ? `<div class="dact">${fmtPace(a.pace)}${a.hr ? " · HR " + a.hr : ""}</div>` : ""}</div>`;
 }
 
 function chipsHTML(w){
@@ -2594,6 +2725,7 @@ function weekHTML(w){
       ${w.note ? `<div class="wk-note"><b>Catatan:</b> ${esc(w.note)}</div>` : ""}
       ${FUEL[w.fuel] ? `<div class="wk-fuel" style="--fc:${FUEL[w.fuel].color}"><i></i><span><b>${L("Nutrisi", "Nutrition")} · ${esc(FUEL[w.fuel].name)}.</b> ${esc(FUEL[w.fuel].desc)}</span></div>` : ""}
       ${selDay ? "" : `<div class="hint">👆 ${isMobile() ? "Tap" : "Klik"} sesi untuk lihat detail: lari (WU / Main / CD) atau gym (gerakan & set)</div>`}
+      ${weekProgHTML(w)}
       <div class="days">${w.days.map(d => dayHTML(w, d)).join("")}</div>
       ${selDay ? detailHTML(w, selDay) : ""}
     </div>` : ""}
@@ -4301,8 +4433,8 @@ function weekStripHTML(wk, sel){
     <div class="wstrip">${wk.days.map(d => {
       const k = d.session ? (d.type === "gym" ? "gym" : d.session.kind) : "";
       const val = d.type === "run" ? fmt(d.session.km) : d.type === "gym" ? gymCode(d.session) : d.type === "holiday" ? "🇮🇩" : d.type === "none" ? "" : "—";
-      const cls = ["wd", k ? "k-" + k : "", d.session ? "tap" : "", d.date === sel ? "today" : "", d.date < isoToday ? "past" : ""].join(" ");
-      return `<button class="${cls}" ${d.session ? `data-w="${wk.label}" data-dow="${d.dow}"` : "tabindex=-1"}><span class="wn">${DAYS[d.dow].slice(0,3)}</span><span class="wb"></span><span class="wv${d.type === "run" ? "" : d.type === "gym" ? " gym" : " dim"}">${val}</span></button>`;
+      const ds = dayState(d), cls = ["wd", k ? "k-" + k : "", d.session ? "tap" : "", d.date === sel ? "today" : "", ds && ds !== "today" ? "st-" + ds : d.date < isoToday ? "past" : ""].join(" ");
+      return `<button class="${cls}" ${d.session ? `data-w="${wk.label}" data-dow="${d.dow}"` : "tabindex=-1"}><span class="wn">${DAYS[d.dow].slice(0,3)}</span><span class="wb"></span><span class="wv${d.type === "run" ? "" : d.type === "gym" ? " gym" : " dim"}">${val}</span>${ds === "done" || ds === "part" ? '<span class="wck" aria-label="selesai">✓</span>' : ""}</button>`;
     }).join("")}</div>
     ${wk.days.some(d => d.type === "gym") ? `<div class="wleg">${L("Gym", "Gym")}: <b>L</b> Lower · <b>U</b> Upper · <b>SC</b> Shoulder & Core${wk.days.some(d => d.type === "gym" && d.session.mode === "skip") ? " · <b>M</b> Mobility" : ""}</div>` : ""}`;
 }
