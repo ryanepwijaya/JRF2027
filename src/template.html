@@ -1729,7 +1729,15 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .ks-h .v{font-family:var(--disp);font-size:56px;font-weight:800;line-height:.9;margin-top:4px;color:var(--ink)}
 .ks-h .v small{font-family:var(--font);font-size:15px;font-weight:700;color:var(--ink3);margin-left:6px}
 .ks-pc{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink2)}
-.ks-seg{display:flex;gap:6px;margin-top:12px}
+.ks-seg{display:flex;gap:6px;flex:1;min-width:0}
+.ks-row{display:flex;align-items:flex-start;gap:10px;margin-top:12px}
+.ks-row + .ks-row{margin-top:8px}
+.ks-l,.ks-r{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;line-height:10px;width:30px;flex:none}
+.ks-r{width:auto;min-width:28px;text-align:right;color:var(--ink2)}
+.ks-gc{text-align:right;line-height:1}
+.ks-gc b{font-family:var(--disp);font-size:34px;font-weight:800;color:var(--ink)}
+.ks-gc b small{font-family:var(--font);font-size:13px;font-weight:700;color:var(--ink3);margin-left:1px}
+.ks-gc span{display:block;font-size:11px;font-weight:700;color:#a78bfa;margin-top:3px;text-transform:uppercase;letter-spacing:.08em}
 .ks-s{display:flex;flex-direction:column;gap:6px;min-width:0}
 .ks-s i{display:block;height:10px;border-radius:6px;background:color-mix(in srgb,var(--ink3) 18%,transparent)}
 .ks-s.s-done i{background:var(--kc)}.ks-s.s-part i{background:var(--gold)}
@@ -4165,11 +4173,14 @@ function kpiHTML(){
   // minggu ini: bar per sesi lari (lebar = km rencana)
   const rd = wk.days.filter(d => d.type === "run");
   const seg = rd.map(d => { const k = dayState(d); return `<div class="ks-s k-${d.session.kind} ${k ? "s-" + k : ""}" style="flex:${Math.max(1, d.session.km)}"><i></i><span>${DAYS[d.dow].slice(0, 3)}</span></div>`; }).join("");
+  const gd = wk.days.filter(d => d.type === "gym" && d.session && d.session.mode !== "skip"), gDone = gd.filter(d => { const k = dayState(d); return k === "done" || k === "part"; }).length;
+  const gseg = gd.map(d => { const k = dayState(d); return `<div class="ks-s k-gym ${k ? "s-" + k : ""}" style="flex:1"><i></i><span>${DAYS[d.dow].slice(0, 3)}</span></div>`; }).join("");
   const m = (go, k, v, sub) => `<button class="km-i" data-go="${go}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></button>`;
   return `<div class="d-lbl"><span>${L("Ringkasan", "Summary")}</span><span class="go">›</span></div>
     <button class="ks-wk" data-go="lari"><div class="ks-h"><div><div class="k">${cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week")}</div>
-      <div class="v">${wa != null ? fmt(wa) : "–"}<small>/ ${fmt(wk.total)} km</small></div></div><div class="ks-pc">${wa != null ? pc(wa, wk.total) + "%" : ""}</div></div>
-      ${rd.length ? `<div class="ks-seg">${seg}</div>` : ""}</button>
+      <div class="v">${wa != null ? fmt(wa) : "–"}<small>/ ${fmt(wk.total)} km</small></div></div><div class="ks-gc">${gd.length ? `<b>${gDone}<small>/${gd.length}</small></b><span>gym</span>` : ""}</div></div>
+      ${rd.length ? `<div class="ks-row"><span class="ks-l">${L("Lari", "Run")}</span><div class="ks-seg">${seg}</div><span class="ks-r">${wa != null ? pc(wa, wk.total) + "%" : ""}</span></div>` : ""}
+      ${gd.length ? `<div class="ks-row"><span class="ks-l">Gym</span><div class="ks-seg">${gseg}</div><span class="ks-r">${gDone}/${gd.length}</span></div>` : ""}</button>
     <div class="ks-mini">
       ${m("lari", L("Kepatuhan", "Adherence"), nP ? `${pc(nD, nP)}<small>%</small>` : "–", L("4 minggu", "4 weeks"))}
       ${m("lari", "Total", `${fmt(Math.round(actAll))}<small>km</small>`, `${L("dari", "of")} ${fmt(Math.round(planAll))} km`)}
