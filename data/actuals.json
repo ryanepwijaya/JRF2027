@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-01",
  "note": "Realisasi latihan dari Coros/Strava. Hanya tanggal, jenis, jarak, durasi, pace, HR rata-rata, dan (untuk gym) gerakan + set — tanpa rute, jam mulai, atau nama aktivitas.",
  "activities": [
   {
@@ -54,6 +54,13 @@
      ]
     }
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "type": "run",
+   "km": 6.5,
+   "dur": 3315,
+   "hr": 145
   }
  ]
 }
