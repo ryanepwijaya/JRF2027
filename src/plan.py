@@ -694,6 +694,12 @@ for w in weeks:
         if s and s["kind"] == "quality" and s["target"]["mode"] == "HR":
             s["kind"] = "easy"
 
+# step workout Coros per sesi lari (untuk rencana vs realisasi per step)
+from coros_steps import steps_for
+for w in weeks:
+    for d in w["days"]:
+        if d["type"] == "run": d["session"]["cs"] = steps_for(d["session"])
+
 if __name__ == "__main__":
     import os; json.dump(data, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "plan.json"),"w"), ensure_ascii=False)
     tot1 = sum(w["total"] for w in weeks if w["phase"]==1)

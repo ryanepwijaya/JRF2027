@@ -1196,6 +1196,43 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .hnote{display:flex;gap:10px;margin-top:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:13px;line-height:18px;color:var(--hero2)}
 .hnote svg{flex:none;color:var(--gold);margin-top:1px}
 .det.hero2 .real{margin:14px 0 0;border:0;border-radius:12px;background:rgba(74,222,128,.08)}
+/* rencana vs realisasi per step (data lap workout Coros) */
+.ex{margin:14px 0 0;padding:14px 14px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ex h4{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
+.ex-vd{font-size:13px;line-height:1.5;color:var(--ink);margin:2px 0 10px}
+.ex-rows{display:grid;gap:6px}
+.ex-r{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035)}
+.ex-r .tg{font-family:var(--mono);font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink3)}
+.ex-r.m .tg{color:var(--easy)}
+.ex-r .pl{font-size:11.5px;color:var(--ink3)}
+.ex-r .ac{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:2px;color:var(--ink)}
+.ex-r .ac small{font-family:var(--font);font-weight:600;color:var(--ink3);font-size:11px}
+.ex-st{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;background:rgba(148,163,184,.14);color:var(--ink2)}
+.ex-st.ok{background:rgba(74,222,128,.14);color:#4ade80}
+.ex-st.hi,.ex-st.fast{background:rgba(248,113,113,.15);color:#fca5a5}
+.ex-st.lo,.ex-st.slow,.ex-st.short{background:rgba(251,191,36,.14);color:#fcd34d}
+.ex-m{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12px;color:var(--ink2)}
+.ex-m b{font-family:var(--mono);color:var(--ink);font-size:13px}
+.ex-sp{margin-top:12px}
+.ex-sp summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--ink2)}
+.ex-spl{display:grid;gap:3px;margin-top:8px}
+.ex-s{display:grid;grid-template-columns:50px 56px 1fr 34px;gap:8px;align-items:center;font-family:var(--mono);font-size:12px}
+.ex-s .k{color:var(--ink3)}
+.ex-s .bar{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.06)}
+.ex-s .bar .band{position:absolute;top:0;bottom:0;background:rgba(74,222,128,.18);border-radius:4px}
+.ex-s .bar i{position:absolute;top:-2px;width:4px;height:12px;border-radius:2px;background:#e2e8f0;transform:translateX(-50%)}
+.ex-s .bar i.hot{background:#f87171}
+.ex-s .h{text-align:right;color:var(--ink)}
+.ex-note{font-size:11px;color:var(--ink3);margin-top:6px}
+.xlog{display:grid;gap:6px}
+.xl-r{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 4px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.xl-r:first-child{border-top:0}
+.xl-r .d{font-size:12px;color:var(--ink3);font-weight:700}
+.xl-r .t{font-weight:700;font-size:14px;line-height:1.3}
+.xl-r .t small{display:block;font-weight:500;font-size:12px;color:var(--ink2);margin-top:2px}
+.xl-r .ex-st.ok{background:color-mix(in srgb,var(--easy) 15%,transparent);color:var(--easy)}
+.xl-r .ex-st.hi{background:color-mix(in srgb,var(--race) 14%,transparent);color:var(--race)}
+.xl-r .ex-st.lo{background:color-mix(in srgb,var(--hol, #d97706) 16%,transparent);color:color-mix(in srgb,var(--hol, #d97706) 80%,var(--ink))}
 .det.hero2 .dnotes{margin-top:10px;border:0;border-radius:12px;background:rgba(245,184,46,.10);color:#f5d27a}
 .hfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:13px;font-weight:700;color:var(--hero2)}
 .hfoot .go{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.1);color:var(--ink);font-weight:800}
@@ -2130,6 +2167,7 @@ function detailHTML(w, d, o){
     <ol class="hph">${ph("", "WU", s.wu)}${ph("m", "MAIN", s.main)}${ph("", "CD", s.cd)}</ol>
     ${t.note ? `<div class="hnote">${INFO_SVG}<span>${esc(t.note)}</span></div>` : ""}
     ${realHTML(d)}
+    ${o.cta ? "" : execHTML(d)}
     ${s.notes ? `<div class="dnotes">📝 ${esc(s.notes)}</div>` : ""}
     ${o.cta ? `<div class="hfoot"><span>${o.extra || ""}</span><span class="go">Detail ›</span></div>` : ""}
   </div></div>`;
@@ -2511,10 +2549,90 @@ function statusOf(d){
   const st = r >= 0.9 ? {cls: "ok", txt: "✅ Selesai"} : r >= 0.6 ? {cls: "part", txt: "⚠️ Kurang"} : {cls: "miss", txt: "❌ Jauh kurang"};
   const hr = hrRange(s);
   if (hr && a.hr && a.hr > hr[1] + 3) st.hot = `HR ${a.hr} > ${hr[1]}`;
+  const ex = execSummary(d); // ada lap Coros: nilai dari step inti, bukan rata-rata seluruh sesi
+  if (ex) { delete st.hot; if (ex.c === "hi" && ex.main && ex.main.p) st.hot = `HR ${ex.main.a[2]} > ${ex.main.p[4]}`; }
   return Object.assign(st, {a});
 }
 // hanya nilai hari yang sudah tercakup update terakhir
 function hasData(date){ return DATA.actuals && DATA.actuals.updated && date <= DATA.actuals.updated; }
+
+// ---------- rencana vs realisasi per step (lap "workout" Coros) ----------
+const FEEL = {"Extremely Easy": ["Sangat ringan", "Extremely easy"], "Very Easy": ["Sangat ringan", "Very easy"], "Easy": ["Ringan", "Easy"], "Moderate": ["Sedang", "Moderate"], "Somewhat Hard": ["Agak berat", "Somewhat hard"], "Hard": ["Berat", "Hard"], "Very Hard": ["Sangat berat", "Very hard"], "Extremely Hard": ["Maksimal", "Max effort"]};
+const runAct = date => ACT.find(a => a.date === date && a.type === "run" && a.steps && a.steps.length) || null;
+const ST_TXT = {ok: ["Sesuai", "On target"], hi: ["HR tinggi", "HR high"], lo: ["HR rendah", "HR low"], fast: ["Terlalu cepat", "Too fast"], slow: ["Terlalu lambat", "Too slow"], short: ["Dipotong", "Cut short"], na: ["–", "–"]};
+const isMain = k => k === "run" || k === "work";
+function pairSteps(s, a){
+  const P = s.cs || [], A = a.steps;
+  if (P.length === A.length) return A.map((x, i) => ({p: P[i], a: x}));
+  // jumlah lap beda (mis. lap ditekan manual): WU & CD di ujung, sisanya dianggap inti dengan target utama
+  const main = P.find(x => isMain(x[0])) || null;
+  return A.map((x, i) => ({a: x, p: i === 0 && P[0] && P[0][0] === "wu" ? P[0] : i === A.length - 1 && P.length && P[P.length - 1][0] === "cd" ? P[P.length - 1] : main ? ["run", null, main[2], main[3], main[4]] : null, loose: true}));
+}
+function stepEval(p, a){
+  if (!p || !a) return "na";
+  const [k, m, mode, lo, hi] = p, km = a[0], pace = km ? a[1] / km : null, hr = a[2];
+  let c = "ok";
+  if (mode === "hr") { if (hr == null) return "na"; if (hr > hi + 2) c = "hi"; else if (isMain(k) && hr < lo - 3) c = "lo"; }
+  else if (mode === "pace" && pace) { if (pace < lo - 5) c = "fast"; else if (pace > hi + 5) c = "slow"; }
+  if (c === "ok" && m && m >= 400 && km * 1000 < m * 0.88) c = "short";
+  return c;
+}
+const tgtTxt = p => !p ? "" : p[2] === "hr" ? (isMain(p[0]) ? `HR ${p[3]}–${p[4]}` : `HR ≤ ${p[4]}`) : `${fmtPace(p[3]).replace("/km", "")}–${fmtPace(p[4])}`;
+function execRows(s, a){
+  const rows = pairSteps(s, a); let nRun = 0, nRep = 0;
+  const totRun = rows.filter(r => r.p && r.p[0] === "run").length;
+  return rows.map(r => {
+    const k = r.p ? r.p[0] : "run";
+    const tag = k === "wu" ? "WU" : k === "cd" ? "CD" : k === "rec" ? "REC" : k === "work" ? `REP ${++nRep}` : totRun > 1 ? `MAIN ${++nRun}` : "MAIN";
+    return Object.assign(r, {k, tag, c: stepEval(r.p, r.a)});
+  });
+}
+function execVerdict(rows, a){
+  const core = rows.filter(r => isMain(r.k)), bad = core.filter(r => r.c !== "ok" && r.c !== "na");
+  const side = rows.filter(r => !isMain(r.k) && r.k !== "rec" && r.c === "hi");
+  const out = [];
+  if (!core.length) out.push(L("Tidak ada step inti yang terbaca.", "No main step found."));
+  else if (!bad.length) out.push(L("Inti sesi sesuai target.", "Main set on target."));
+  else {
+    const what = [...new Set(bad.map(r => L(ST_TXT[r.c][0], ST_TXT[r.c][1]).toLowerCase()))].join(", ");
+    out.push(core.length === 1 ? L(`Inti sesi di luar target (${what}).`, `Main set off target (${what}).`) : L(`${bad.length} dari ${core.length} step inti di luar target (${what}).`, `${bad.length} of ${core.length} main steps off target (${what}).`));
+  }
+  const m = core.find(r => r.p && r.p[2] === "hr");
+  if (m && m.a[3] && m.a[3] > m.p[4] + 6) out.push(L(`HR maks di inti ${m.a[3]}, sempat lewat batas ${m.p[4]}.`, `Max HR in the main set ${m.a[3]}, briefly over the ${m.p[4]} cap.`));
+  if (side.length) out.push(L(`${side.map(r => r.tag).join(" & ")}: HR di atas batas. Wajar kalau HR belum turun setelah inti, cukup jaga tetap santai.`, `${side.map(r => r.tag).join(" & ")}: HR above the cap. Normal right after the main set; just keep it relaxed.`));
+  return out.join(" ");
+}
+function execHTML(d){
+  if (d.type !== "run") return "";
+  const a = runAct(d.date); if (!a) return "";
+  const s = d.session, rows = execRows(s, a);
+  const band = (s.cs || []).find(x => isMain(x[0]) && x[2] === "hr");
+  const H0 = 110, H1 = 190, pos = v => Math.max(0, Math.min(100, (v - H0) / (H1 - H0) * 100));
+  const feel = a.feel ? (FEEL[a.feel] ? L(FEEL[a.feel][0], FEEL[a.feel][1]) : a.feel) : null;
+  const sp = (a.splits || []).map((x, i) => {
+    const [km, dur, hr] = x, pc = km ? dur / km : null;
+    return `<div class="ex-s"><span class="k">${km && Math.abs(km - 1) > 0.02 ? fmt(Math.round(km * 100) / 100) + " km" : "km " + (i + 1)}</span><span>${fmtPace(pc).replace("/km", "")}</span>
+      <span class="bar">${band ? `<span class="band" style="left:${pos(band[3])}%;width:${pos(band[4]) - pos(band[3])}%"></span>` : ""}${hr ? `<i class="${band && hr > band[4] + 2 ? "hot" : ""}" style="left:${pos(hr)}%"></i>` : ""}</span><span class="h">${hr || "–"}</span></div>`;
+  }).join("");
+  return `<div class="ex"><h4><span>${L("Rencana vs realisasi", "Plan vs actual")}</span><span>${rows.some(r => r.loose) ? L("lap tidak sama persis", "laps don't match exactly") : "Coros"}</span></h4>
+    <div class="ex-vd">${execVerdict(rows, a)}</div>
+    <div class="ex-rows">${rows.map(r => {
+      const x = r.a, pace = x[0] ? x[1] / x[0] : null;
+      return `<div class="ex-r ${isMain(r.k) ? "m" : ""}"><span class="tg">${r.tag}</span><div><div class="pl">${r.p && r.p[1] ? fmt(r.p[1] / 1000) + " km" : r.p && r.p[5] ? r.p[5] + " " + L("dtk", "s") : ""}${r.p ? " · " + tgtTxt(r.p) : ""}</div>
+        <div class="ac">${fmt(Math.round(x[0] * 100) / 100)}<small> km</small> · ${fmtPace(pace)} · HR ${x[2] || "–"}${x[3] ? `<small> (${L("maks", "max")} ${x[3]})</small>` : ""}</div></div><span class="ex-st ${r.c}">${L(ST_TXT[r.c][0], ST_TXT[r.c][1])}</span></div>`;
+    }).join("")}</div>
+    <div class="ex-m">${a.load ? `<span>Training load <b>${a.load}</b></span>` : ""}${a.te ? `<span>Aerobic TE <b>${fmt(a.te)}</b></span>` : ""}${a.cad ? `<span>Cadence <b>${a.cad}</b></span>` : ""}${a.elev != null ? `<span>${L("Elevasi", "Elevation")} <b>+${a.elev} m</b></span>` : ""}${feel ? `<span>${L("Rasa", "Felt")} <b>${esc(feel)}</b></span>` : ""}</div>
+    ${sp ? `<details class="ex-sp"><summary>${L("Split per km", "Per-km splits")} (${a.splits.length})</summary><div class="ex-spl">${sp}</div><div class="ex-note">${L("Garis = HR rata-rata per km · area hijau = target HR inti", "Mark = average HR per km · green area = main-set HR target")}</div></details>` : ""}
+  </div>`;
+}
+// ringkasan eksekusi per sesi (untuk Progres): status inti sesi
+function execSummary(d){
+  const a = runAct(d.date); if (!a) return null;
+  const rows = execRows(d.session, a), core = rows.filter(r => isMain(r.k));
+  const bad = core.filter(r => r.c !== "ok" && r.c !== "na");
+  const m = core.find(r => r.p && r.p[2] === "hr") || core[0];
+  return {rows, ok: core.length && !bad.length, c: bad.length ? bad[0].c : "ok", main: m};
+}
 function weekActual(w){
   let km = 0, any = false;
   w.days.forEach(d => { const a = actualOn(d.date); if (a) { km += a.km; any = true; } });
@@ -2693,13 +2811,17 @@ function bmResult(a, s){
 const EF_REF = 145;
 function efWeeks(){
   const kindOn = {};
-  weeks.forEach(w => w.days.forEach(d => { if (d.type === "run" && d.session) kindOn[d.date] = {k: d.session.kind, w: w.label}; }));
+  weeks.forEach(w => w.days.forEach(d => { if (d.type === "run" && d.session) kindOn[d.date] = {k: d.session.kind, w: w.label, wl: WL(w), s: d.session}; }));
   const agg = {};
   ACT.forEach(a => {
     const m = kindOn[a.date];
     if (a.type !== "run" || !m || !["easy", "long", "recovery"].includes(m.k) || !a.hr || !a.km || !a.dur) return;
-    const g = agg[m.w] || (agg[m.w] = {w: m.w, m: 0, min: 0, hrMin: 0, n: 0});
-    g.m += a.km * 1000; g.min += a.dur / 60; g.hrMin += a.hr * a.dur / 60; g.n++;
+    const g = agg[m.w] || (agg[m.w] = {w: m.wl, m: 0, min: 0, hrMin: 0, n: 0});
+    // pakai step inti saja kalau ada data lap (WU & CD tidak ikut)
+    const core = a.steps && a.steps.length ? execRows(m.s, a).filter(r => isMain(r.k) && r.a[2]).map(r => r.a) : [];
+    if (core.length) core.forEach(x => { g.m += x[0] * 1000; g.min += x[1] / 60; g.hrMin += x[2] * x[1] / 60; });
+    else { g.m += a.km * 1000; g.min += a.dur / 60; g.hrMin += a.hr * a.dur / 60; }
+    g.n++;
   });
   return weeks.map(w => agg[w.label]).filter(Boolean).map(g => {
     const hr = g.hrMin / g.min, ef = (g.m / g.min) / hr;
@@ -2736,6 +2858,17 @@ function efPick(e){
   card.querySelectorAll(".pt").forEach(p => p.classList.toggle("on", p.dataset.i === h.dataset.i));
   card.querySelector(".ef-read").textContent = `${w}: ${fmtPace(sec)} @${EF_REF} bpm · ${L("HR rata-rata", "avg HR")} ${hr} · ${n} ${L("sesi", n > 1 ? "runs" : "run")}`;
 }
+function execLog(){
+  const rows = [];
+  weeks.forEach(w => w.days.forEach(d => { if (d.type === "run" && hasData(d.date)) { const x = execSummary(d); if (x) rows.push({w, d, x}); } }));
+  if (!rows.length) return "";
+  const nOk = rows.filter(r => r.x.ok).length;
+  return `<div class="vsec"><h3>${L("Eksekusi per sesi", "Session execution")} <span style="font-weight:600;color:var(--ink3);font-size:13px">· ${nOk}/${rows.length} ${L("inti sesuai target", "main sets on target")}</span></h3><div class="pg-card"><div class="xlog">${rows.slice().reverse().slice(0, 12).map(({w, d, x}) => {
+    const m = x.main, a = m && m.a, pace = a && a[0] ? a[1] / a[0] : null;
+    return `<button class="xl-r" data-xw="${w.label}" data-xd="${d.dow}"><span class="d">${DAYS[d.dow].slice(0, 3)} ${fd(d.date)}</span><span class="t">${esc(d.session.title)}<small>${m ? `${L("Inti", "Main")}: ${fmtPace(pace)} · HR ${a[2] || "–"}${m.p ? ` · target ${tgtTxt(m.p)}` : ""}` : ""}</small></span><span class="ex-st ${x.c}">${L(ST_TXT[x.c][0], ST_TXT[x.c][1])}</span></button>`;
+  }).join("")}</div><div style="font-size:11px;color:var(--ink3);margin-top:6px">${L("Dari lap workout Coros. Tap sesi untuk rincian per step & split per km.", "From Coros workout laps. Tap a session for per-step detail & per-km splits.")}</div></div></div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".xl-r"); if (b) openSession(b.dataset.xw, +b.dataset.xd); });
 function setProgTab(t, el, page, dir){
   if (t === progTab) return;
   renderProgress._dir = dir || (PTABS.findIndex(x => x[0] === t) > PTABS.findIndex(x => x[0] === progTab) ? 1 : -1);
@@ -2776,8 +2909,9 @@ function renderProgress(el, page){
       const max = Math.max(...done.map(w => Math.max(w.total, weekActual(w) || 0)));
       html += `<div class="vsec"><h3>${L("Rencana vs aktual per minggu", "Planned vs actual per week")}</h3><div class="pg-card">${done.slice().reverse().map(w => {
         const a = weekActual(w) || 0;
-        return `<button class="pw-row" data-l="${w.label}"><span class="hl">${w.label}</span><span class="ht"><span class="plan" style="width:${w.total/max*100}%;background:${B[w.block].color}"></span><span class="act" style="width:${a/max*100}%;background:${B[w.block].color}"></span></span><span class="hk">${fmt(a)}<small>/${fmt(w.total)}</small></span></button>`;
+        return `<button class="pw-row" data-l="${w.label}"><span class="hl">${WL(w)}</span><span class="ht"><span class="plan" style="width:${w.total/max*100}%;background:${B[w.block].color}"></span><span class="act" style="width:${a/max*100}%;background:${B[w.block].color}"></span></span><span class="hk">${fmt(a)}<small>/${fmt(w.total)}</small></span></button>`;
       }).join("")}<div style="font-size:11px;color:var(--ink3);margin-top:6px">${L("Batang samar = rencana · batang solid = aktual · terbaru di atas", "Faded bar = plan · solid bar = actual · newest on top")}</div></div></div>`;
+      html += execLog();
       html += `<div class="vsec"><h3>${L("Efisiensi aerobik", "Aerobic efficiency")}</h3>${efCard()}</div>`;
     }
   }
