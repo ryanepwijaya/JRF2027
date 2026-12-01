@@ -12,6 +12,7 @@ Tidak ada orang yang menunggu: JANGAN bertanya, kerjakan sampai selesai dengan k
 - **Strava** (konektor Strava, mis. `search_activities` / `list_activities`): sesi gym (WeightTraining / Workout), plus lari sebagai cadangan kalau Coros gagal.
 - Lari dari Coros biasanya juga ada di Strava → anggap satu aktivitas kalau tanggal sama dan jarak selisih ≤ 5%. Lari pakai data Coros; gym pakai Strava.
 - Coros gagal → lanjut Strava saja (tanpa field detail) dan sebutkan. Strava juga gagal → berhenti tanpa commit.
+- **Bentuk rute** (untuk gambar share): ambil `reduced_polyline` lari dari Strava (`list_activities` dengan `include_polyline: true`, cocokkan tanggal & jarak). Simpan polyline itu ke file sementara di luar repo, lalu `python3 src/route_shape.py < file` → hasilnya (list angka 0–1000, tanpa koordinat GPS) disimpan ke `routes/YYYY-MM-DD.json` (kalau ada dua lari di tanggal sama: `routes/YYYY-MM-DD-2.json` untuk yang kedua). Entri lari di actuals diberi `"route": true` (atau `"route": "YYYY-MM-DD-2"` untuk file kedua). Treadmill/tanpa GPS → lewati.
 
 ## 3. Skema `data/actuals.json`
 Dasar (semua aktivitas):
@@ -29,19 +30,19 @@ Lari dari Coros: untuk tiap lari panggil `getActivityDetail` **dan** `queryActiv
 
 Contoh:
 ```json
-{"date":"2026-12-01","type":"run","km":6.5,"dur":3315,"hr":145,"hrmax":156,"cad":171,"elev":13,"load":72,"te":2.5,"feel":"Very Easy",
+{"date":"2026-12-01","type":"run","km":6.5,"dur":3315,"hr":145,"hrmax":156,"cad":171,"elev":13,"load":72,"te":2.5,"feel":"Very Easy","route":true,
  "steps":[[1.0,490,133,142,171],[4.5,2238,147,156,173],[1.0,587,145,151,163]],
  "splits":[[1.0,490,132,142],[1.0,475,143,149]]}
 ```
 
 Benchmark: kalau di program (`python3 src/plan.py` lalu baca `src/plan.json`, cari sesi di tanggal itu) judulnya mengandung "Time Trial" atau jenisnya "race", tambah `"tt": {"km": jarak segmen utama, "dur": detik segmen utama}` dari gabungan step inti (tanpa WU/CD). Tidak yakin → jangan isi dan sebutkan.
 
-**Privasi** — JANGAN simpan: rute/peta/polyline, koordinat, lokasi, jam mulai/timestamp, nama/deskripsi aktivitas, Workout Note/catatan, ID/labelId, foto, gear, power, atau field lain di luar skema ini. Repo ini publik.
+**Privasi** — JANGAN simpan: polyline mentah/koordinat GPS (rute hanya lewat `src/route_shape.py`), lokasi, jam mulai/timestamp, nama/deskripsi aktivitas, Workout Note/catatan, ID/labelId, foto, gear, power, atau field lain di luar skema ini. Repo ini publik.
 
 ## 4. Gabungkan
 - Sudah ada entri dengan date & type sama (lari: juga km selisih ≤ 5%):
   - gym → lewati.
-  - lari yang sudah punya `steps` atau `splits` → lewati.
+  - lari yang sudah punya `steps` atau `splits` → lewati, kecuali belum punya `route`: tambahkan bentuk rutenya saja.
   - lari yang belum punya field detail dan Coros berhasil → **lengkapi** field detail (hrmax, cad, elev, load, te, feel, steps, splits, tt bila relevan) tanpa mengubah date/type/km/dur/hr. Hitung sebagai "dilengkapi".
 - Belum ada → tambahkan.
 - Urutkan `activities` menurut date. Set `updated` = hari ini (Asia/Jakarta). Pertahankan `note`. Jangan sentuh `data/body.json`.

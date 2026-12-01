@@ -1224,6 +1224,20 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .ex-s .bar i.hot{background:#f87171}
 .ex-s .h{text-align:right;color:var(--ink)}
 .ex-note{font-size:11px;color:var(--ink3);margin-top:6px}
+.shr-btn{margin-left:8px;height:26px;padding:0 11px;border-radius:999px;border:0;background:var(--accent);color:var(--on-brand);font:inherit;font-size:11.5px;font-weight:800;letter-spacing:.02em;text-transform:none;cursor:pointer}
+.shr-load{padding:40px 0;text-align:center;color:var(--ink2);font-size:14px}
+.shr-car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px calc(50% - min(36%, 160px)) 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.shr-car::-webkit-scrollbar{display:none}
+.shr-car figure{flex:0 0 min(72%, 320px);margin:0;scroll-snap-align:center}
+.shr-car img{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);background:#111}
+.shr-car figcaption{margin-top:8px;text-align:center;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.shr-dots{display:flex;justify-content:center;gap:6px;margin:4px 0 12px}
+.shr-dots i{width:7px;height:7px;border-radius:50%;background:var(--ink3);opacity:.4;transition:width .2s,opacity .2s}
+.shr-dots i.on{width:18px;border-radius:4px;opacity:1;background:var(--accent)}
+.shr-act{display:flex;gap:10px}
+.shr-act button{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;background:var(--paper);color:var(--ink)}
+.shr-act .shr-go{background:var(--accent);color:var(--on-brand);border:0}
+.shr-tip{font-size:12px;color:var(--ink3);margin:10px 2px 0;line-height:1.5}
 .xlog{display:grid;gap:6px}
 .xl-r{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 4px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .xl-r:first-child{border-top:0}
@@ -2633,6 +2647,295 @@ function execSummary(d){
   const m = core.find(r => r.p && r.p[2] === "hr") || core[0];
   return {rows, ok: core.length && !bad.length, c: bad.length ? bad[0].c : "ok", main: m};
 }
+// ---------- BAGIKAN: 6 desain JPEG 9:16 (1080×1920) untuk Story ----------
+// zona aman: atas & bawah dibiarkan kosong untuk UI Instagram/TikTok
+const SH = {W: 1080, H: 1920, TOP: 300, BOT: 1560, X: 90, HANDLE: "@ryanepwijaya"};
+const SF = {disp: '"Barlow Condensed", "Arial Narrow", sans-serif', sans: '"Plus Jakarta Sans", system-ui, sans-serif', mono: '"JetBrains Mono", ui-monospace, monospace'};
+const SC = {orange: "#ff5a1f", ink: "#1a0800", navy: "#0b1222", panel: "#152038", line: "rgba(255,255,255,.10)", white: "#f8fafc", mute: "#94a3b8", green: "#4ade80", red: "#f87171", amber: "#fcd34d", sky: "#38bdf8", cream: "#f6f1e7"};
+function shFont(c, size, weight, fam, italic){ c.font = `${italic ? "italic " : ""}${weight} ${size}px ${SF[fam || "sans"]}`; }
+function shText(c, s, x, y, o){
+  o = o || {}; shFont(c, o.size || 40, o.weight || 700, o.fam, o.italic);
+  c.fillStyle = o.color || SC.white; c.textAlign = o.align || "left"; c.textBaseline = o.base || "alphabetic";
+  try { c.letterSpacing = (o.ls || 0) + "px"; } catch (_) {}
+  c.fillText(s, x, y); const w = c.measureText(s).width;
+  try { c.letterSpacing = "0px"; } catch (_) {}
+  return w;
+}
+function shWrap(c, s, x, y, maxW, lh, o, maxLines){
+  shFont(c, o.size, o.weight, o.fam, o.italic);
+  const words = String(s).split(" "), lines = []; let cur = "";
+  words.forEach(w => { const t = cur ? cur + " " + w : w; if (c.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; });
+  if (cur) lines.push(cur);
+  const L2 = lines.slice(0, maxLines || 9);
+  if (lines.length > L2.length) L2[L2.length - 1] = L2[L2.length - 1].replace(/\s*\S*$/, "…");
+  L2.forEach((l, i) => shText(c, l, x, y + i * lh, o));
+  return L2.length * lh;
+}
+function shRR(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function shPill(c, s, x, y, bg, fg, size, align){
+  shFont(c, size || 28, 800, "sans"); try { c.letterSpacing = "2px"; } catch (_) {}
+  const w = c.measureText(s).width + 44, h = (size || 28) + 26, x0 = align === "right" ? x - w : x;
+  c.fillStyle = bg; shRR(c, x0, y - h / 2, w, h, h / 2); c.fill();
+  c.fillStyle = fg; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(s, x0 + w / 2, y + 1);
+  try { c.letterSpacing = "0px"; } catch (_) {}
+  return w;
+}
+const shUp = s => String(s).toLocaleUpperCase(LANG === "en" ? "en" : "id");
+const shKm = v => fmt(Math.round(v * 100) / 100);
+const shP = s => fmtPace(s).replace("/km", "");
+// data bersama untuk semua desain
+function shareData(date){
+  let w = null, d = null;
+  weeks.some(x => x.days.some(y => { if (y.date === date && y.type === "run") { w = x; d = y; return true; } return false; }));
+  const a = ACT.find(x => x.date === date && x.type === "run" && x.steps) || ACT.find(x => x.date === date && x.type === "run");
+  if (!a) return null;
+  const s = d ? d.session : null, ex = d && a.steps ? execSummary(d) : null;
+  return {date, w, d, s, a, ex, rows: ex ? ex.rows : null, title: s ? s.title : L("Lari", "Run"), kind: s ? shUp(KIND[s.kind] || s.kind) : L("LARI", "RUN"),
+    when: shUp(LONGDAY(pd(date))), pace: a.km ? a.dur / a.km : null};
+}
+function shHead(c, D, accent, ink){
+  shText(c, `${D.kind} · ${D.when}`, SH.X, SH.TOP + 20, {size: 28, weight: 800, color: accent, ls: 5});
+  return SH.TOP + 20 + 26 + shWrap(c, D.title, SH.X, SH.TOP + 100, SH.W - SH.X * 2, 74, {size: 64, weight: 800, color: ink}, 2);
+}
+function shFoot(c, D, ink, sub){
+  const y = SH.BOT - 10;
+  c.fillStyle = sub || "rgba(255,255,255,.18)"; c.fillRect(SH.X, y - 70, SH.W - SH.X * 2, 2);
+  shText(c, SH.HANDLE, SH.X, y, {size: 36, weight: 800, color: ink});
+  shText(c, "Training Block", SH.W - SH.X, y, {size: 28, weight: 700, color: ink, align: "right", ls: 2});
+}
+function shStatus(D){ if (!D.ex) return null; return D.ex.ok ? {t: L("SESUAI TARGET", "ON TARGET"), c: SC.green} : {t: L("CEK TARGET", "CHECK TARGETS"), c: SC.amber}; }
+function shStats(c, items, y, ink, mute){
+  const cw = (SH.W - SH.X * 2) / items.length;
+  items.forEach(([k, v], i) => { const x = SH.X + i * cw;
+    shText(c, k, x, y, {size: 26, weight: 800, color: mute, ls: 4});
+    shText(c, v, x, y + 110, {size: 116, weight: 800, fam: "disp", color: ink}); });
+}
+
+// 1 · HERO
+function shHero(c, D){
+  const a = D.a;
+  c.fillStyle = SC.orange; c.fillRect(0, 0, SH.W, SH.H);
+  c.save(); c.globalAlpha = .12; c.strokeStyle = SC.ink; c.lineWidth = 4;
+  for (let i = -SH.H; i < SH.W + SH.H; i += 46) { c.beginPath(); c.moveTo(i, SH.H); c.lineTo(i + SH.H, 0); c.stroke(); }
+  c.restore();
+  const g = c.createLinearGradient(0, 0, SH.W, 0); g.addColorStop(0, SC.orange); g.addColorStop(.55, "rgba(255,90,31,.85)"); g.addColorStop(1, "rgba(255,90,31,0)");
+  c.fillStyle = g; c.fillRect(0, 0, SH.W, SH.H);
+  shHead(c, D, SC.ink, SC.ink);
+  const num = shKm(a.km);
+  shFont(c, 560, 800, "disp", true); let size = 560; while (c.measureText(num).width > 760 && size > 300) { size -= 20; shFont(c, size, 800, "disp", true); }
+  const nw = shText(c, num, SH.X - 10, 1080, {size, weight: 800, fam: "disp", italic: true, color: SC.ink});
+  shText(c, "KM", SH.X + nw + 16, 1080, {size: 110, weight: 800, fam: "disp", color: SC.ink});
+  shStats(c, [["PACE", shP(D.pace)], [L("WAKTU", "TIME"), fmtDur(a.dur)], ["HR", a.hr ? String(a.hr) : "–"]], 1220, SC.ink, "rgba(26,8,0,.6)");
+  const st = shStatus(D); if (st) shPill(c, st.t, SH.X, 1440, SC.ink, SC.orange, 28);
+  shFoot(c, D, SC.ink, "rgba(26,8,0,.25)");
+}
+// 2 · RENCANA VS REALISASI
+function shRowsCompact(rows){
+  if (rows.length <= 7) return rows;
+  const out = []; let grp = null;
+  rows.forEach(r => {
+    if (r.k === "rec") return;
+    if (r.k === "work") { if (!grp) { grp = {k: "work", tag: "", n: 0, km: 0, dur: 0, hrW: 0, hrmax: 0, c: "ok", p: r.p}; out.push(grp); }
+      grp.n++; grp.km += r.a[0]; grp.dur += r.a[1]; grp.hrW += (r.a[2] || 0) * r.a[1]; grp.hrmax = Math.max(grp.hrmax, r.a[3] || 0); if (r.c !== "ok" && r.c !== "na") grp.c = r.c; return; }
+    grp = null; out.push(r);
+  });
+  return out.map(r => r.n ? Object.assign(r, {tag: `REP ×${r.n}`, a: [r.km, r.dur, Math.round(r.hrW / r.dur) || null, r.hrmax || null]}) : r);
+}
+function shPlan(c, D){
+  c.fillStyle = SC.navy; c.fillRect(0, 0, SH.W, SH.H);
+  const gl = c.createRadialGradient(SH.W, 0, 50, SH.W, 0, 1100); gl.addColorStop(0, "rgba(74,222,128,.16)"); gl.addColorStop(1, "rgba(74,222,128,0)");
+  c.fillStyle = gl; c.fillRect(0, 0, SH.W, SH.H);
+  shText(c, L("RENCANA VS REALISASI", "PLAN VS ACTUAL"), SH.X, SH.TOP + 20, {size: 28, weight: 800, color: SC.green, ls: 5});
+  let y = SH.TOP + 100 + shWrap(c, D.title, SH.X, SH.TOP + 100, SH.W - SH.X * 2, 74, {size: 64, weight: 800}, 2);
+  shText(c, D.when, SH.X, y - 20, {size: 28, weight: 700, color: SC.mute, ls: 3});
+  y += 40;
+  const rows = shRowsCompact(D.rows), rh = Math.min(132, (1370 - y) / rows.length);
+  const COL = {ok: SC.green, hi: SC.red, fast: SC.red, lo: SC.amber, slow: SC.amber, short: SC.amber, na: SC.mute};
+  rows.forEach((r, i) => {
+    const top = y + i * rh, x = r.a, pace = x[0] ? x[1] / x[0] : null;
+    c.fillStyle = "rgba(255,255,255,.05)"; shRR(c, SH.X, top, SH.W - SH.X * 2, rh - 14, 22); c.fill();
+    c.fillStyle = COL[r.c] || SC.mute; shRR(c, SH.X, top, 10, rh - 14, 5); c.fill();
+    const mid = top + (rh - 14) / 2;
+    shText(c, r.tag, SH.X + 36, mid + 10, {size: 30, weight: 700, fam: "mono", color: isMain(r.k) ? SC.green : SC.mute});
+    const plan = r.p ? `${r.p[1] ? fmt(r.p[1] / 1000) + " km · " : ""}${tgtTxt(r.p)}` : "";
+    shText(c, plan, SH.X + 230, mid - 14, {size: 26, weight: 600, color: SC.mute});
+    shText(c, `${shKm(x[0])} km · ${shP(pace)} · HR ${x[2] || "–"}`, SH.X + 230, mid + 30, {size: 34, weight: 700, fam: "mono", color: SC.white});
+    shText(c, r.c === "ok" ? "✓" : "!", SH.W - SH.X - 30, mid + 16, {size: 48, weight: 800, color: COL[r.c] || SC.mute, align: "right"});
+  });
+  const st = shStatus(D);
+  if (st) { c.save(); c.translate(SH.W - 250, 1440); c.rotate(-0.16); c.strokeStyle = st.c; c.lineWidth = 6; shRR(c, -190, -52, 380, 104, 20); c.stroke();
+    shText(c, st.t, 0, 14, {size: 40, weight: 800, color: st.c, align: "center", ls: 3}); c.restore(); }
+  shText(c, `${shKm(D.a.km)} km · ${fmtDur(D.a.dur)}${D.a.load ? " · load " + D.a.load : ""}`, SH.X, 1450, {size: 32, weight: 700, color: SC.white});
+  shFoot(c, D, SC.white);
+}
+// 3 · SPLIT
+function shSplits(c, D){
+  const a = D.a, S = a.splits;
+  c.fillStyle = "#0a0f1c"; c.fillRect(0, 0, SH.W, SH.H);
+  shText(c, L("SPLIT PER KM", "PER-KM SPLITS"), SH.X, SH.TOP + 20, {size: 28, weight: 800, color: SC.sky, ls: 5});
+  const yT = SH.TOP + 100 + shWrap(c, D.title, SH.X, SH.TOP + 100, SH.W - SH.X * 2, 74, {size: 64, weight: 800}, 2);
+  shText(c, D.when, SH.X, yT - 20, {size: 28, weight: 700, color: SC.mute, ls: 3});
+  const x0 = SH.X, x1 = SH.W - SH.X, y0 = yT + 60, y1 = 1150, n = S.length, bw = (x1 - x0) / n, bH = (y1 - y0) * .6, hT = y0 + 10, hB = y0 + (y1 - y0) * .3;
+  const sp = S.map(v => v[0] ? v[0] / v[1] : 0), lo = Math.min(...sp) * .82, hi = Math.max(...sp);
+  const hrs = S.map(v => v[2]).filter(Boolean), hlo = Math.min(...hrs) - 8, hhi = Math.max(...hrs) + 4;
+  const fastest = sp.indexOf(Math.max(...sp));
+  S.forEach((v, i) => {
+    const h = (sp[i] - lo) / (hi - lo || 1) * (bH - 60) + 60, x = x0 + i * bw + bw * .12, w = bw * .76;
+    c.fillStyle = i === fastest ? SC.sky : "rgba(56,189,248,.45)"; shRR(c, x, y1 - h, w, h, Math.min(14, w / 3)); c.fill();
+    if (n <= 14) shText(c, shP(v[1] / v[0]), x + w / 2, y1 - h - 18, {size: n > 9 ? 22 : 28, weight: 700, fam: "mono", color: i === fastest ? SC.white : SC.mute, align: "center"});
+    if (n <= 24 || i % 2 === 0) shText(c, Math.abs(v[0] - 1) > .02 ? fmt(Math.round(v[0] * 10) / 10) : String(i + 1), x + w / 2, y1 + 44, {size: 26, weight: 700, fam: "mono", color: SC.mute, align: "center"});
+  });
+  if (hrs.length > 1) {
+    c.strokeStyle = SC.orange; c.lineWidth = 6; c.lineJoin = "round"; c.beginPath();
+    S.forEach((v, i) => { if (!v[2]) return; const x = x0 + i * bw + bw / 2, y = hT + (1 - (v[2] - hlo) / (hhi - hlo || 1)) * (hB - hT); i ? c.lineTo(x, y) : c.moveTo(x, y); });
+    c.stroke();
+    S.forEach((v, i) => { if (!v[2]) return; const x = x0 + i * bw + bw / 2, y = hT + (1 - (v[2] - hlo) / (hhi - hlo || 1)) * (hB - hT); c.fillStyle = "#0a0f1c"; c.beginPath(); c.arc(x, y, 11, 0, 7); c.fill(); c.strokeStyle = SC.orange; c.lineWidth = 5; c.stroke(); });
+  }
+  shText(c, `▮ pace   ● HR`, SH.X, y1 + 100, {size: 26, weight: 700, color: SC.mute});
+  shStats(c, [[L("TERCEPAT", "FASTEST"), shP(S[fastest][1] / S[fastest][0])], [L("HR RATA2", "AVG HR"), a.hr ? String(a.hr) : "–"], [L("HR MAKS", "MAX HR"), a.hrmax ? String(a.hrmax) : "–"]], 1310, SC.white, SC.mute);
+  shFoot(c, D, SC.white);
+}
+// 4 · RUTE (bentuk garis saja)
+function shRoute(c, D){
+  const a = D.a, R = D.route;
+  c.fillStyle = "#06090f"; c.fillRect(0, 0, SH.W, SH.H);
+  c.fillStyle = "rgba(255,255,255,.06)"; for (let x = 30; x < SH.W; x += 40) for (let y = 30; y < SH.H; y += 40) { c.beginPath(); c.arc(x, y, 2, 0, 7); c.fill(); }
+  shHead(c, D, SC.orange, SC.white);
+  const box = 700, bx = (SH.W - box) / 2, by = 480;
+  const P = []; for (let i = 0; i + 1 < R.length; i += 2) P.push([bx + R[i] / 1000 * box, by + R[i + 1] / 1000 * box]);
+  const g = c.createLinearGradient(bx, by, bx + box, by + box); g.addColorStop(0, SC.orange); g.addColorStop(1, "#ff2d87");
+  const path = () => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); };
+  c.lineJoin = "round"; c.lineCap = "round";
+  c.save(); c.shadowColor = "rgba(255,90,31,.9)"; c.shadowBlur = 40; c.strokeStyle = g; c.lineWidth = 16; path(); c.stroke(); c.restore();
+  c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 4; path(); c.stroke();
+  const s0 = P[0], s1 = P[P.length - 1];
+  c.fillStyle = SC.green; c.beginPath(); c.arc(s0[0], s0[1], 18, 0, 7); c.fill(); c.strokeStyle = "#06090f"; c.lineWidth = 6; c.stroke();
+  c.fillStyle = SC.white; c.beginPath(); c.arc(s1[0], s1[1], 18, 0, 7); c.fill(); c.strokeStyle = SC.orange; c.lineWidth = 6; c.stroke();
+  const nw = shText(c, shKm(a.km), SH.X, 1350, {size: 200, weight: 800, fam: "disp", italic: true, color: SC.white});
+  shText(c, "KM", SH.X + nw + 14, 1350, {size: 70, weight: 800, fam: "disp", color: SC.orange});
+  shText(c, `${shP(D.pace)}/km  ·  ${fmtDur(a.dur)}${a.hr ? "  ·  HR " + a.hr : ""}`, SH.X, 1420, {size: 36, weight: 700, fam: "mono", color: SC.mute});
+  shFoot(c, D, SC.white);
+}
+// 5 · STRUK
+function shReceipt(c, D){
+  const a = D.a;
+  c.fillStyle = SC.sky; c.fillRect(0, 0, SH.W, SH.H);
+  c.save(); c.globalAlpha = .14; c.fillStyle = "#03131f"; for (let i = 0; i < 26; i++) c.fillRect(0, i * 80, SH.W, 30); c.restore();
+  const x0 = 150, x1 = SH.W - 150, y0 = SH.TOP, y1 = SH.BOT, zz = 22;
+  c.save(); c.shadowColor = "rgba(0,0,0,.25)"; c.shadowBlur = 40; c.shadowOffsetY = 18; c.fillStyle = SC.cream; c.beginPath(); c.moveTo(x0, y0 + zz);
+  for (let x = x0; x < x1; x += zz * 2) { c.lineTo(x + zz, y0); c.lineTo(x + zz * 2, y0 + zz); }
+  c.lineTo(x1, y1 - zz); for (let x = x1; x > x0; x -= zz * 2) { c.lineTo(x - zz, y1); c.lineTo(x - zz * 2, y1 - zz); } c.closePath(); c.fill(); c.restore();
+  const ink = "#1f1a14", mute = "#7a6f60", L0 = x0 + 50, R0 = x1 - 50, C = SH.W / 2;
+  let y = y0 + 110;
+  const row = (l, r, o) => { shText(c, l, L0, y, Object.assign({size: 30, weight: 600, fam: "mono", color: ink}, o)); shText(c, r, R0, y, Object.assign({size: 30, weight: 700, fam: "mono", color: ink, align: "right"}, o)); y += 50; };
+  const dash = () => { c.strokeStyle = mute; c.setLineDash([10, 10]); c.lineWidth = 3; c.beginPath(); c.moveTo(L0, y - 22); c.lineTo(R0, y - 22); c.stroke(); c.setLineDash([]); y += 26; };
+  shText(c, "TRAINING BLOCK", C, y, {size: 50, weight: 800, fam: "mono", color: ink, align: "center", ls: 4}); y += 50;
+  shText(c, L("STRUK LARI", "RUN RECEIPT"), C, y, {size: 26, weight: 600, fam: "mono", color: mute, align: "center", ls: 6}); y += 48;
+  shText(c, D.when, C, y, {size: 26, weight: 600, fam: "mono", color: mute, align: "center"}); y += 64;
+  dash();
+  y += shWrap(c, shUp(D.title), L0, y, R0 - L0, 44, {size: 32, weight: 800, fam: "mono", color: ink}, 2) + 10;
+  dash();
+  if (D.rows) shRowsCompact(D.rows).slice(0, 8).forEach(r => row(`${r.tag}`, `${shKm(r.a[0])} KM  ${shP(r.a[0] ? r.a[1] / r.a[0] : null)}`));
+  else row(L("LARI", "RUN"), `${shKm(a.km)} KM`);
+  dash();
+  row("TOTAL", `${shKm(a.km)} KM`, {size: 40, weight: 800});
+  row(L("WAKTU", "TIME"), fmtDur(a.dur)); row("PACE", `${shP(D.pace)}/KM`);
+  if (a.hr) row(L("HR RATA2/MAKS", "HR AVG/MAX"), `${a.hr}${a.hrmax ? "/" + a.hrmax : ""}`);
+  if (a.load) row("TRAINING LOAD", String(a.load));
+  if (a.te) row("AEROBIC TE", fmt(a.te));
+  if (a.feel) row(L("RASA", "FELT"), shUp(FEEL[a.feel] ? L(FEEL[a.feel][0], FEEL[a.feel][1]) : a.feel));
+  dash();
+  const st = shStatus(D); if (st) { shText(c, `STATUS: ${st.t}`, C, y, {size: 32, weight: 800, fam: "mono", color: ink, align: "center"}); y += 60; }
+  // barcode dari tanggal (dekoratif)
+  let seed = +D.date.replace(/-/g, ""); const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let bx = C - 280; while (bx < C + 280) { const w = 3 + Math.floor(rnd() * 9); c.fillStyle = ink; c.fillRect(bx, y, w, 90); bx += w + 3 + Math.floor(rnd() * 8); }
+  y += 140;
+  shText(c, SH.HANDLE, C, y, {size: 34, weight: 800, fam: "mono", color: ink, align: "center"}); y += 46;
+  shText(c, L("terima kasih, sampai sesi berikutnya", "thank you, see you next session"), C, y, {size: 24, weight: 600, fam: "mono", color: mute, align: "center"});
+}
+// 6 · PERJALANAN
+function shJourney(c, D){
+  const a = D.a;
+  const g = c.createLinearGradient(0, 0, 0, SH.H); g.addColorStop(0, "#0b1222"); g.addColorStop(1, "#0f3b3a");
+  c.fillStyle = g; c.fillRect(0, 0, SH.W, SH.H);
+  shText(c, L("PERJALANAN", "THE JOURNEY"), SH.X, SH.TOP + 20, {size: 28, weight: 800, color: SC.green, ls: 5});
+  const w = D.w, phase = w && w.code ? `${L("MINGGU", "WEEK")} ${w.code.slice(1)}/${BLKN}` : L("PRA-BLOK", "PRE-BLOCK");
+  shText(c, phase, SH.X - 6, SH.TOP + 230, {size: 210, weight: 800, fam: "disp", italic: true, color: SC.white});
+  shText(c, w ? shUp(B[w.block].name) : "", SH.X, SH.TOP + 300, {size: 34, weight: 800, color: w ? B[w.block].color : SC.mute, ls: 4});
+  // bar perjalanan program
+  const bx0 = SH.X, bx1 = SH.W - SH.X, by = SH.TOP + 380, tot = weeks.length;
+  let x = bx0; blockOrder.forEach(id => { const n = weeks.filter(v => v.block === id).length, ww = n / tot * (bx1 - bx0); c.fillStyle = B[id].color; c.globalAlpha = .85; shRR(c, x + 2, by, ww - 4, 22, 11); c.fill(); x += ww; });
+  c.globalAlpha = 1;
+  const i0 = weeks.findIndex(v => v.start <= D.date && D.date <= v.end), pos = i0 < 0 ? 0 : (i0 + (pd(D.date) - pd(weeks[i0].start)) / 6048e5) / tot;
+  const mx = bx0 + pos * (bx1 - bx0);
+  c.fillStyle = SC.white; c.beginPath(); c.arc(mx, by + 11, 20, 0, 7); c.fill(); c.strokeStyle = "#0b1222"; c.lineWidth = 7; c.stroke();
+  // total sejak mulai
+  const runs = ACT.filter(v => v.type === "run" && v.date <= D.date), km = runs.reduce((t, v) => t + (v.km || 0), 0);
+  const gyms = ACT.filter(v => v.type === "gym" && v.date <= D.date && v.date >= "2026-12-01").length;
+  shStats(c, [[L("KM SEJAK 1 DES", "KM SINCE 1 DEC"), fmt(Math.round(km * 10) / 10)], [L("SESI LARI", "RUNS"), String(runs.filter(v => v.date >= "2026-12-01").length)], ["GYM", String(gyms)]], SH.TOP + 520, SC.white, SC.mute);
+  // race berikutnya
+  const nx = RACES.filter(r => r.date > D.date)[0], days = nx ? Math.round((pd(nx.date) - pd(D.date)) / 864e5) : null;
+  if (nx) {
+    const cy = SH.TOP + 700; c.fillStyle = "rgba(255,255,255,.06)"; shRR(c, SH.X, cy, SH.W - SH.X * 2, 300, 34); c.fill();
+    shText(c, L("RACE BERIKUTNYA", "NEXT RACE"), SH.X + 44, cy + 70, {size: 26, weight: 800, color: SC.orange, ls: 4});
+    const dw = shText(c, String(days), SH.X + 40, cy + 230, {size: 170, weight: 800, fam: "disp", italic: true, color: SC.white});
+    shText(c, L("hari", "days"), SH.X + 60 + dw, cy + 228, {size: 52, weight: 800, fam: "disp", color: SC.mute});
+    shWrap(c, `${nx.name} ${rYear(nx)}`, SH.X + 450, cy + 150, SH.W - SH.X * 2 - 490, 46, {size: 36, weight: 800}, 2);
+    shText(c, `${nx.dist || ""}`, SH.X + 450, cy + 250, {size: 28, weight: 600, color: SC.mute});
+  }
+  shText(c, `${L("Hari ini", "Today")}: ${D.title}`, SH.X, SH.TOP + 1060, {size: 32, weight: 700, color: SC.white});
+  shText(c, `${shKm(a.km)} km · ${shP(D.pace)}/km${a.hr ? " · HR " + a.hr : ""}`, SH.X, SH.TOP + 1110, {size: 32, weight: 600, fam: "mono", color: SC.mute});
+  shFoot(c, D, SC.white);
+}
+const SH_TPL = [
+  ["hero", "Hero", shHero, () => true],
+  ["plan", L("Rencana vs realisasi", "Plan vs actual"), shPlan, D => D.rows && D.rows.length],
+  ["splits", "Split", shSplits, D => D.a.splits && D.a.splits.length > 1],
+  ["route", L("Rute", "Route"), shRoute, D => D.route && D.route.length > 4],
+  ["receipt", L("Struk", "Receipt"), shReceipt, () => true],
+  ["journey", L("Perjalanan", "Journey"), shJourney, () => true],
+];
+async function shareFonts(){
+  if (!document.fonts || !document.fonts.load) return;
+  const want = [`italic 800 100px "Barlow Condensed"`, `800 100px "Barlow Condensed"`, `800 40px "Plus Jakarta Sans"`, `700 40px "Plus Jakarta Sans"`, `600 40px "Plus Jakarta Sans"`, `700 40px "JetBrains Mono"`, `600 40px "JetBrains Mono"`];
+  await Promise.race([Promise.all(want.map(f => document.fonts.load(f).catch(() => null))), new Promise(r => setTimeout(r, 2500))]);
+}
+let shFiles = [];
+async function openShare(date){
+  const D = shareData(date); if (!D) return;
+  showSheet(`<div class="sheet-h"><b>${L("Bagikan ke Story", "Share to Story")}</b><button class="x" data-sheetclose aria-label="${L("Tutup", "Close")}">✕</button></div><div class="shr-load">${L("Menyiapkan gambar…", "Preparing images…")}</div>`);
+  if (D.a.route) { try { D.route = await (await fetch("/routes/" + (typeof D.a.route === "string" ? D.a.route : date) + ".json")).json(); } catch (_) {} }
+  await shareFonts();
+  const tpl = SH_TPL.filter(t => t[3](D));
+  shFiles = [];
+  for (const t of tpl) {
+    const cv = document.createElement("canvas"); cv.width = SH.W; cv.height = SH.H;
+    const c = cv.getContext("2d"); try { t[2](c, D); } catch (e) { console.error(e); continue; }
+    const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .92));
+    if (blob) shFiles.push({id: t[0], name: t[1], blob, url: URL.createObjectURL(blob), file: new File([blob], `training-${date}-${t[0]}.jpg`, {type: "image/jpeg"})});
+  }
+  const body = sheetBody;
+  body.innerHTML = `<div class="sheet-h"><b>${L("Bagikan ke Story", "Share to Story")}</b><button class="x" data-sheetclose aria-label="${L("Tutup", "Close")}">✕</button></div>
+    <div class="shr-car">${shFiles.map((f, i) => `<figure data-i="${i}"><img src="${f.url}" alt="${esc(f.name)}"><figcaption>${i + 1}. ${esc(f.name)}</figcaption></figure>`).join("")}</div>
+    <div class="shr-dots">${shFiles.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
+    <div class="shr-act"><button class="shr-go" data-shr="one">${L("Bagikan yang ini", "Share this one")}</button><button class="shr-all" data-shr="all">${L(`Simpan semua (${shFiles.length})`, `Save all (${shFiles.length})`)}</button></div>
+    <p class="shr-tip">${L("Ukuran 1080×1920 untuk Story. Bagian atas & bawah sengaja dikosongkan supaya tidak ketutup tulisan Instagram/TikTok.", "1080×1920 for Stories. Top & bottom are left empty so Instagram/TikTok overlays don't cover anything.")}</p>`;
+  body.querySelectorAll("[data-sheetclose]").forEach(x => x.addEventListener("click", closeSheet));
+  const car = body.querySelector(".shr-car"), dots = [...body.querySelectorAll(".shr-dots i")];
+  let cur = 0;
+  car.addEventListener("scroll", () => { const i = Math.round(car.scrollLeft / car.firstElementChild.offsetWidth); if (i !== cur && dots[i]) { dots[cur].classList.remove("on"); dots[i].classList.add("on"); cur = i; } }, {passive: true});
+  body.querySelector('[data-shr="one"]').addEventListener("click", () => shareFiles([shFiles[cur]]));
+  body.querySelector('[data-shr="all"]').addEventListener("click", () => shareFiles(shFiles));
+}
+async function shareFiles(list){
+  const files = list.map(f => f.file);
+  if (navigator.canShare && navigator.canShare({files})) {
+    try { await navigator.share({files}); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  list.forEach((f, i) => setTimeout(() => { const a = document.createElement("a"); a.href = f.url; a.download = f.file.name; document.body.appendChild(a); a.click(); a.remove(); }, i * 350));
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-share]"); if (b) { e.preventDefault(); e.stopPropagation(); openShare(b.dataset.share); } }, true);
+
 function weekActual(w){
   let km = 0, any = false;
   w.days.forEach(d => { const a = actualOn(d.date); if (a) { km += a.km; any = true; } });
@@ -2643,7 +2946,7 @@ function realHTML(d){
   if (d.type === "gym") return `<div class="real"><div class="rl">Realisasi <span class="st ${st.cls}">${st.txt}</span></div>${gymActHTML(gymOn(d.date))}</div>`;
   if (!st.a) return `<div class="real"><div class="rl">Realisasi <span class="st ${st.cls}">${st.txt}</span></div></div>`;
   const a = st.a;
-  return `<div class="real"><div class="rl">Realisasi <span><span class="st ${st.cls}">${st.txt}</span>${st.hot ? ` <span class="st hot">🔥 ${st.hot}</span>` : ""}</span></div>
+  return `<div class="real"><div class="rl">Realisasi <span><span class="st ${st.cls}">${st.txt}</span>${st.hot ? ` <span class="st hot">🔥 ${st.hot}</span>` : ""}<button class="shr-btn" data-share="${d.date}" aria-label="${L("Bagikan ke Story", "Share to Story")}">↗ ${L("Bagikan", "Share")}</button></span></div>
     <div class="rv"><span>${fmt(a.km)}<small>km</small></span><span>${fmtDur(a.dur)}<small>durasi</small></span><span>${fmtPace(a.pace)}<small>pace</small></span>${a.hr ? `<span>${a.hr}<small>bpm</small></span>` : ""}</div></div>`;
 }
 
