@@ -1768,7 +1768,7 @@ body[data-view="archive"] #v-archive{display:block}
 
 <nav class="tnav" id="tnav" aria-label="Menu">
   <div class="wrap">
-    <a class="tbrand" href="#home" data-go="home"><span class="bm-t">27</span><span class="bm-n"><b>Training Block</b><small>JRF 2027 · FULL MARATHON</small></span></a>
+    <a class="tbrand" href="#home" data-go="home"><span class="bm-t">27</span><span class="bm-n"><b>Training Block</b></span></a>
     <div class="tlinks">
       <a href="#home" data-go="home">Dashboard</a>
       <a href="#program" data-go="program">Program</a>
@@ -1782,7 +1782,7 @@ body[data-view="archive"] #v-archive{display:block}
 </nav>
 <header class="hero">
   <div class="wrap">
-    <div class="eyerow"><div class="eyebrow"><span class="bm-t">27</span><span class="bm-n">Training Block<small id="ebSub">JRF 2027 · FULL MARATHON</small></span></div>
+    <div class="eyerow"><div class="eyebrow"><span class="bm-t">27</span><span class="bm-n">Training Block</span></div>
       <div class="eyerow-r"><button class="theme-btn lang-btn" id="langBtn" aria-label="Language / Bahasa" title="Language / Bahasa">EN</button><button class="theme-btn" id="themeBtn" aria-label="Ganti tampilan terang/gelap" title="Tampilan"></button>
       <div class="inst"><button class="install-btn" id="installBtn" hidden>📲 Install app</button>
         <div class="ios-tip" id="iosTip" hidden>Di Safari: tap tombol <b>Share</b> <span aria-hidden="true">⬆️</span>, lalu pilih <b>Add to Home Screen</b>.</div></div></div></div>
@@ -3305,7 +3305,6 @@ function renderDash(){
   const preTxt = BLK0 ? `${L("Pra-blok · training block mulai", "Pre-block · training block starts")} ${fd(BLK0.start)}` : "";
   const dl = daysLeft > 0 ? daysLeft : 0;
   const tcd = document.getElementById("tcd"); if (tcd) tcd.innerHTML = `<b>${dl}</b>${L("hari menuju", "days to")} ${esc(TARGET.short)}`;
-  const eb = document.getElementById("ebSub"); if (eb) eb.textContent = `${dl} ${L("HARI MENUJU", "DAYS TO")} ${TARGET.short}`;
   const hr = today.getHours !== undefined ? new Date().getHours() : 8;
   const greet = hr < 11 ? L("Selamat pagi", "Good morning") : hr < 15 ? L("Selamat siang", "Good afternoon") : hr < 18 ? L("Selamat sore", "Good evening") : L("Selamat malam", "Good evening");
   document.getElementById("dHead").innerHTML = `<div><div class="eb">${LONGDAY(today)}</div><h1>${greet}, Ryan</h1>
