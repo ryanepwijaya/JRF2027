@@ -2757,14 +2757,113 @@ function shBadge(c, st, x, y){
   shText(c, s, x + 26, y + 10, Object.assign({color: st.c}, o));
 }
 // data bersama untuk semua desain
-function shareData(date){
+function shareData(date, want){
   let w = null, d = null;
-  weeks.some(x => x.days.some(y => { if (y.date === date && y.type === "run") { w = x; d = y; return true; } return false; }));
+  weeks.some(x => x.days.some(y => { if (y.date === date && (y.type === "run" || y.type === "gym")) { w = x; d = y; return true; } return false; }));
+  const hasRun = ACT.some(x => x.date === date && x.type === "run"), hasGym = gymOn(date).length > 0;
+  if (hasGym && (want === "gym" || (d && d.type === "gym") || !hasRun)) return shareGymData(date, w, d && d.type === "gym" ? d : null);
+  if (d && d.type !== "run") d = null;
   const a = ACT.find(x => x.date === date && x.type === "run" && x.steps) || ACT.find(x => x.date === date && x.type === "run");
   if (!a) return null;
   const s = d ? d.session : null, ex = d && a.steps ? execSummary(d) : null;
   return {date, w, d, s, a, ex, rows: ex ? ex.rows : null, title: s ? s.title : L("Lari", "Run"), kind: s ? shUp(KIND[s.kind] || s.kind) : L("LARI", "RUN"),
     acc: (s && SK[s.kind]) || SC.orange, when: shUp(LONGDAY(pd(date))), pace: a.km ? a.dur / a.km : null};
+}
+
+// ---------- gym ----------
+const SH_GYM = "#a78bfa";
+function gymSet(s){
+  s = String(s).trim(); let m = s.match(/^([\d.,]+)\s*(kg|lb)s?\s*[×x]\s*(\d+)/i);
+  if (m) return {w: parseFloat(m[1].replace(",", ".")), u: m[2].toLowerCase(), r: +m[3], t: s};
+  m = s.match(/^[×x]?\s*(\d+)\s*(reps?)?$/i); if (m) return {r: +m[1], t: s};
+  m = s.match(/^(\d+):(\d{2})$/); if (m) return {sec: +m[1] * 60 + +m[2], t: s};
+  return {t: s};
+}
+// teks set yang ringkas & seragam: "30 kg × 12", "× 12", "2:30"
+const gymSetTxt = p => p.w ? `${fmt(p.w)} ${p.u} × ${p.r}` : p.r ? `${p.r} rep` : p.t;
+function shareGymData(date, w, d){
+  const acts = gymOn(date); if (!acts.length) return null;
+  const s = d ? d.session : null, plan = s && s.items ? s.items : [];
+  const norm = n => String(n).toLowerCase().split(/\s[—–-]\s/)[0].replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
+  const used = new Set();
+  const ex = acts.flatMap(a => a.ex || []).filter(e => !/^(warm ?up|stretch|cool ?down)/i.test(e.n)).map(e => {
+    const n = norm(e.n), full = String(e.n).toLowerCase();
+    const p = plan.find(i => !used.has(i) && i.name.toLowerCase() === full) || plan.find(i => !used.has(i) && norm(i.name) === n) || plan.find(i => !used.has(i) && (norm(i.name).includes(n) || n.includes(norm(i.name))));
+    if (p) used.add(p);
+    return {n: e.n, sets: (e.sets || []).map(gymSet), plan: p ? p.sets : null};
+  });
+  const missed = plan.filter(i => !used.has(i)).map(i => i.name);
+  let vol = 0; ex.forEach(e => e.sets.forEach(x => { if (x.w && x.r) vol += (x.u === "lb" ? x.w * .4536 : x.w) * x.r; }));
+  const dur = acts.reduce((t, a) => t + (a.dur || 0), 0), hrs = acts.filter(a => a.hr);
+  const hr = hrs.length ? Math.round(hrs.reduce((t, a) => t + a.hr * (a.dur || 1), 0) / hrs.reduce((t, a) => t + (a.dur || 1), 0)) : null;
+  const hrmax = Math.max(0, ...acts.map(a => a.hrmax || 0)) || null;
+  const sets = ex.reduce((t, e) => t + e.sets.length, 0);
+  const done = plan.length > 0 && !missed.length && ex.every(e => e.plan == null || e.sets.length >= e.plan);
+  return {gym: true, date, w, d, s, acts, ex, missed, sets, vol: Math.round(vol), dur, hr, hrmax, done, title: s ? s.title : "Gym", kind: "GYM",
+    focus: s ? s.focus : "", acc: SH_GYM, when: shUp(LONGDAY(pd(date))), min: Math.round(dur / 60)};
+}
+// bar set: satu kotak per set, dikelompokkan per gerakan (set rencana yang tidak dikerjakan = garis tepi)
+function shSetBar(c, D, y){
+  const groups = D.ex.map(e => ({done: e.sets.length, plan: Math.max(e.plan || 0, e.sets.length)})).concat(D.missed.map(() => ({done: 0, plan: 0})).filter(g => g.plan));
+  const tot = groups.reduce((t, g) => t + g.plan, 0) || 1, gg = 22, g = 7, W = SH.W - SH.X * 2, bw = (W - gg * (groups.length - 1) - g * (tot - groups.length)) / tot;
+  let x = SH.X;
+  groups.forEach((gr, gi) => { for (let i = 0; i < gr.plan; i++) {
+    if (i < gr.done) { c.fillStyle = D.acc; shRR(c, x, y, bw, 18, 6); c.fill(); }
+    else { c.strokeStyle = shA(D.acc, .55); c.lineWidth = 2.5; shRR(c, x + 1, y + 1, bw - 2, 16, 6); c.stroke(); }
+    x += bw + (i < gr.plan - 1 ? g : 0); } x += gg; });
+}
+// G1 · RINGKASAN GYM
+function shGymHero(c, D){
+  const acc = D.acc; shBg(c, acc); shHead(c, D, D.kind, acc);
+  const num = String(D.min), base = 950;
+  const nw = shText(c, num, SH.X - 10, base, {size: 420, weight: 800, fam: "disp", color: SC.white});
+  shText(c, L("menit", "min"), SH.X + nw + 18, base, {size: 100, weight: 800, fam: "disp", color: acc});
+  let y = base + 64;
+  if (D.ex.length) { shSetBar(c, D, y);
+    shText(c, `${D.ex.length} ${L("gerakan", "exercises")} · ${D.sets} set`, SH.X, y + 62, {size: 22, weight: 600, fam: "mono", color: SC.mute, ls: 1}); y += 150; } else y += 40;
+  const items = [[L("GERAKAN", "EXERCISES"), String(D.ex.length)], ["SET", String(D.sets)]];
+  items.push(D.vol ? ["VOLUME", fmt(D.vol), "kg"] : [L("HR RATA2", "AVG HR"), D.hr ? String(D.hr) : "–", D.hr ? "bpm" : ""]);
+  y = shStats(c, items, y);
+  if (D.done) shBadge(c, {ok: true, t: L("Menu tuntas", "Full menu done"), c: SC.green}, SH.X, y + 110);
+  shFoot(c);
+}
+// G2 · CATATAN LATIHAN — semua gerakan & set, dibandingkan dengan menu
+function shGymLog(c, D){
+  const acc = D.acc; shBg(c, acc);
+  const top = shHead(c, D, L("CATATAN LATIHAN", "WORKOUT LOG"), acc);
+  const W = SH.W - SH.X * 2, sY = SH.BOT - 250, avail = sY - 60 - (top + 36) - (D.missed.length ? 60 : 0);
+  const merge = sets => { const out = []; sets.forEach(p => { const t = gymSetTxt(p), l = out[out.length - 1]; if (l && l.t === t) l.n++; else out.push({t, n: 1, p}); });
+    return out.map(o => o.n < 2 ? o.t : o.p.w ? `${o.n} × ${o.p.r} · ${fmt(o.p.w)} ${o.p.u}` : o.p.r ? `${o.n} × ${o.p.r}` : `${o.n} × ${o.t}`); };
+  const layout = (f, compact) => { let H = 0; const L2 = D.ex.map(e => {
+      const chips = compact ? merge(e.sets) : e.sets.map(gymSetTxt), cw = chips.map(t => shMeasure(c, t, {size: Math.round(23 * f), weight: 600, fam: "mono"}) + 36 * f);
+      let lines = 1, x = 0; cw.forEach(w => { if (x + w > W - 64 && x > 0) { lines++; x = 0; } x += w + 12 * f; });
+      const h = (62 + lines * 52) * f + 16; H += h; return {e, chips, cw, h}; }); return {H, L2}; };
+  // utamakan semua set tampil; baru digabung (mis. "4 × 15 · 6 kg") kalau terlalu sempit
+  let f = 1, compact = false, lay = layout(f, compact);
+  while (lay.H > avail && f > .8) { f -= .04; lay = layout(f, compact); }
+  if (lay.H > avail) { compact = true; f = 1; lay = layout(f, compact); while (lay.H > avail && f > .62) { f -= .04; lay = layout(f, compact); } }
+  let y = top + 36 + Math.max(0, (avail - lay.H) * .35);
+  lay.L2.forEach(({e, chips, cw, h}, i) => {
+    const hh = h - 16; c.fillStyle = SC.card; shRR(c, SH.X, y, W, hh, 24); c.fill(); c.strokeStyle = SC.line; c.lineWidth = 2; shRR(c, SH.X, y, W, hh, 24); c.stroke();
+    const ty = y + 50 * f, num = String(i + 1).padStart(2, "0");
+    const nw = shText(c, num, SH.X + 30, ty, {size: Math.round(24 * f), weight: 700, fam: "mono", color: acc});
+    const okP = e.plan == null ? null : e.sets.length >= e.plan, ps = e.plan == null ? `${e.sets.length} set` : `${e.sets.length}/${e.plan} set`;
+    const pw = shText(c, ps, SH.W - SH.X - 30, ty, {size: Math.round(24 * f), weight: 700, fam: "mono", color: okP == null ? SC.ink2 : okP ? SC.green : SC.amber, align: "right"});
+    shText(c, shFit(c, e.n, W - 60 - nw - 24 - pw - 30, {size: Math.round(31 * f), weight: 800}), SH.X + 30 + nw + 22, ty + 2, {size: Math.round(31 * f), weight: 800, color: SC.white});
+    let x = SH.X + 30, cy = y + 72 * f; const ch = 42 * f;
+    chips.forEach((t, k) => { const w = cw[k]; if (x + w > SH.W - SH.X - 30 && x > SH.X + 30) { x = SH.X + 30; cy += 54 * f; }
+      c.fillStyle = shA(acc, .12); shRR(c, x, cy, w, ch, ch / 2); c.fill();
+      shText(c, t, x + w / 2, cy + ch * .68, {size: Math.round(23 * f), weight: 600, fam: "mono", color: SC.white, align: "center"}); x += w + 12 * f; if (false) cy += 0; });
+    y += h;
+  });
+  if (D.missed.length) { c.fillStyle = SC.amber; c.beginPath(); c.arc(SH.X + 9, y + 22, 8, 0, 7); c.fill();
+    shText(c, shFit(c, `${L("Belum tercatat", "Not logged")}: ${D.missed.join(", ")}`, W - 36, {size: 24, weight: 600}), SH.X + 32, y + 31, {size: 24, weight: 600, color: SC.ink2}); }
+  const st = [[L("DURASI", "DURATION"), String(D.min), L("menit", "min")]];
+  if (D.vol) st.push(["VOLUME", fmt(D.vol), "kg"]);
+  st.push([L("HR RATA2", "AVG HR"), D.hr ? String(D.hr) : "–", D.hr ? "bpm" : ""]);
+  if (D.hrmax) st.push([L("HR MAKS", "MAX HR"), String(D.hrmax), "bpm"]);
+  shStats(c, st, sY, 92);
+  shFoot(c);
 }
 
 // 1 · RINGKASAN — satu angka besar
@@ -2894,12 +2993,21 @@ function shReceipt(c, D){
   const dash = () => add(52, yy => { c.strokeStyle = shA("#6b7385", .6); c.setLineDash([10, 10]); c.lineWidth = 3; c.beginPath(); c.moveTo(L0, yy - 6); c.lineTo(R0, yy - 6); c.stroke(); c.setLineDash([]); });
   add(124, yy => { c.fillStyle = SC.orange; shRR(c, C - 14, yy + 44, 28, 28, 8); c.fill(); });
   add(54, yy => shText(c, "TRAINING BLOCK", C, yy, {size: 44, weight: 800, fam: "mono", color: ink, align: "center", ls: 3}));
-  add(44, yy => shText(c, L("STRUK LARI", "RUN RECEIPT"), C, yy, {size: 24, weight: 600, fam: "mono", color: mute, align: "center", ls: 6}));
+  add(44, yy => shText(c, D.gym ? L("STRUK GYM", "GYM RECEIPT") : L("STRUK LARI", "RUN RECEIPT"), C, yy, {size: 24, weight: 600, fam: "mono", color: mute, align: "center", ls: 6}));
   add(70, yy => shText(c, D.when, C, yy, {size: 24, weight: 600, fam: "mono", color: mute, align: "center"}));
   dash();
   shFont(c, 30, 800, "mono"); const tl = c.measureText(shUp(D.title)).width > R0 - L0 ? 2 : 1;
   add(tl * 42 + 18, yy => shWrap(c, shUp(D.title), L0, yy, R0 - L0, 42, {size: 30, weight: 800, fam: "mono", color: ink}, 2));
   dash();
+  if (D.gym) {
+    D.ex.slice(0, 9).forEach(e => row(shFit(c, shUp(e.n), R0 - L0 - 150, {size: 26, weight: 600, fam: "mono"}), `${e.sets.length} SET`, {size: 26}));
+    if (D.ex.length > 9) row(`+${D.ex.length - 9} ${L("GERAKAN", "MORE")}`, "");
+    dash();
+    add(62, yy => { shText(c, "TOTAL", L0, yy, {size: 38, weight: 800, fam: "mono", color: ink}); shText(c, `${D.sets} SET`, R0, yy, {size: 38, weight: 800, fam: "mono", color: ink, align: "right"}); });
+    row(L("DURASI", "DURATION"), `${D.min} ${L("MENIT", "MIN")}`);
+    if (D.vol) row("VOLUME", `${fmt(D.vol)} KG`);
+    if (D.hr) row(L("HR RATA2", "AVG HR"), `${D.hr} BPM`);
+  } else {
   if (D.rows) shRowsCompact(D.rows).slice(0, 7).forEach(r => row(r.tag, `${shKm(r.a[0])} KM  ${shP(r.a[0] ? r.a[1] / r.a[0] : null)}`));
   else row(L("LARI", "RUN"), `${shKm(a.km)} KM`);
   dash();
@@ -2907,6 +3015,7 @@ function shReceipt(c, D){
   row(L("WAKTU", "TIME"), fmtDur(a.dur)); row("PACE", `${shP(D.pace)}/KM`);
   if (a.hr) row(L("HR RATA2", "AVG HR"), `${a.hr} BPM`);
   if (a.feel) row(L("RASA", "FELT"), shUp(FEEL[a.feel] ? L(FEEL[a.feel][0], FEEL[a.feel][1]) : a.feel));
+  }
   dash();
   add(130, yy => { let seed = +D.date.replace(/-/g, ""); const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     let bx = C - 230; while (bx < C + 230) { const w = 3 + Math.floor(rnd() * 8); c.fillStyle = ink; c.fillRect(bx, yy - 20, w, 80); bx += w + 3 + Math.floor(rnd() * 7); } });
@@ -2939,22 +3048,97 @@ function shJourney(c, D){
   shText(c, shUp(fd(START)), bx0, by + 70, {size: 22, weight: 600, fam: "mono", color: SC.mute});
   if (jrf) shText(c, `${jrf.short || ""} · ${shUp(fd(jrf.date))}`, bx1, by + 70, {size: 22, weight: 600, fam: "mono", color: SC.mute, align: "right"});
   const runs = ACT.filter(v => v.type === "run" && v.date >= START && v.date <= D.date), km = runs.reduce((t, v) => t + (v.km || 0), 0);
+  const gyms = new Set(ACT.filter(v => v.type === "gym" && v.date >= START && v.date <= D.date).map(v => v.date)).size;
   const days = jrf ? Math.round((pd(jrf.date) - pd(D.date)) / 864e5) : null;
-  shStats(c, [[L("KM TERKUMPUL", "KM LOGGED"), fmt(Math.round(km * 10) / 10)], [L("SESI LARI", "RUNS"), String(runs.length)], [L("HARI LAGI", "DAYS TO GO"), days != null ? String(days) : "–"]], 1060, 104);
+  shStats(c, [D.gym ? [L("SESI GYM", "GYM SESSIONS"), String(gyms)] : [L("KM TERKUMPUL", "KM LOGGED"), fmt(Math.round(km * 10) / 10)], D.gym ? [L("KM LARI", "RUN KM"), fmt(Math.round(km * 10) / 10)] : [L("SESI LARI", "RUNS"), String(runs.length)], [L("HARI LAGI", "DAYS TO GO"), days != null ? String(days) : "–"]], 1060, 104);
   // sesi hari ini
   const cy = 1270, W = SH.W - SH.X * 2;
   c.fillStyle = SC.card; shRR(c, SH.X, cy, W, 176, 28); c.fill(); c.strokeStyle = SC.line; c.lineWidth = 2; shRR(c, SH.X, cy, W, 176, 28); c.stroke();
   c.fillStyle = D.acc; c.beginPath(); c.arc(SH.X + 46, cy + 52, 9, 0, 7); c.fill();
   shText(c, `${L("HARI INI", "TODAY")} · ${D.kind}`, SH.X + 70, cy + 61, {size: 22, weight: 600, fam: "mono", color: SC.mute, ls: 2});
   shText(c, shFit(c, D.title, W - 80, {size: 36, weight: 800}), SH.X + 36, cy + 112, {size: 36, weight: 800, color: SC.white});
-  shText(c, `${shKm(a.km)} km · ${shP(D.pace)} /km · ${fmtDur(a.dur)}`, SH.X + 36, cy + 152, {size: 26, weight: 600, fam: "mono", color: SC.ink2});
+  shText(c, D.gym ? `${D.min} ${L("menit", "min")} · ${D.ex.length} ${L("gerakan", "exercises")} · ${D.sets} set` : `${shKm(a.km)} km · ${shP(D.pace)} /km · ${fmtDur(a.dur)}`, SH.X + 36, cy + 152, {size: 26, weight: 600, fam: "mono", color: SC.ink2});
+  shFoot(c);
+}
+
+// 7 · LAPORAN SESI — semua angka, disusun per kelompok
+const SH_FEELC = ["#4ade80", "#4ade80", "#86efac", "#bef264", "#fbbf24", "#fb923c", "#f87171", "#ef4444"];
+function shReport(c, D){
+  const a = D.a, acc = D.acc, W = SH.W - SH.X * 2; shBg(c, acc);
+  const top = shHead(c, D, L("LAPORAN SESI", "SESSION REPORT"), acc);
+  let y = shStats(c, [[L("JARAK", "DISTANCE"), shKm(a.km), "km"], ["PACE", shP(D.pace), "/km"], [L("WAKTU", "TIME"), fmtDur(a.dur)]], top + 46, 108);
+  const M = [[L("HR RATA2", "AVG HR"), a.hr, "bpm"], [L("HR MAKS", "MAX HR"), a.hrmax, "bpm"], ["CADENCE", a.cad, "spm"], [L("ELEVASI", "ELEVATION"), a.elev != null ? "+" + a.elev : null, "m"], ["TRAINING LOAD", a.load, ""], ["AEROBIC TE", a.te != null ? fmt(a.te) : null, ""]].filter(m => m[1] != null && m[1] !== "");
+  const cols = 3, gap = 18, tw = (W - gap * (cols - 1)) / cols, th = 128, nR = D.rows ? shRowsCompact(D.rows).length : 0;
+  const need = Math.ceil(M.length / cols) * (th + gap) + (a.feel ? 100 : 0) + (nR ? 20 + nR * 76 : 0) + 84, spare = Math.max(0, SH.BOT - 110 - y - need);
+  const sg = Math.min(70, spare / ((a.feel ? 1 : 0) + (nR ? 1 : 0) + 1)); y += 50 + sg;
+  M.forEach((m, i) => { const x = SH.X + (i % cols) * (tw + gap), yy = y + Math.floor(i / cols) * (th + gap);
+    c.fillStyle = SC.card; shRR(c, x, yy, tw, th, 22); c.fill(); c.strokeStyle = SC.line; c.lineWidth = 2; shRR(c, x, yy, tw, th, 22); c.stroke();
+    shText(c, m[0], x + 24, yy + 40, {size: 19, weight: 600, fam: "mono", color: SC.mute, ls: 1});
+    const vw = shText(c, String(m[1]), x + 22, yy + 104, {size: 62, weight: 800, fam: "disp", color: SC.white});
+    if (m[2]) shText(c, m[2], x + 22 + vw + 8, yy + 104, {size: 20, weight: 700, color: SC.mute}); });
+  y += Math.ceil(M.length / cols) * (th + gap) + 34 + (a.feel || nR ? sg : 0);
+  if (a.feel) { const keys = Object.keys(FEEL), lv = Math.max(1, keys.indexOf(a.feel) + 1), nm = FEEL[a.feel] ? L(FEEL[a.feel][0], FEEL[a.feel][1]) : a.feel;
+    shText(c, L("RASA", "FELT"), SH.X, y, {size: 20, weight: 600, fam: "mono", color: SC.mute, ls: 2});
+    shText(c, nm, SH.W - SH.X, y + 2, {size: 28, weight: 800, color: SH_FEELC[lv - 1], align: "right"});
+    const sw = (W - 7 * 8) / 8; for (let i = 0; i < 8; i++) { c.fillStyle = i < lv ? SH_FEELC[lv - 1] : "rgba(174,185,204,.14)"; shRR(c, SH.X + i * (sw + 8), y + 26, sw, 14, 7); c.fill(); }
+    y += 100 + (nR ? sg : 0); }
+  if (D.rows) {
+    const rows = shRowsCompact(D.rows), COL = {ok: SC.green, hi: SC.red, fast: SC.red, lo: SC.amber, slow: SC.amber, short: SC.amber, na: SC.mute};
+    const cx = [SH.X + 24, SH.X + 220, SH.X + 420, SH.X + 640];
+    [["STEP", 0], [L("JARAK", "DIST"), 1], ["PACE", 2], ["HR", 3]].forEach(([t, i]) => shText(c, t, cx[i], y, {size: 19, weight: 600, fam: "mono", color: SC.mute, ls: 2}));
+    y += 20; const rh = Math.max(46, Math.min(80, (SH.BOT - 100 - y) / rows.length)), f = Math.min(1.08, rh / 72);
+    rows.forEach((r, i) => { const yy = y + i * rh, mid = yy + (rh - 8) / 2, x = r.a, main = isMain(r.k);
+      c.fillStyle = main ? shA(acc, .07) : SC.card; shRR(c, SH.X, yy, W, rh - 8, 16); c.fill();
+      shText(c, r.tag, cx[0], mid + 8 * f, {size: Math.round(24 * f), weight: 700, fam: "mono", color: main ? acc : SC.mute});
+      shText(c, `${shKm(x[0])} km`, cx[1], mid + 9 * f, {size: Math.round(26 * f), weight: 600, fam: "mono", color: SC.ink2});
+      shText(c, shP(x[0] ? x[1] / x[0] : null), cx[2], mid + 14 * f, {size: Math.round(42 * f), weight: 800, fam: "disp", color: SC.white});
+      shText(c, x[2] ? `${x[2]}${x[3] ? " / " + x[3] : ""}` : "–", cx[3], mid + 9 * f, {size: Math.round(26 * f), weight: 600, fam: "mono", color: SC.ink2});
+      if (r.c !== "na") { c.fillStyle = COL[r.c] || SC.mute; c.beginPath(); c.arc(SH.W - SH.X - 30, mid, 8, 0, 7); c.fill(); } });
+  }
+  shFoot(c);
+}
+// 8 · DATA PER KM — tabel lengkap, garis kiri = step (WU / inti / CD)
+function shTable(c, D){
+  const a = D.a, S = a.splits, acc = D.acc, W = SH.W - SH.X * 2; shBg(c, acc);
+  const top = shHead(c, D, L("DATA PER KM", "PER-KM DATA"), acc);
+  const ends = []; if (D.rows) { let t = 0; D.rows.forEach(r => { t += r.a[0]; ends.push([t, r.k]); }); }
+  const stepAt = km => { const e = ends.find(x => km <= x[0] + .05); return e ? e[1] : "run"; };
+  const band = D.s && (D.s.cs || []).find(x => isMain(x[0]) && x[2] === "hr"), cap = band ? band[4] : null;
+  const sp = S.map(v => v[0] ? v[1] / v[0] : null), ok = sp.filter(Boolean), fast = Math.min(...ok), slow = Math.max(...ok);
+  const sY = SH.BOT - 250, n = S.length, two = n > 14, per = two ? Math.ceil(n / 2) : n, avail = sY - 80 - (top + 66) - 20;
+  const rh = Math.min(two ? 76 : 96, avail / per), f = two ? Math.max(.6, Math.min(1, rh / 64)) : Math.max(.55, Math.min(1.2, rh / 72)), y0 = top + 66 + Math.max(0, (avail - rh * per) * .4);
+  const colW = two ? (W - 36) / 2 : W;
+  const cols = c0 => two ? {xK: c0 + 70, xP: c0 + 96, bx: null, xH: c0 + colW - 14, xM: null} : {xK: c0 + 96, xP: c0 + 130, bx: c0 + 290, bw: 330, xH: c0 + W - 120, xM: c0 + W};
+  for (let k = 0; k < (two ? 2 : 1); k++) { const C = cols(SH.X + k * (colW + 36));
+    [["KM", C.xK, "right"], ["PACE", C.xP, "left"], [two ? `HR / ${L("MAKS", "MAX")}` : "HR", C.xH, "right"], [L("MAKS", "MAX"), C.xM, "right"]].forEach(([t, x, al]) => { if (x != null) shText(c, t, x, y0 - 18, {size: 19, weight: 600, fam: "mono", color: SC.mute, align: al, ls: 2}); }); }
+  let cum = 0;
+  S.forEach((v, i) => { const prev = cum; cum += v[0]; const col = two && i >= per ? 1 : 0, C = cols(SH.X + col * (colW + 36)), x0 = SH.X + col * (colW + 36), ri = i - col * per;
+    const yy = y0 + ri * rh, mid = yy + rh / 2, k = stepAt((prev + cum) / 2), main = isMain(k) || k === "work";
+    if (ri % 2 === 0) { c.fillStyle = "rgba(255,255,255,.03)"; shRR(c, x0, yy + 2, colW, rh - 4, 12); c.fill(); }
+    c.fillStyle = main ? acc : k === "rec" ? shA(acc, .35) : "rgba(174,185,204,.35)"; shRR(c, x0, yy + 6, 6, rh - 12, 3); c.fill();
+    const fs = Math.round(26 * f);
+    shText(c, fmt(Math.round(cum * 10) / 10), C.xK, mid + fs * .36, {size: fs, weight: 600, fam: "mono", color: SC.mute, align: "right"});
+    shText(c, shP(sp[i]), C.xP, mid + fs * .5, {size: Math.round(40 * f), weight: 800, fam: "disp", color: sp[i] === fast ? acc : SC.white});
+    if (C.bx != null) { const w = C.bw * (.25 + .75 * ((slow - sp[i]) / (slow - fast || 1))); c.fillStyle = sp[i] === fast ? acc : shA(acc, .3); shRR(c, C.bx, mid - 6 * f, w, 12 * f, 6 * f); c.fill(); }
+    const hot = cap && main && v[2] > cap + 2;
+    let hx = C.xH; if (two && v[3]) hx -= 8 + shText(c, `/ ${v[3]}`, C.xH, mid + fs * .36, {size: fs, weight: 600, fam: "mono", color: SC.mute, align: "right"});
+    shText(c, v[2] ? String(v[2]) : "–", hx, mid + fs * .36, {size: fs, weight: 700, fam: "mono", color: hot ? SC.red : SC.white, align: "right"});
+    if (C.xM != null) shText(c, v[3] ? String(v[3]) : "–", C.xM, mid + fs * .36, {size: fs, weight: 600, fam: "mono", color: SC.mute, align: "right"}); });
+  const ly = y0 + per * rh + 44;
+  if (D.rows) { let lx = SH.X; [[acc, L("inti", "main")], ["rgba(174,185,204,.5)", "WU / CD"]].forEach(([col, t]) => { c.fillStyle = col; shRR(c, lx, ly - 16, 6, 20, 3); c.fill(); lx += 20 + shText(c, t, lx + 18, ly, {size: 20, weight: 600, fam: "mono", color: SC.mute}) + 40; });
+    if (cap) shText(c, `HR ${L("merah", "red")} > ${cap}`, lx, ly, {size: 20, weight: 600, fam: "mono", color: SC.mute}); }
+  shStats(c, [[L("RATA-RATA", "AVERAGE"), shP(D.pace), "/km"], [L("TERCEPAT", "FASTEST"), shP(fast), "/km"], [L("TERLAMBAT", "SLOWEST"), shP(slow), "/km"], [L("HR RATA2", "AVG HR"), a.hr ? String(a.hr) : "–"]], sY, 84);
   shFoot(c);
 }
 const SH_TPL = [
-  ["hero", L("Ringkasan", "Summary"), shHero, () => true],
-  ["plan", L("Rencana vs realisasi", "Plan vs actual"), shPlan, D => D.rows && D.rows.length],
-  ["splits", "Split", shSplits, D => D.a.splits && D.a.splits.length > 1],
-  ["route", L("Rute", "Route"), shRoute, D => D.route && D.route.length > 4],
+  ["hero", L("Ringkasan", "Summary"), shHero, D => !D.gym],
+  ["report", L("Laporan sesi", "Session report"), shReport, D => !D.gym],
+  ["plan", L("Rencana vs realisasi", "Plan vs actual"), shPlan, D => !D.gym && D.rows && D.rows.length],
+  ["splits", "Split", shSplits, D => !D.gym && D.a.splits && D.a.splits.length > 1],
+  ["table", L("Data per km", "Per-km data"), shTable, D => !D.gym && D.a.splits && D.a.splits.length > 1],
+  ["route", L("Rute", "Route"), shRoute, D => !D.gym && D.route && D.route.length > 4],
+  ["gym", L("Ringkasan", "Summary"), shGymHero, D => D.gym],
+  ["log", L("Catatan latihan", "Workout log"), shGymLog, D => D.gym && D.ex.length],
   ["receipt", L("Struk", "Receipt"), shReceipt, () => true],
   ["journey", L("Perjalanan", "Journey"), shJourney, () => true],
 ];
@@ -2967,7 +3151,7 @@ let shFiles = [];
 async function openShare(date){
   const D = shareData(date); if (!D) return;
   showSheet(`<div class="sheet-h"><b>${L("Bagikan ke Story", "Share to Story")}</b><button class="x" data-sheetclose aria-label="${L("Tutup", "Close")}">✕</button></div><div class="shr-load">${L("Menyiapkan gambar…", "Preparing images…")}</div>`);
-  if (D.a.route) { try { D.route = await (await fetch("/routes/" + (typeof D.a.route === "string" ? D.a.route : date) + ".json")).json(); } catch (_) {} }
+  if (D.a && D.a.route) { try { D.route = await (await fetch("/routes/" + (typeof D.a.route === "string" ? D.a.route : date) + ".json")).json(); } catch (_) {} }
   await shareFonts();
   const tpl = SH_TPL.filter(t => t[3](D));
   shFiles = [];
@@ -3006,7 +3190,7 @@ function weekActual(w){
 }
 function realHTML(d){
   const st = statusOf(d); if (!st) return "";
-  if (d.type === "gym") return `<div class="real"><div class="rl">Realisasi <span class="st ${st.cls}">${st.txt}</span></div>${gymActHTML(gymOn(d.date))}</div>`;
+  if (d.type === "gym") { const g = gymOn(d.date); return `<div class="real"><div class="rl">Realisasi <span><span class="st ${st.cls}">${st.txt}</span>${g.length ? `<button class="shr-btn" data-share="${d.date}" aria-label="${L("Bagikan ke Story", "Share to Story")}">↗ ${L("Bagikan", "Share")}</button>` : ""}</span></div>${gymActHTML(g)}</div>`; }
   if (!st.a) return `<div class="real"><div class="rl">Realisasi <span class="st ${st.cls}">${st.txt}</span></div></div>`;
   const a = st.a;
   return `<div class="real"><div class="rl">Realisasi <span><span class="st ${st.cls}">${st.txt}</span>${st.hot ? ` <span class="st hot">🔥 ${st.hot}</span>` : ""}<button class="shr-btn" data-share="${d.date}" aria-label="${L("Bagikan ke Story", "Share to Story")}">↗ ${L("Bagikan", "Share")}</button></span></div>
