@@ -3129,7 +3129,7 @@ function gymSet(s){
   return {t: s};
 }
 // teks set yang ringkas & seragam: "30 kg × 12", "× 12", "2:30"
-const gymSetTxt = p => p.w ? `${fmt(p.w)} ${p.u} × ${p.r}` : p.r ? `× ${p.r}` : p.t;
+const gymSetTxt = p => p.w ? `${fmt(p.w)} ${p.u} × ${p.r}` : p.r ? `${p.r} rep` : p.t;
 function shareGymData(date, w, d){
   const acts = gymOn(date); if (!acts.length) return null;
   const s = d ? d.session : null, plan = s && s.items ? s.items : [];
