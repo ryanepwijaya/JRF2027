@@ -10,7 +10,7 @@ sections_for(session) -> sections format Coros (createTrainingPlan / updateTrain
 """
 import re
 
-EZ = ("hr", 135, 148); WUH = ("hr", 110, 140); CDH = ("hr", 100, 135); JOG = ("hr", 110, 148); STR = ("pace", 270, 310)
+EZ = ("hr", 135, 148); WUH = ("hr", 110, 140); CDH = ("hr", 100, 145); CDR = ("hr", 100, 135); JOG = ("hr", 110, 148); STR = ("pace", 270, 310)
 
 
 def _hr(a, b): return ("hr", a, b)
@@ -72,7 +72,7 @@ def _tree(s):
     wu = s["wu"]; cd = s["cd"]
     wuh = _hr(105, 130) if "≤ 130" in wu["desc"] else (_hr(100, 125) if "≤ 125" in wu["desc"] else WUH)
     out = [_s("wu", wu["km"] * 1000, wuh)] + _main(s)
-    if cd["km"] > 0: out.append(_s("cd", cd["km"] * 1000, CDH))
+    if cd["km"] > 0: out.append(_s("cd", cd["km"] * 1000, CDR if s["kind"] == "recovery" else CDH))
     return out
 
 

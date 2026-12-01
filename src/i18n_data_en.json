@@ -565,5 +565,12 @@
  "Tes 10K terkontrol di tengah Aerobic Rebuild. Hasilnya dipakai untuk menyetel pace HM menjelang JAKIM.": "A controlled 10K test mid-Aerobic Rebuild. The result sets your HM pace ahead of JAKIM.",
  "6 Sep – 3 Okt. Minggu terberat: long run 30–33 km, MP 10 km. Dress rehearsal full race kit di W17.": "6 Sep – 3 Oct. Hardest weeks: long runs of 30–33 km, 10 km at MP. Full race-kit dress rehearsal in W17.",
  "Pace final ditentukan dari HM TT W13. Jangan ikut-ikutan pace orang di 10 km pertama.": "Final pace is set from the W13 HM TT. Don't chase other runners' pace in the first 10 km.",
- "1 Des 2026 – 24 Okt 2027": "1 Dec 2026 – 24 Oct 2027"
+ "1 Des 2026 – 24 Okt 2027": "1 Dec 2026 – 24 Oct 2027",
+ "Turunkan tempo, jog santai HR ≤ 145 (3 menit pertama abaikan HR, biarkan turun sendiri).": "Ease off, easy jog, HR ≤ 145 (ignore HR for the first 3 minutes, let it come down on its own).",
+ "Jog santai HR ≤ 145 (3 menit pertama abaikan HR, biarkan turun sendiri), lalu jalan 3–5 menit.": "Easy jog, HR ≤ 145 (ignore HR for the first 3 minutes, let it come down on its own), then walk 3–5 minutes.",
+ "Jog santai HR ≤ 145 (3 menit pertama abaikan HR, biarkan turun sendiri). Jangan langsung berhenti.": "Easy jog, HR ≤ 145 (ignore HR for the first 3 minutes, let it come down on its own). Don't stop abruptly.",
+ "Jog santai HR ≤ 145 (3 menit pertama abaikan HR, biarkan turun sendiri), 500 m terakhir paling pelan.": "Easy jog, HR ≤ 145 (ignore HR for the first 3 minutes, let it come down on its own), slowest over the last 500 m.",
+ "Jog santai HR ≤ 145 (3 menit pertama abaikan HR, biarkan turun sendiri).": "Easy jog, HR ≤ 145 (ignore HR for the first 3 minutes, let it come down on its own).",
+ "Jog super pelan, HR ≤ 135.": "Super slow jog, HR ≤ 135.",
+ "Recovery run Minggu (training block) & WU. CD: HR ≤ 145, 3 menit pertama abaikan HR": "Sunday recovery run (training block) & WU. CD: HR ≤ 145, ignore HR for the first 3 minutes"
 }
