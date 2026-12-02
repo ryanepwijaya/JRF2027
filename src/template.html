@@ -1700,7 +1700,7 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 
 /* ---------- Home: kartu race (gradasi + potongan peta), ringkasan, penanda perjalanan ---------- */
 .d-bibs{padding-bottom:40px}
-.bcard.bc2{--c:var(--brand);color:#eef2f8;padding:20px 22px 18px;min-height:276px;border-radius:28px;
+.bcard.bc2{--c:#ff5a1f;color:#eef2f8;padding:20px 22px 18px;min-height:276px;border-radius:28px;
   background:radial-gradient(120% 95% at 100% 0%,color-mix(in srgb,var(--c) 62%,transparent),transparent 62%),linear-gradient(165deg,color-mix(in srgb,var(--c) 30%,#101a30),#0e1628 72%);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,transparent),0 18px 40px -18px color-mix(in srgb,var(--c) 60%,transparent)}
 .bcard.bc2::before{content:none}
@@ -1719,6 +1719,7 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .bcard.bc2 .bib-num{font-style:normal;font-size:104px;line-height:.82;letter-spacing:-.02em;margin:auto 0 0;padding-top:14px;color:#fff}
 .bcard.bc2 .bib-num small{font-size:17px;font-weight:700;color:rgba(238,242,248,.8);margin-left:8px}
 .bc-bot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-size:13.5px;font-weight:700;color:rgba(238,242,248,.82)}
+.bc-bot > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .bc-ph{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .bc-ph i{width:7px;height:7px;border-radius:50%;background:var(--c)}
 @media (min-width:901px){ .bcard.bc2 .bib-num{font-size:128px} .bcard.bc2{min-height:100%} }
@@ -1729,7 +1730,10 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .ks-h .v{font-family:var(--disp);font-size:56px;font-weight:800;line-height:.9;margin-top:4px;color:var(--ink)}
 .ks-h .v small{font-family:var(--font);font-size:15px;font-weight:700;color:var(--ink3);margin-left:6px}
 .ks-pc{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink2)}
-.ks-seg{display:flex;gap:6px;flex:1;min-width:0}
+.ks-seg{display:flex;align-items:flex-start;gap:8px;margin-top:14px}
+.ks-s.ks-g{flex:none;align-items:center}
+.ks-s.ks-g i{width:10px;height:10px;border-radius:50%}
+.ks-s.ks-g.s-done i,.ks-s.ks-g.s-part i{background:var(--kc);box-shadow:0 0 10px color-mix(in srgb,var(--kc) 70%,transparent)}
 .ks-row{display:flex;align-items:flex-start;gap:10px;margin-top:12px}
 .ks-row + .ks-row{margin-top:8px}
 .ks-l,.ks-r{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;line-height:10px;width:30px;flex:none}
@@ -1755,11 +1759,14 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 @media (min-width:901px){ .ks-h .v{font-size:64px} .km-i .v{font-size:36px} }
 /* penanda benchmark & race di bar perjalanan */
 .jev{position:absolute;top:-7px;bottom:-7px;width:2px;border-radius:2px;background:var(--ink2);transform:translateX(-50%);z-index:1;box-shadow:0 0 0 1.5px var(--paper)}
-.jev.j-race{width:3px;top:-9px;bottom:-9px;background:var(--race)}
-.jev.j-main{width:3px;top:-10px;bottom:-10px;background:var(--brand)}
+.jev.j-race,.jev.j-main{--fc:var(--race);width:3px;top:-16px;bottom:-3px;background:var(--fc);box-shadow:0 0 0 1.5px var(--paper);overflow:visible}
+.jev.j-main{--fc:var(--accent)}
+.jev.j-race::after,.jev.j-main::after{content:"";position:absolute;left:3px;top:0;width:11px;height:8px;background:var(--fc);clip-path:polygon(0 0,100% 50%,0 100%)}
+.jev.j-main::after{left:auto;right:3px;clip-path:polygon(100% 0,0 50%,100% 100%)}
 .jev.past{opacity:.45}
 .jl-bm,.jl-race{width:2px;height:12px;border-radius:2px;background:var(--ink2);flex:none;margin-left:8px}
-.jl-race{width:3px;background:var(--race)}
+.jl-race{position:relative;width:2px;height:13px;background:var(--race);margin-right:9px}
+.jl-race::after{content:"";position:absolute;left:2px;top:0;width:8px;height:6px;background:var(--race);clip-path:polygon(0 0,100% 50%,0 100%)}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -4172,15 +4179,15 @@ function kpiHTML(){
   const E = (BODY.entries || []).slice().sort((x, y) => x.date < y.date ? -1 : 1), tgt = BODY.target_kg || 63, lastE = E[E.length - 1];
   // minggu ini: bar per sesi lari (lebar = km rencana)
   const rd = wk.days.filter(d => d.type === "run");
-  const seg = rd.map(d => { const k = dayState(d); return `<div class="ks-s k-${d.session.kind} ${k ? "s-" + k : ""}" style="flex:${Math.max(1, d.session.km)}"><i></i><span>${DAYS[d.dow].slice(0, 3)}</span></div>`; }).join("");
+  // satu baris berurutan per hari: lari = bar (lebar = km rencana), gym = titik
+  const seg = wk.days.filter(d => d.type === "run" || (d.type === "gym" && d.session && d.session.mode !== "skip")).map(d => { const k = dayState(d), g = d.type === "gym";
+    return `<div class="ks-s ${g ? "ks-g k-gym" : "k-" + d.session.kind} ${k ? "s-" + k : ""}"${g ? "" : ` style="flex:${Math.max(1, d.session.km)}"`}><i></i><span>${DAYS[d.dow].slice(0, 3)}</span></div>`; }).join("");
   const gd = wk.days.filter(d => d.type === "gym" && d.session && d.session.mode !== "skip"), gDone = gd.filter(d => { const k = dayState(d); return k === "done" || k === "part"; }).length;
-  const gseg = gd.map(d => { const k = dayState(d); return `<div class="ks-s k-gym ${k ? "s-" + k : ""}" style="flex:1"><i></i><span>${DAYS[d.dow].slice(0, 3)}</span></div>`; }).join("");
   const m = (go, k, v, sub) => `<button class="km-i" data-go="${go}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></button>`;
   return `<div class="d-lbl"><span>${L("Ringkasan", "Summary")}</span><span class="go">›</span></div>
     <button class="ks-wk" data-go="lari"><div class="ks-h"><div><div class="k">${cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week")}</div>
-      <div class="v">${wa != null ? fmt(wa) : "–"}<small>/ ${fmt(wk.total)} km</small></div></div><div class="ks-gc">${gd.length ? `<b>${gDone}<small>/${gd.length}</small></b><span>gym</span>` : ""}</div></div>
-      ${rd.length ? `<div class="ks-row"><span class="ks-l">${L("Lari", "Run")}</span><div class="ks-seg">${seg}</div><span class="ks-r">${wa != null ? pc(wa, wk.total) + "%" : ""}</span></div>` : ""}
-      ${gd.length ? `<div class="ks-row"><span class="ks-l">Gym</span><div class="ks-seg">${gseg}</div><span class="ks-r">${gDone}/${gd.length}</span></div>` : ""}</button>
+      <div class="v">${wa != null ? fmt(wa) : "–"}<small>/ ${fmt(wk.total)} km${wa != null ? ` · ${pc(wa, wk.total)}%` : ""}</small></div></div><div class="ks-gc">${gd.length ? `<b>${gDone}<small>/${gd.length}</small></b><span>gym</span>` : ""}</div></div>
+      ${seg ? `<div class="ks-seg">${seg}</div>` : ""}</button>
     <div class="ks-mini">
       ${m("lari", L("Kepatuhan", "Adherence"), nP ? `${pc(nD, nP)}<small>%</small>` : "–", L("4 minggu", "4 weeks"))}
       ${m("lari", "Total", `${fmt(Math.round(actAll))}<small>km</small>`, `${L("dari", "of")} ${fmt(Math.round(planAll))} km`)}
@@ -4287,8 +4294,8 @@ function renderDeck(up, runs){
     const eye = r.main ? L("Race utama", "Race A") : r.tune ? "Tune-up" : /Time Trial/.test(r.name) ? "Benchmark" : L("Simulasi race", "Race simulation");
     const rr = RACES.find(x => x.date === r.date);
     const name = rr ? `${esc(rr.name)} ${rYear(rr)}` : esc(r.name);
-    const dist = rr ? esc(rr.dist || "") : BM_DIST(r.name);
-    const col = r.main ? "var(--brand)" : /Time Trial/.test(r.name) && !race ? "#38bdf8" : "#a78bfa";
+    const dist = rr ? (/full/i.test(rr.dist || "") ? `${fmt(42.2)} km` : /half/i.test(rr.dist || "") ? `${fmt(21.1)} km` : esc(rr.dist || "")) : BM_DIST(r.name);
+    const col = r.main ? "#ff5a1f" : /Time Trial/.test(r.name) && !race ? "#38bdf8" : "#a78bfa";
     return `<div class="bcard bc2${race ? "" : " bm"}" style="--c:${col}" data-date="${r.date}" role="button" tabindex="${i === deckIdx ? 0 : -1}" aria-label="${esc(r.name)}">
       <div class="bmap bl" aria-hidden="true">${BC_MAP}</div><div class="bmap sh" aria-hidden="true">${BC_MAP}</div>
       <div class="bc-top"><span class="bib-eye">${eye}</span>${up.length > 1 ? `<span class="bc-n">${i + 1} / ${up.length}</span>` : ""}</div>
