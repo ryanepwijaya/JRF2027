@@ -39,7 +39,8 @@ body.cat{padding:28px 20px 80px!important;max-width:1180px;margin:0 auto}
 
 <section class="cat-sec"><h2>Warna · dasar</h2><p>Berubah per tema.</p><div class="sw-grid" data-tokens="--bg --paper --soft --s3 --ink --ink2 --ink3 --line --line2 --accent --brand-text --on-brand --gold --hero"></div></section>
 <section class="cat-sec"><h2>Warna · bermakna</h2><p>Jenis sesi, status, race. Satu warna = satu makna.</p><div class="sw-grid" data-tokens="--easy --rec --long --qual --race --gym --ok --c-bench --c-tune --c-race-a"></div></section>
-<section class="cat-sec"><h2>Warna · permukaan gelap tetap</h2><p>Card sesi, kartu race Home. Sama di dua tema. Card share memakai nilai yang sama lewat objek <code>TOK</code> di JS.</p><div class="sw-grid" data-tokens="--dk-deep --dk-bg --dk-bg2 --dk-paper --dk-hi --dk-ink --dk-ink2 --dk-ink3 --dk-mute"></div></section>
+<section class="cat-sec"><h2>Warna · pendukung komponen</h2><p>Teks di atas isian, border chip, status realisasi, grafik.</p><div class="sw-grid" data-tokens="--on-fill --on-ink --on-ink-2 --easy-b --qual-b --gym-bg --gym-fill --st-ok --st-part --st-miss --st-extra --st-hot --jk --note-bg --note-ink --chart-grid --chart-label"></div></section>
+<section class="cat-sec"><h2>Warna · permukaan gelap tetap</h2><p>Card sesi, kartu race Home. Sama di dua tema. Card share memakai nilai yang sama lewat objek <code>TOK</code> di JS.</p><div class="sw-grid" data-tokens="--dk-deep --dk-bg --dk-bg2 --dk-paper --dk-hi --dk-ink --dk-ink2 --dk-ink3 --dk-mute --dk-ok --dk-bad --dk-warn --dk-note"></div></section>
 
 <section class="cat-sec"><h2>Tipografi</h2>
   <div class="type-row"><code>--disp 800 · angka hero</code><span style="font-family:var(--disp);font-weight:800;font-size:72px;line-height:.9">56<small style="font-family:var(--font);font-size:16px;color:var(--ink3);margin-left:6px">hari lagi</small></span></div>
@@ -55,6 +56,7 @@ body.cat{padding:28px 20px 80px!important;max-width:1180px;margin:0 auto}
 <template data-name="Chip, badge status, tombol"><div style="display:flex;flex-direction:column;gap:14px">
   <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip k-easy">Easy</span><span class="chip k-quality">Kualitas</span><span class="chip k-long">Long run</span><span class="chip k-recovery">Recovery</span><span class="chip k-race">Race</span><span class="chip k-gym">Gym</span></div>
   <div style="display:flex;flex-wrap:wrap;gap:6px" class="k-easy"><span class="sbadge s-done" style="margin:0">✓ Selesai</span><span class="sbadge s-part" style="margin:0">Kurang</span><span class="sbadge s-miss" style="margin:0">Terlewat</span><span class="sbadge s-today" style="margin:0">Hari ini</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="st ok">Sesuai</span><span class="st part">Kurang</span><span class="st miss">Terlewat</span><span class="st extra">Ekstra</span><span class="st hot">HR tinggi</span><span class="mode HR">HR</span><span class="mode Pace">PACE</span><span class="mode Feel">FEEL</span></div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="sync-btn" type="button">Sinkronkan sekarang</button><button class="shr-btn" type="button" style="margin:0">↗ Bagikan</button></div>
   <button class="vbtn" type="button">Buka minggu ini di Program →</button></div></template>
 

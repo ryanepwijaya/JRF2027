@@ -64,15 +64,29 @@ Di dalam komponen sesi, pakai kelas `k-easy · k-recovery · k-long · k-quality
 Untuk card sesi hero2, kartu race di Home, dan apa pun yang harus gelap di dua tema:
 `--dk-deep #05080f · --dk-bg #0e1628 · --dk-bg2 #101a30 · --dk-paper #121b30 · --dk-hi #fff · --dk-ink #eef2f8 · --dk-ink2 #aeb9cc · --dk-ink3 #8592aa · --dk-mute #6b7690 · --dk-line`.
 
-### 3.4 Canvas (card share)
+### 3.4 Token pendukung (komponen)
 
-Canvas tidak bisa membaca variabel CSS, jadi nilainya ada di objek **`TOK`** di JS (nilai = token tema gelap). Kalau warna token tema gelap diubah, **ubah `TOK` juga**. `SC`, `SK`, dan `SH_GYM` diturunkan dari `TOK`; jangan tulis hex baru di kode share.
+| Kelompok | Token | Pakai untuk |
+|---|---|---|
+| Teks di atas isian | `--on-fill` (putih), `--on-ink`, `--on-ink-2` | teks di atas isian berwarna · di atas isian `--ink` (pill/segmen aktif, tooltip) |
+| Border chip jenis sesi | `--easy-b --rec-b --long-b --qual-b --race-b`, `--gym-bg --gym-b --gym-fill` | dipakai otomatis oleh kelas `k-*` |
+| Chip status realisasi | `--st-ok --st-part(-bg) --st-miss(-bg) --st-extra(-bg) --st-hot(-bg)`, `--real-bg` | `.st.*`, blok realisasi |
+| JAKIM / tune-up lama | `--jk`, `--jk-b` | minggu race tune-up di grafik & daftar minggu |
+| Catatan sesi | `--note-bg --note-ink` | `.dnotes` |
+| Grafik volume desktop | `--chart-grid --chart-label --chart-split --chart-mark --chart-sel` | SVG grafik (pakai `style="stroke:var(…)"`, atribut SVG tidak bisa `var()`) |
+| Aksen di permukaan gelap | `--dk-ok --dk-bad --dk-warn --dk-hot --dk-track --dk-note` | baris rencana vs realisasi & catatan di card sesi |
+| Lain-lain | `--hard` (garis tegas timeline) | |
 
-### 3.5 Aturan warna
+### 3.5 Canvas (card share)
+
+Canvas tidak bisa membaca variabel CSS, jadi nilainya ada di objek **`TOK`** di JS (nilai = token tema gelap) — termasuk `TOK.feel` (skala rasa 1–8) dan `TOK.confetti`. Kalau warna token tema gelap diubah, **ubah `TOK` juga**. `SC`, `SK`, `SH_GYM`, `SH_FEELC` diturunkan dari `TOK`; jangan tulis hex baru di JS. Warna di HTML/SVG yang dibuat JS memakai `var(--token)` lewat atribut `style`.
+
+### 3.6 Aturan warna
 
 - **Dilarang menulis hex langsung di komponen baru.** Pakai token; kalau butuh warna baru, tambahkan token di blok "TOKEN TAMBAHAN" (awal lapisan v2) + tabel di atas + katalog.
 - Variasi transparan dibuat dengan `color-mix(in srgb, var(--token) X%, transparent)`, bukan rgba hex baru.
-- Gaya lama (sebelum V2-START) masih punya hex warisan; **jangan menambah**, dan ganti ke token kalau sedang menyentuh bagian itu.
+- Status Desember 2026: **tidak ada hex di komponen** (lapisan lama maupun v2). Hex hanya boleh ada di definisi token (`:root`, `[data-theme="dark"]`), objek `TOK`, dan `#000` di `mask` (alpha, bukan warna). Pertahankan begitu.
+- Cara cek cepat: semua `#rrggbb` di CSS harus berada di baris yang diawali `--`.
 
 ## 4. Tipografi
 
