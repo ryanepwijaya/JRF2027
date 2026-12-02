@@ -1767,6 +1767,21 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .jl-bm,.jl-race{width:2px;height:12px;border-radius:2px;background:var(--ink2);flex:none;margin-left:8px}
 .jl-race{position:relative;width:2px;height:13px;background:var(--race);margin-right:9px}
 .jl-race::after{content:"";position:absolute;left:2px;top:0;width:8px;height:6px;background:var(--race);clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* ---------- menu bawah: yang aktif menyala (pill + glow), Today oranye hanya saat aktif ---------- */
+@media (max-width: 900px){
+  .bnav button{color:var(--ink3)}
+  .bnav button svg{width:24px;height:24px;transition:color .2s,transform .2s}
+  .bnav button:not(.nav-main){gap:4px}
+  .bnav button:not(.nav-main) svg{box-sizing:content-box;padding:5px 16px;border-radius:999px;transition:background .25s,box-shadow .25s,color .2s}
+  .bnav button.on:not(.nav-main){color:var(--accent);font-weight:800}
+  .bnav button.on:not(.nav-main)::before{content:none}
+  .bnav button.on:not(.nav-main) svg{color:var(--accent);stroke-width:2.3;background:color-mix(in srgb,var(--accent) 16%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--accent) 38%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+  .bnav button.nav-main:not(.on) .nm-c{background:var(--paper);color:var(--accent);box-shadow:0 0 0 6px var(--bg),inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 45%,transparent)}
+  .bnav button.nav-main:not(.on){color:var(--ink3)}
+  .bnav button.nav-main.on .nm-c{box-shadow:0 0 0 6px var(--bg),0 0 26px color-mix(in srgb,var(--accent) 65%,transparent),0 8px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
+  .bnav button.nav-main.on{color:var(--accent);font-weight:800}
+}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -2967,10 +2982,10 @@ const viewRoots = v => v === "home" ? [document.querySelector(".hero")] : v === 
 // ---------- BOTTOM NAV + HALAMAN (HP) ----------
 const bnav = document.getElementById("bnav");
 const VIEWS = ["home", "program", "today", "progress", "more", "moredetail", "races", "archive"];
-let curView = "today", movedPage = null, progTab = "lari";
+let curView = "home", movedPage = null, progTab = "lari";
 const scrollMem = {};
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
-const DEFAULT_VIEW = () => isMobile() ? "today" : "home";
+const DEFAULT_VIEW = () => "home";
 function setNav(k, full){
   if (k === "archive") k = "races";
   bnav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.nav === k || (k === "races" && b.dataset.nav === "more")));
