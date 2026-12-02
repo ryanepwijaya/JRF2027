@@ -2,6 +2,7 @@
 
 - src/plan.py          : data program (sesi, WU/Main/CD, zona, libur, blok, gym)
 - src/template.html    : tampilan
+- src/design.html      : katalog design system → /design.html (lihat DESIGN.md)
 - src/sw.template.js   : service worker (PWA, offline)
 - src/icon.py          : generator ikon (jalankan terpisah kalau ikon diubah)
 - data/actuals.json    : realisasi latihan (Coros/Strava), diperbarui mingguan
@@ -44,6 +45,16 @@ json.loads(ui)
 out = tpl.replace("__DATA__", data.replace("</", "<\\/")).replace("__UI_EN__", ui.replace("</", "<\\/"))
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(out)
 
+# katalog design system (/design.html): CSS + markup menu bawah + motif peta diambil langsung dari template
+import re
+css = tpl[tpl.index("<style>") + 7: tpl.index("</style>")]
+nav = re.search(r'<nav class="bnav".*?</nav>', tpl, re.S).group(0).replace('class="nav-main on"', 'class="nav-main"').replace('data-nav="home"', 'data-nav="home" class="on"', 1)
+bcmap = re.search(r"const BC_MAP = `(.*?)`;", tpl, re.S).group(1)
+dz = open(os.path.join(SRC, "design.html"), encoding="utf-8").read()
+assert "/*__CSS__*/" in dz
+dz = dz.replace("/*__CSS__*/", css).replace("__NAV__", nav).replace("__BCMAP__", bcmap)
+open(os.path.join(ROOT, "design.html"), "w", encoding="utf-8").write(dz)
+
 h = hashlib.sha1()
 for f in [out.encode(), open(os.path.join(ROOT, "manifest.webmanifest"), "rb").read()]:
     h.update(f)
@@ -52,4 +63,4 @@ for name in sorted(os.listdir(os.path.join(ROOT, "icons"))):
 ver = h.hexdigest()[:10]
 sw = open(os.path.join(SRC, "sw.template.js"), encoding="utf-8").read().replace("__VERSION__", ver)
 open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8").write(sw)
-print(f"index.html dibuat ({len(out)/1024:.0f} KB) · sw.js versi {ver}")
+print(f"design.html dibuat · index.html dibuat ({len(out)/1024:.0f} KB) · sw.js versi {ver}")

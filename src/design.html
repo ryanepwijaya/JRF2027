@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design System · Training Block</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+<style>
+/* gaya halaman katalog (bukan bagian app) */
+body.cat{padding:28px 20px 80px!important;max-width:1180px;margin:0 auto}
+.cat h1{font-size:30px;font-weight:800;margin:0 0 4px}
+.cat .lead{color:var(--ink2);margin:0 0 18px;max-width:720px}
+.cat-bar{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.cat-bar button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.cat-bar button.on{background:var(--accent);color:var(--on-brand);border-color:transparent}
+.cat-sec{margin:34px 0 0}
+.cat-sec > h2{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.cat-sec > h2::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.cat-sec > p{color:var(--ink3);font-size:13px;margin:0 0 12px}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{border-radius:14px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.sw i{display:block;height:54px}
+.sw div{padding:8px 10px;font-family:var(--mono);font-size:11px;line-height:1.45;color:var(--ink2)}
+.sw b{display:block;color:var(--ink);font-weight:700}
+.frames{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.frames iframe{width:390px;max-width:100%;border:1px solid var(--line);border-radius:20px;background:var(--bg)}
+.type-row{display:flex;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.type-row code{font-family:var(--mono);font-size:11px;color:var(--ink3);width:220px;flex:none}
+</style>
+</head>
+<body class="cat">
+<h1>Design System · Training Block</h1>
+<p class="lead">Katalog komponen app, memakai CSS yang sama persis dengan app (dibangun oleh <code>build.py</code>). Aturan lengkap ada di <code>DESIGN.md</code>. Kalau ada yang terlihat aneh di sini, perbaiki di komponennya, bukan di halamannya.</p>
+<div class="cat-bar"><button data-t="dark" class="on">Gelap</button><button data-t="light">Terang</button></div>
+
+<section class="cat-sec"><h2>Warna · dasar</h2><p>Berubah per tema.</p><div class="sw-grid" data-tokens="--bg --paper --soft --s3 --ink --ink2 --ink3 --line --line2 --accent --brand-text --on-brand --gold --hero"></div></section>
+<section class="cat-sec"><h2>Warna · bermakna</h2><p>Jenis sesi, status, race. Satu warna = satu makna.</p><div class="sw-grid" data-tokens="--easy --rec --long --qual --race --gym --ok --c-bench --c-tune --c-race-a"></div></section>
+<section class="cat-sec"><h2>Warna · permukaan gelap tetap</h2><p>Card sesi, kartu race Home. Sama di dua tema. Card share memakai nilai yang sama lewat objek <code>TOK</code> di JS.</p><div class="sw-grid" data-tokens="--dk-deep --dk-bg --dk-bg2 --dk-paper --dk-hi --dk-ink --dk-ink2 --dk-ink3 --dk-mute"></div></section>
+
+<section class="cat-sec"><h2>Tipografi</h2>
+  <div class="type-row"><code>--disp 800 · angka hero</code><span style="font-family:var(--disp);font-weight:800;font-size:72px;line-height:.9">56<small style="font-family:var(--font);font-size:16px;color:var(--ink3);margin-left:6px">hari lagi</small></span></div>
+  <div class="type-row"><code>--font 800 · judul kartu</code><span style="font-weight:800;font-size:24px">Steady After-Work Easy</span></div>
+  <div class="type-row"><code>--font 600 · body 15px</code><span style="font-size:15px;color:var(--ink2)">Inti sesi sesuai target. HR maks di inti 156.</span></div>
+  <div class="type-row"><code>.d-lbl · label seksi</code><span class="d-lbl" style="flex:1"><span>Ringkasan</span><span class="go">›</span></span></div>
+  <div class="type-row"><code>--mono 700 · label kecil</code><span style="font-family:var(--mono);font-weight:700;font-size:12px;color:var(--ink3)">WU 1 · MAIN 4,5 · CD 1</span></div>
+</section>
+
+<section class="cat-sec"><h2>Komponen</h2><p>Dirender di frame selebar HP (390px) supaya gaya versi HP ikut tampil.</p><div class="frames" id="frames"></div></section>
+
+<!-- ============ contoh komponen (markup sama dengan yang dihasilkan app) ============ -->
+<template data-name="Chip, badge status, tombol"><div style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip k-easy">Easy</span><span class="chip k-quality">Kualitas</span><span class="chip k-long">Long run</span><span class="chip k-recovery">Recovery</span><span class="chip k-race">Race</span><span class="chip k-gym">Gym</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px" class="k-easy"><span class="sbadge s-done" style="margin:0">✓ Selesai</span><span class="sbadge s-part" style="margin:0">Kurang</span><span class="sbadge s-miss" style="margin:0">Terlewat</span><span class="sbadge s-today" style="margin:0">Hari ini</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="sync-btn" type="button">Sinkronkan sekarang</button><button class="shr-btn" type="button" style="margin:0">↗ Bagikan</button></div>
+  <button class="vbtn" type="button">Buka minggu ini di Program →</button></div></template>
+
+<template data-name="Daftar hari: 4 keadaan + bar progres minggu"><div class="wk-body" style="padding:0">
+  <div class="wprog" style="margin:0 0 12px"><div class="wp-h"><span>Progres minggu</span><b>2 dari 5 sesi</b></div><div class="wp-bar"><i class="s-done k-easy"></i><i class="s-miss k-quality"></i><i class="s-today k-gym"></i><i class="k-gym"></i><i class="k-long"></i></div></div>
+  <div class="days">
+  <div class="day run k-easy st-done"><div class="dn"><span class="dfull">Selasa</span><span class="dshort">Sel</span></div><span class="dd">1 Des</span><span class="kind">Easy<span class="sbadge s-done">✓ Selesai</span></span><div class="ttl">Steady After-Work Easy</div><div class="km">6,5<small> / 6,5 km</small></div><div class="dact">8:30/km · HR 145</div></div>
+  <div class="day run k-quality st-miss"><div class="dn"><span class="dfull">Rabu</span><span class="dshort">Rab</span></div><span class="dd">2 Des</span><span class="kind">Kualitas<span class="sbadge s-miss">Terlewat</span></span><div class="ttl">Progression Run 5 km</div><div class="km">8,5<small> km</small></div></div>
+  <div class="day run k-gym st-today"><div class="dn"><span class="dfull">Kamis</span><span class="dshort">Kam</span></div><span class="dd">3 Des</span><span class="kind">Gym<span class="sbadge s-today">Hari ini</span></span><div class="ttl">Upper Body · Menu B</div><div class="km">21<small> set</small></div></div>
+  <div class="day run k-long st-part"><div class="dn"><span class="dfull">Sabtu</span><span class="dshort">Sab</span></div><span class="dd">5 Des</span><span class="kind">Long run<span class="sbadge s-part">Kurang</span></span><div class="ttl">Steady Long Run</div><div class="km">9,1<small> / 12 km</small></div><div class="dact">7:40/km · HR 148</div></div>
+  <div class="day run k-long"><div class="dn"><span class="dfull">Minggu</span><span class="dshort">Min</span></div><span class="dd">6 Des</span><span class="kind">Long run</span><div class="ttl">Akan datang</div><div class="km">12<small> km</small></div></div>
+  </div></div></template>
+
+<template data-name="Strip minggu (Hari ini)"><div class="d-card"><div class="d-lbl"><span>Minggu ini</span><span>27 km</span></div>
+  <div class="wstrip">
+  <button class="wd"><span class="wn">Sen</span><span class="wb"></span><span class="wv dim">–</span></button>
+  <button class="wd k-easy tap st-done"><span class="wn">Sel</span><span class="wb"></span><span class="wv">6,5</span><span class="wck">✓</span></button>
+  <button class="wd k-quality tap st-miss"><span class="wn">Rab</span><span class="wb"></span><span class="wv">8,5</span></button>
+  <button class="wd k-gym tap today st-done"><span class="wn">Kam</span><span class="wb"></span><span class="wv gym">U</span><span class="wck">✓</span></button>
+  <button class="wd k-gym tap"><span class="wn">Jum</span><span class="wb"></span><span class="wv gym">SC</span></button>
+  <button class="wd k-long tap"><span class="wn">Sab</span><span class="wb"></span><span class="wv">12</span></button>
+  <button class="wd"><span class="wn">Min</span><span class="wb"></span><span class="wv dim">–</span></button></div></div></template>
+
+<template data-name="Card sesi: sudah dijalani (realisasi di atas, rencana dilipat)"><div class="details"><div class="det hero2 k-easy st-done" data-theme="dark">
+  <svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>
+  <div class="htop"><span class="hchip">Easy</span><span class="hwhen">Sel 1 Des</span></div><h3 class="htitle">Steady After-Work Easy</h3>
+  <div class="ahero"><div class="ah-top"><span class="sbadge s-done">✓ Selesai</span><button class="shr-btn">↗ Bagikan</button></div><div class="ah-km">6,5<small>/ 6,5 km</small></div>
+  <div class="ah-grid"><span><b>8:30</b>pace /km</span><span><b>55:15</b>durasi</span><span><b>145</b>HR rata-rata</span></div></div>
+  <details class="hplan"><summary><span>Rencana awal</span><em>6,5 km · HR 135–148</em></summary><div class="hplan-b">…</div></details></div></div></template>
+
+<template data-name="Card sesi: terlewat"><div class="details"><div class="det hero2 k-quality st-miss" data-theme="dark">
+  <div class="htop"><span class="hchip">Kualitas</span><span class="sbadge s-miss">Terlewat</span><span class="hwhen">Rab 2 Des</span></div><h3 class="htitle">Progression Run 5 km</h3>
+  <div class="hmiss">Tidak ada aktivitas tercatat di hari ini.</div>
+  <details class="hplan"><summary><span>Rencana awal</span><em>8,5 km · 6:35 → 5:55 /km</em></summary><div class="hplan-b">…</div></details></div></div></template>
+
+<template data-name="Kartu race bertumpuk (Home)"><div class="d-bibs"><div class="bdeck">
+  <div class="bcard bc2" data-d="2" style="--c:var(--c-tune)"></div>
+  <div class="bcard bc2" data-d="1" style="--c:var(--c-bench)"></div>
+  <div class="bcard bc2" data-d="0" style="--c:var(--c-bench)"><div class="bmap bl">__BCMAP__</div><div class="bmap sh">__BCMAP__</div>
+  <div class="bc-top"><span class="bib-eye">Benchmark</span><span class="bc-n">1 / 6</span></div><div class="bc-name">Time Trial 5K</div>
+  <div class="bib-num">56<small>hari lagi</small></div><div class="bc-bot"><span>5 km · Rab, 27 Jan 2027</span><span class="bc-ph"><i></i>Pra-blok</span></div></div></div></div></template>
+
+<template data-name="Kartu race utama"><div class="d-bibs" style="padding-bottom:0"><div class="bdeck"><div class="bcard bc2" data-d="0" style="--c:var(--c-race-a)"><div class="bmap bl">__BCMAP__</div><div class="bmap sh">__BCMAP__</div>
+  <div class="bc-top"><span class="bib-eye">Race utama</span><span class="bc-n">6 / 6</span></div><div class="bc-name long">Jakarta Running Festival 2027</div>
+  <div class="bib-num">326<small>hari lagi</small></div><div class="bc-bot"><span>42,2 km · Min, 24 Okt 2027</span><span class="bc-ph"><i></i>Minggu 20 / 20</span></div></div></div></div></template>
+
+<template data-name="Ringkasan (Home)"><div class="d-card d-kpi"><div class="d-lbl"><span>Ringkasan</span><span class="go">›</span></div>
+  <button class="ks-wk"><div class="ks-h"><div><div class="k">Minggu ini</div><div class="v">6,5<small>/ 27 km · 24%</small></div></div><div class="ks-gc"><b>1<small>/2</small></b><span>gym</span></div></div>
+  <div class="ks-seg"><div class="ks-s k-easy s-done" style="flex:6.5"><i></i><span>Sel</span></div><div class="ks-s k-quality s-today" style="flex:8.5"><i></i><span>Rab</span></div><div class="ks-s ks-g k-gym s-done"><i></i><span>Kam</span></div><div class="ks-s ks-g k-gym"><i></i><span>Jum</span></div><div class="ks-s k-long" style="flex:12"><i></i><span>Sab</span></div></div></button>
+  <div class="ks-mini"><button class="km-i"><div class="k">Kepatuhan</div><div class="v">100<small>%</small></div><div class="s">4 minggu</div></button><button class="km-i"><div class="k">Total</div><div class="v">7<small>km</small></div><div class="s">dari 1.792 km</div></button><button class="km-i"><div class="k">Berat</div><div class="v">71,2<small>kg</small></div><div class="s">sisa 8,2 kg</div></button></div></div></template>
+
+<template data-name="Perjalanan program"><div class="d-card d-journey"><div class="d-lbl"><span>Perjalanan program</span><span>Pra-blok · 1% <span class="go">›</span></span></div>
+  <div class="jbar"><div class="jseg" style="flex:4;--c:#14b8a6"><span class="jf" style="width:20%"></span></div><div class="jseg" style="flex:11;--c:#0ea5e9"><span class="jf" style="width:0"></span></div><div class="jseg" style="flex:12;--c:#22c55e"><span class="jf" style="width:0"></span></div><div class="jseg" style="flex:7;--c:#ec4899"><span class="jf" style="width:0"></span></div><div class="jseg" style="flex:6;--c:#6366f1"><span class="jf" style="width:0"></span></div><div class="jseg" style="flex:4;--c:#e11d48"><span class="jf" style="width:0"></span></div><div class="jseg" style="flex:3;--c:#ca8a04"><span class="jf" style="width:0"></span></div>
+  <span class="jev j-bm" style="left:17.8%"></span><span class="jev j-bm" style="left:43.3%"></span><span class="jev j-race" style="left:59.4%"></span><span class="jev j-bm" style="left:84.7%"></span><span class="jev j-bm" style="left:93.2%"></span><span class="jev j-main" style="left:99.6%"></span><span class="jmark" style="left:1.2%"></span></div>
+  <div class="jcap"><span><i class="jl-you"></i>Posisi kamu<i class="jl-bm"></i>Benchmark<i class="jl-race"></i>Race</span><span>Minggu 1 dari 47</span></div></div></template>
+
+<template data-name="Menu bawah (aktif: Dashboard)"><div style="height:120px;position:relative">__NAV__</div></template>
+
+<script>
+const CSS = document.querySelector("style").textContent;
+const FONTS = document.querySelector('link[rel="stylesheet"]').outerHTML;
+function swatches(){
+  const cs = getComputedStyle(document.documentElement);
+  document.querySelectorAll("[data-tokens]").forEach(g => {
+    g.innerHTML = g.dataset.tokens.split(" ").map(t => { const v = cs.getPropertyValue(t).trim();
+      return `<div class="sw"><i style="background:var(${t})"></i><div><b>${t}</b>${v}</div></div>`; }).join("");
+  });
+}
+function frames(){
+  const theme = document.documentElement.dataset.theme, host = document.getElementById("frames");
+  host.innerHTML = "";
+  document.querySelectorAll("template[data-name]").forEach(t => {
+    const wrap = document.createElement("div");
+    wrap.innerHTML = `<div style="font:700 12px var(--mono);color:var(--ink3);margin:0 0 6px">${t.dataset.name}</div>`;
+    const f = document.createElement("iframe"); f.setAttribute("loading", "lazy"); f.title = t.dataset.name;
+    f.srcdoc = `<!doctype html><html lang="id" data-theme="${theme}"><head><meta name="viewport" content="width=device-width">${FONTS}<style>${CSS}</style>
+      <style>body{padding:16px!important;min-height:0!important}.bnav{position:absolute!important;bottom:0;left:0;right:0}</style></head><body data-view="home">${t.innerHTML}</body></html>`;
+    f.onload = () => { const h = () => { const d = f.contentDocument; if (d && d.body) f.style.height = (d.body.scrollHeight + 4) + "px"; }; h(); setTimeout(h, 400); setTimeout(h, 1200); };
+    wrap.appendChild(f); host.appendChild(wrap);
+  });
+}
+document.querySelectorAll(".cat-bar button").forEach(b => b.addEventListener("click", () => {
+  document.documentElement.dataset.theme = b.dataset.t;
+  document.querySelectorAll(".cat-bar button").forEach(x => x.classList.toggle("on", x === b));
+  swatches(); frames();
+}));
+swatches(); frames();
+</script>
+</body>
+</html>

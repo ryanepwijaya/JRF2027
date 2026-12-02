@@ -19,6 +19,9 @@ Target finish ≤ 4:30 (COT 5 jam, cadangan 30 menit untuk sholat, WS & darurat)
 | `src/plan.py` | Semua data program: sesi, WU/Main/CD, zona, libur, blok |
 | `src/template.html` | Tampilan (HTML/CSS/JS) |
 | `build.py` | Gabungkan data + tampilan → `index.html` |
+| `DESIGN.md` | **Design system**: token, tipografi, komponen, larangan. Wajib dibaca sebelum mengubah tampilan |
+| `src/design.html` | Katalog komponen → `/design.html` (dibangun `build.py` dari CSS app) |
+| `CLAUDE.md` | Instruksi untuk sesi Claude berikutnya |
 
 ## Ubah program
 
