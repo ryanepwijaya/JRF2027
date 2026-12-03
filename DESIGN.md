@@ -122,12 +122,25 @@ Angka diikuti satuan kecil: `56<small>hari lagi</small>`, `6,5<small> km</small>
 | Kartu race (Home) | `.bcard.bc2` + `.bmap` | gradasi `--c`, potongan peta (2 lapis: blur + tajam, memudar ke kiri), judul ≤ 2 baris (`.long` untuk nama > 26 karakter), angka hari, baris bawah jarak · tanggal · posisi program, penanda `1 / 6`; tumpukan `data-d` 1/2 bertingkat |
 | Ringkasan (Home) | `.ks-*`, `.km-i` | satu baris per hari: lari = bar (lebar ∝ km), gym = titik yang menyala saat selesai; tanpa label Run/Gym; 3 angka kecil dipisah garis |
 | Perjalanan program | `.jbar`, `.jseg`, `.jev` | segmen per tahap; benchmark = garis tipis; race = bendera bertiang (`--race`), race utama = bendera `--accent` di ujung |
+| Progres · kepala | `.pr-head` + `.sync-chip` | judul + "Sejak 1 Des 2026"; sinkron = chip kecil (ikon + tanggal data terakhir, berputar saat menunggu), **bukan** kartu besar |
+| Progres · kartu utama | `.pr-hero`, `.pr-big`, `.pr-mini`, `.pr-side`, `.pr-delta.good/.bad` | satu angka besar (`--disp` 56px) + maks. 3 angka kecil dipisah garis; angka sisi kanan rata kanan |
+| Progres · kalender sesi | `.pr-cal > .pr-row`, `.pc.k-* .s-done/.s-part/.s-miss/.s-today`, `.pc.rest` | satu baris per minggu sejak awal program (8 terakhir, sisanya di `<details>`), kotak per hari memakai warna status yang sama dengan strip minggu; km aktual/rencana di kanan; tap kotak = buka sesi |
+| Progres · grafik | `svg.pr-chart` (`.pa` area rencana, `.pl` garis rencana putus-putus, `.al/.ad` aktual, `.now` minggu ini, `.tg` garis target, `.wl/.wd` berat) | ukuran viewBox beda HP/desktop (`DESK()`), tanpa legenda; penanda race di sumbu x memakai `--c-bench/--c-tune/--c-race-a` |
 | Chip | `.chip`, `.hchip` | pill dengan `--kbg`/`--kc` |
 | Tombol utama | `.sync-btn`, `.shr-btn` | `--accent` + `--on-brand` |
 | Tombol sekunder | `.vbtn` | `--s3` + `--ink` |
 | Menu bawah (HP) | `.bnav` | item aktif: pill oranye transparan + glow di belakang ikon, label oranye tebal; tombol tengah (Hari ini) oranye penuh **hanya saat aktif**, selain itu bulatan gelap bertepi oranye; tinggi diukur JS → `--bnav-h` (sheet, toast, padding halaman mengikuti) |
 | Sheet | `.sheet-back > .sheet` | berhenti di atas menu bawah; tap menu menutup sheet |
 | Card share (Story) | canvas `SH_TPL` | 1080×1920, zona aman atas 300 / bawah 1580, latar `shBg` (glow warna sesi + grid titik + peta), satu card = satu ide; gym ungu |
+
+### 6.1 Halaman Progres
+
+Progres menjawab **tiga pertanyaan**, satu tab masing-masing: **Konsisten** (sesi dijalankan, kalender, eksekusi sesi) · **Kebugaran** (long run rencana vs aktual, efisiensi aerobik, benchmark & race) · **Tubuh** (berat menuju target, komposisi tubuh).
+- Periode semua angka = **sejak awal program**. Angka mingguan tempatnya di Dashboard, jangan diulang di sini.
+- Persentase baru muncul kalau sudah ≥ 3 sesi; sebelum itu cukup `x / y`.
+- Bagian tanpa data **disembunyikan**, bukan diisi placeholder atau penjelasan.
+- Komposisi tubuh: 4 metrik utama (lemak %, massa lemak, otot rangka, visceral), sisanya di `Metrik lain`; selisih vs scan pertama berwarna `good/bad`.
+- Benchmark & race: hasil yang sudah ada + **satu** berikutnya (jadwal lengkap ada di Overview).
 
 ## 7. Larangan (ringkas)
 

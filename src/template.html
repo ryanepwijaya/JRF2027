@@ -483,25 +483,25 @@ body[data-view="program"] .toolbar{margin-top:0}
 .pg-card .v small{font-family:var(--font);font-size:12px;color:var(--ink2);font-weight:600}
 .pg-card .s{font-size:11px;color:var(--ink2);margin-top:2px}
 .pg-bar{height:6px;border-radius:99px;background:var(--line2);margin-top:8px;overflow:hidden}
-.pg-bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}.pg-empty{background:var(--paper);border-radius:16px;padding:18px;text-align:center}
-.pg-empty .big{font-size:34px}
-.pg-empty h4{margin:6px 0 0;font-size:16px;font-weight:800}
-.pg-empty p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
-.bw{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
-.bw .now{font-family:var(--mono);font-size:30px;font-weight:700;line-height:1}
-.bw .now small{font-family:var(--font);font-size:13px;color:var(--ink2)}
-.bw .meta{font-size:12px;color:var(--ink2);margin-top:4px}
-.bw svg{width:100%;height:70px;display:block}
-.bw-comp{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.bw-comp span{font-size:12px;font-weight:700;background:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
-.pw-row{display:grid;grid-template-columns:52px 1fr 70px;align-items:center;gap:8px;width:100%;border:0;background:none;padding:5px 2px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;border-radius:8px}
-.pw-row:active{background:var(--soft)}
-.pw-row .hl{font-family:var(--mono);font-size:12px;font-weight:700}
-.pw-row .ht{position:relative;height:16px;border-radius:6px;background:var(--line2);overflow:hidden}
-.pw-row .plan{position:absolute;left:0;top:0;bottom:0;border-radius:6px;opacity:.28}
-.pw-row .act{position:absolute;left:0;top:3px;bottom:3px;border-radius:4px}
-.pw-row .hk{font-family:var(--mono);font-size:12px;font-weight:700;text-align:right;white-space:nowrap}
-.pw-row .hk small{color:var(--ink3);font-weight:600}
+.pg-bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .st{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}.st.part{background:var(--st-part-bg);color:var(--st-part)}.st.miss{background:var(--st-miss-bg);color:var(--st-miss)}.st.extra{background:var(--st-extra-bg);color:var(--st-extra)}.st.hot{background:var(--st-hot-bg);color:var(--st-hot)}.st.wait{background:var(--soft);color:var(--ink3)}
 .real{border-top:1px solid var(--line2);padding:12px 16px;background:var(--real-bg)}
 .real .rl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--st-ok);display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -532,7 +532,7 @@ body[data-view="program"] .toolbar{margin-top:0}
 [data-theme="dark"] .day.holiday{background:repeating-linear-gradient(135deg,rgba(251,191,36,.07),rgba(251,191,36,.07) 8px,rgba(251,191,36,.12) 8px,rgba(251,191,36,.12) 16px);border-color:rgba(251,191,36,.25)}[data-theme="dark"] .mode.HR{background:rgba(244,114,182,.14)}[data-theme="dark"] .mode.Pace{background:rgba(96,165,250,.14)}[data-theme="dark"] .mode.Feel{background:rgba(250,204,21,.12)}[data-theme="dark"] .st.ok{background:rgba(74,222,128,.12)}
 [data-theme="dark"] .toolbar{background:rgba(15,17,21,.9)}
 [data-theme="dark"] .bnav{background:rgba(24,27,33,.92)}
-[data-theme="dark"] .picker,[data-theme="dark"] .pg-empty{border-color:var(--line)}
+[data-theme="dark"] .picker{border-color:var(--line)}
 [data-theme="dark"] .det-h .x{background:rgba(255,255,255,.08);color:var(--ink2)}
 [data-theme="dark"] .hrow .hm{background:rgba(24,27,33,.9);color:var(--ink)}
 [data-theme="dark"] .week.jakim{border-color:rgba(244,114,182,.45)}
@@ -611,11 +611,11 @@ body[data-view="program"] .toolbar{margin-top:0}
 @media print{.toolbar,.pills{display:none} body{background:var(--paper)}}
 
 /* ===== Sinkronkan + PIN ===== */
-.sync{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}.sync-btn{appearance:none;border:0;background:var(--accent);font:inherit;font-weight:800;font-size:14px;padding:10px 14px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.sync-btn{appearance:none;border:0;background:var(--accent);font:inherit;font-weight:800;font-size:14px;padding:10px 14px;border-radius:12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .sync-btn:active{transform:scale(.97)}
 .sync-btn svg{width:16px;height:16px}
-.sync-st{flex:1;min-width:160px;font-size:12.5px;color:var(--ink2);line-height:1.4}
-.sync-st a{color:var(--accent);font-weight:700;text-decoration:none}
+
+
 .pin-ov{position:fixed;inset:0;z-index:300;background:rgba(10,12,16,.55);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
 @media (min-width:600px){.pin-ov{align-items:center}}
 .pin-box{width:100%;max-width:360px;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:shup .2s ease;text-align:center}
@@ -641,7 +641,7 @@ body[data-view="program"] .toolbar{margin-top:0}
 .ef-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ef-big{font-family:var(--mono);font-weight:800;font-size:22px}
 .ef-big small{font-family:var(--font);font-size:12px;font-weight:600;color:var(--ink2)}
-.ef-delta{font-size:12.5px;font-weight:700;color:var(--ink2)}
+
 .ef svg{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}
 .ef .gl{stroke:var(--line);stroke-width:1}
 .ef .tk{fill:var(--ink3);font-size:9px;font-family:var(--mono)}
@@ -650,7 +650,7 @@ body[data-view="program"] .toolbar{margin-top:0}
 .ef .pt.on{r:6}
 .ef .hit{fill:transparent;cursor:pointer}
 .ef-read{font-size:12px;color:var(--ink2);min-height:18px;margin-top:6px}
-.ef-note{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.45}
+
 
 /* ===== Fase nutrisi ===== */
 .chip.fuel{--kc:var(--ink2);--kbg:transparent;--kb:var(--line)}
@@ -716,16 +716,16 @@ body[data-view="program"] .toolbar{margin-top:0}
 /* ===== Progres: tab ===== */
 .ptabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px;margin:4px 0 12px;position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:5}
 .ptabs button{flex:1;border:0;background:none;font:inherit;font-size:13px;font-weight:800;color:var(--ink2);padding:8px 4px;border-radius:9px;cursor:pointer}.ptabs button.on{background:var(--accent);box-shadow:0 2px 8px rgba(255,90,31,.35)}
-.gym-row{display:grid;grid-template-columns:44px 1fr 64px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line2)}
-.gym-row:first-child{border-top:0}.gym-row .gc{font-family:var(--mono);font-weight:800}
-.gym-row .gn{font-size:13px;font-weight:700}
-.gym-row .gk{font-family:var(--mono);font-size:13px;font-weight:700;text-align:right}
-.gym-row .gk small{font-family:var(--font);color:var(--ink3);font-weight:600}
-.gym-row .pg-bar{margin-top:5px}
-.gwk{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:4px}
-.gwk div{text-align:center;font-size:10px;color:var(--ink3);font-family:var(--mono)}
-.gwk i{display:block;height:22px;border-radius:6px;background:var(--line2);margin-bottom:3px}
-.gwk i.f1{background:rgba(139,92,246,.35)}.gwk i.f2{background:rgba(139,92,246,.65)}.gwk i.f3{background:var(--gym-fill)}
+
+
+
+
+
+
+
+
+
+
 
 /* ===== Kontrol di bawah + swipe ===== */
 @keyframes slideL{from{opacity:.2;transform:translateX(36px)}to{opacity:1;transform:none}}
@@ -818,8 +818,8 @@ footer #footTxt{line-height:1.7}
 
   /* masuk halaman: kartu muncul bergiliran */
   .anim-in .dash > *, .anim-in .kpi, .anim-in .pg-card, .anim-in .vsec, .anim-in > .vcard, .anim-in .week, .anim-in .more-item,
-  .anim-in .rrow, .anim-in .cm, .anim-in .wd, .anim-in .bm-row, .anim-in .gym-row, .anim-in .blk, .anim-in .rule, .anim-in .ms,
-  .anim-in .pick-card, .anim-in .bhead, .anim-in .day, .anim-in .sync, .anim-in .ptabs:not(.pt-bottom), .anim-in .wx-w, .anim-in .hol, .anim-in table.zones tbody tr{
+  .anim-in .rrow, .anim-in .cm, .anim-in .wd, .anim-in .bm-row, .anim-in .blk, .anim-in .rule, .anim-in .ms,
+  .anim-in .pick-card, .anim-in .bhead, .anim-in .day, .anim-in .ptabs:not(.pt-bottom), .anim-in .wx-w, .anim-in .hol, .anim-in table.zones tbody tr{
     animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
   .anim-in .vhead{animation:fadeIn .4s ease both}
   .anim-in .dash > :nth-child(2){animation-delay:.06s} .anim-in .dash > :nth-child(3){animation-delay:.12s}
@@ -832,13 +832,13 @@ footer #footTxt{line-height:1.7}
   .anim-in .day:nth-child(2){animation-delay:.04s}.anim-in .day:nth-child(3){animation-delay:.08s}.anim-in .day:nth-child(4){animation-delay:.12s}.anim-in .day:nth-child(5){animation-delay:.16s}.anim-in .day:nth-child(6){animation-delay:.2s}.anim-in .day:nth-child(7){animation-delay:.24s}.anim-in .day:nth-child(8){animation-delay:.28s}
 
   /* bar & grafik tumbuh */
-  .anim-in .pg-bar i, .anim-in .wk-bar i, .anim-in .pw-row .act, .anim-in .pw-row .plan, .anim-in .hb{animation:barGrow 1s cubic-bezier(.2,.8,.2,1) .25s both}
+  .anim-in .pg-bar i, .anim-in .wk-bar i, .anim-in .hb{animation:barGrow 1s cubic-bezier(.2,.8,.2,1) .25s both}
   .anim-in .jseg{transform-origin:left;animation:growX .7s cubic-bezier(.2,.8,.2,1) both}
   .anim-in .jseg:nth-child(2){animation-delay:.08s}.anim-in .jseg:nth-child(3){animation-delay:.16s}.anim-in .jseg:nth-child(4){animation-delay:.24s}.anim-in .jseg:nth-child(5){animation-delay:.32s}.anim-in .jseg:nth-child(6){animation-delay:.4s}.anim-in .jseg:nth-child(7){animation-delay:.48s}
   .anim-in .ef .ln{stroke-dasharray:1200;animation:draw 1.4s ease-out .2s both}
   .anim-in .ef .pt{animation:pop .4s ease-out both;animation-delay:1s}
   .anim-in #chart rect{transform-box:fill-box;transform-origin:bottom;animation:growY .7s cubic-bezier(.2,.8,.2,1) both}
-  .bw svg polyline{stroke-dasharray:1200;animation:draw 1.4s ease-out both}
+  
 
   /* elemen hidup */
   .jmark{animation:pulseRing 2s ease-out infinite}
@@ -857,12 +857,12 @@ footer #footTxt{line-height:1.7}
   .ptabs button.on{animation:pop .3s ease-out}
 }
 /* sentuhan & hover */
-.d-card,.kpi,.rrow,.day.run,.more-item,.blk,.pick-card,.wd.tap,.vbtn,.sync-btn,.tab,.pw-row,.t-back{transition:transform .18s ease,box-shadow .2s ease,background .2s ease}
-.kpi:active,.rrow:active,.day.run:active,.more-item:active,.d-card:active,.pick-card:active,.wd.tap:active,.vbtn:active,.tab:active,.pw-row:active{transform:scale(.975)}
+.d-card,.kpi,.rrow,.day.run,.more-item,.blk,.pick-card,.wd.tap,.vbtn,.sync-btn,.tab,.t-back{transition:transform .18s ease,box-shadow .2s ease,background .2s ease}
+.kpi:active,.rrow:active,.day.run:active,.more-item:active,.d-card:active,.pick-card:active,.wd.tap:active,.vbtn:active,.tab:active{transform:scale(.975)}
 @media (hover: hover){
   .d-card:hover,.day.run:hover,.more-item:hover,.blk:hover,.pick-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,22,28,.12)}
   [data-theme="dark"] .d-card:hover,[data-theme="dark"] .day.run:hover,[data-theme="dark"] .more-item:hover,[data-theme="dark"] .blk:hover,[data-theme="dark"] .pick-card:hover{box-shadow:0 10px 28px rgba(0,0,0,.45)}
-  .kpi:hover,.rrow:hover,.pw-row:hover{background:var(--line2)}
+  .kpi:hover,.rrow:hover{background:var(--line2)}
   .d-card .kpi:hover{transform:translateY(-2px)}
 }
 .rrow{border-radius:10px}
@@ -959,9 +959,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
     radial-gradient(520px 360px at -6% 22%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%)}
 .hero,[data-theme="dark"] .hero{background:transparent;border:0}
 .hero::before{display:none}/* ---------- angka ---------- */
-.wk-km .n, .rcnt, .kpi .v, .pg-card .v, .bw .now, .cm .cv, .ef-big, .det-h .tot, .day .km, .wd .wv, .d-big, .blk-head .bk, .wk-sum .r, .hkm, .bib-num, .hrow .hk, .pw-row .hk, .wx-w .tp, .gym-row .gk, .wk-id, .rdate b{
+.wk-km .n, .rcnt, .kpi .v, .pg-card .v, .cm .cv, .ef-big, .det-h .tot, .day .km, .wd .wv, .d-big, .blk-head .bk, .wk-sum .r, .hkm, .bib-num, .hrow .hk, .wx-w .tp, .wk-id, .rdate b{
   font-family:var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.wk-km .n small,.rcnt small,.kpi .v small,.pg-card .v small,.bw .now small,.cm .cv small,.ef-big small,.det-h .tot small,.day .km small,.blk-head .bk small,.hkm small,.bib-num small{font-family:var(--font);letter-spacing:0}
+.wk-km .n small,.rcnt small,.kpi .v small,.pg-card .v small,.cm .cv small,.ef-big small,.det-h .tot small,.day .km small,.blk-head .bk small,.hkm small,.bib-num small{font-family:var(--font);letter-spacing:0}
 
 /* ---------- top nav (desktop) ---------- */
 @media (min-width:901px){
@@ -987,7 +987,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .install-btn{border-color:var(--brand-text);color:var(--brand-text);min-height:36px}
 
 /* ---------- kartu umum ---------- */
-.d-card,.vcard,.sync,.pg-card,.more-item,.panel,.picker,.blk-head{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow)}
+.d-card,.vcard,.pg-card,.more-item,.panel,.picker,.blk-head{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--shadow)}
 .d-card{padding:18px 20px}
 .d-card:hover{border-color:var(--line)}
 .d-lbl{font-size:12px;letter-spacing:.1em;color:var(--ink2);margin-bottom:2px}
@@ -1308,9 +1308,9 @@ html[data-theme] .chip.now{--kc:var(--on-brand);--kbg:var(--accent);--kb:var(--a
 }
 
 /* ---------- Progres ---------- */
-.sync{padding:14px 16px;gap:12px}
+
 .sync-btn{background:var(--accent);color:var(--on-brand);box-shadow:var(--shadow-brand);min-height:44px;padding:0 16px}
-.sync-st a{color:var(--brand-text)}
+
 .ptabs{background:var(--s3);border:0;border-radius:14px;padding:4px;gap:4px}
 .ptabs button{min-height:38px;color:var(--ink2);border-radius:10px}
 .ptabs button.on{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);animation:none}
@@ -1320,8 +1320,8 @@ html[data-theme] .chip.now{--kc:var(--on-brand);--kbg:var(--accent);--kb:var(--a
 .pg-card,.pg-grid .pg-card:nth-child(n){background:var(--paper);border-radius:16px;padding:14px 16px}
 .pg-card .v{font-size:34px;font-weight:800;line-height:1}
 .pg-bar i{background:var(--accent)}
-.pg-empty{border:1.5px dashed var(--line);background:color-mix(in srgb,var(--paper) 70%,transparent);border-radius:var(--rad)}
-.bw .now{font-size:48px;font-weight:800}
+
+
 .cm,.cm:nth-child(n){background:var(--soft);border-radius:12px;padding:10px 12px}
 .cm .cv{font-size:24px;font-weight:800}
 .cm .cd.good{color:var(--ok)} .cm .cd.bad{color:var(--race)}
@@ -1330,8 +1330,8 @@ html[data-theme] .chip.now{--kc:var(--on-brand);--kbg:var(--accent);--kb:var(--a
 .ef .pt{fill:var(--easy)}
 .ctag{color:var(--brand-text);border-color:var(--brand-text)}
 .st.ok,[data-theme="dark"] .st.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
-.gym-row .gc,[data-theme="dark"] .gym-row .gc{color:var(--gym)}
-.gym-row .pg-bar i{background:var(--gym)}
+
+
 .pin-box{border-radius:26px 26px 0 0}
 @media (min-width:600px){.pin-box{border-radius:26px}}
 .pin-dots i.on{background:var(--accent);border-color:var(--accent)}
@@ -1366,7 +1366,7 @@ html[data-theme] .chip.now{--kc:var(--on-brand);--kbg:var(--accent);--kb:var(--a
 .ms{background:var(--paper);border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:14px}
 .ms.main{box-shadow:inset 0 0 0 2px var(--accent)}
 .ms.jk{box-shadow:inset 0 0 0 1.5px var(--race)}
-.hrow .ht,.pw-row .ht{background:var(--s3)}
+.hrow .ht{background:var(--s3)}
 .hrow.cur .hl{color:var(--brand-text)} .hrow.cur .ht{box-shadow:0 0 0 2px var(--accent)}
 
 /* ---------- modal, toast, footer ---------- */
@@ -1409,21 +1409,21 @@ html[data-theme] body .vbtn.vbtn{background:var(--s3);color:var(--ink)}
 .ptabs{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:20;margin:4px 0 12px;background:color-mix(in srgb,var(--s3) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
 @media (min-width:901px){ .ptabs{top:78px} }
 body[data-view="progress"] #v-progress{padding-bottom:24px}
-.sync.sync-big{display:grid;grid-template-columns:1fr;gap:14px;padding:18px;margin:0 0 14px;position:relative;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
-.sync.sync-big::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
-.sync-top{display:flex;align-items:center;gap:14px}
-.sync-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--brand-text)}
-.sync-ic svg{width:24px;height:24px}
-.sync-t{font-size:17px;font-weight:800;line-height:1.2}
-.sync-d{font-size:13px;color:var(--ink2);margin-top:2px}
-.sync-d b{color:var(--ink)}
-.sync.sync-big .sync-btn{width:100%;justify-content:center;min-height:56px;font-size:16px;border-radius:16px;gap:10px}
-.sync.sync-big .sync-btn svg{width:20px;height:20px}
-.sync.sync-big .sync-st{min-width:0;font-size:12.5px;color:var(--ink3);text-align:center}
+
+
+
+
+
+
+
+
+
+
+
 @media (min-width:901px){
-  .sync.sync-big{grid-template-columns:1fr auto;align-items:center}
-  .sync.sync-big .sync-btn{width:auto;padding:0 28px}
-  .sync.sync-big .sync-st{grid-column:1 / -1;text-align:left}
+  
+  
+  
 }
 .hgym{margin-top:18px}
 .hgym li{grid-template-columns:30px 1fr auto;align-items:center;padding:11px 0}
@@ -1653,6 +1653,79 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
   .bnav button.nav-main:not(.on){color:var(--ink3)}
   .bnav button.nav-main.on .nm-c{box-shadow:0 0 0 6px var(--bg),0 0 26px color-mix(in srgb,var(--accent) 65%,transparent),0 8px 22px color-mix(in srgb,var(--accent) 45%,transparent)}
   .bnav button.nav-main.on{color:var(--accent);font-weight:800}
+}
+/* ---------- PROGRES · tiga pertanyaan (lihat DESIGN.md · Progres) ---------- */
+.pr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.pr-head .ph-sub{margin-bottom:0}
+.panel .pr-head{margin-bottom:12px}
+.sync-chip{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:38px;padding:0 14px 0 11px;margin-bottom:2px;border:1px solid var(--line);border-radius:999px;background:var(--paper);box-shadow:var(--shadow);color:var(--ink2);font:inherit;font-family:var(--mono);font-size:12px;font-weight:700;cursor:pointer}
+.sync-chip svg{width:16px;height:16px;color:var(--brand-text)}
+.sync-chip:active{transform:scale(.96)}
+.sync-chip.wait,.sync-chip.busy{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--brand-text)}
+@media (prefers-reduced-motion: no-preference){ .sync-chip.wait svg,.sync-chip.busy svg{animation:spin 1.4s linear infinite} }
+.pr-hero{padding:18px;position:relative;overflow:hidden}
+.pr-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.pr-h .k,.pr-mini .k,.pr-side .k,.ef > .k{font-size:12px;font-weight:700;color:var(--ink3)}
+.pr-big{font-family:var(--disp);font-size:56px;font-weight:800;line-height:.9;margin-top:4px;color:var(--ink)}
+.pr-big small{font-family:var(--font);font-size:15px;font-weight:700;color:var(--ink3);margin-left:6px}
+.pr-pc{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink2);padding-bottom:4px}
+.pr-side{text-align:right;display:grid;gap:3px;justify-items:end;padding-bottom:4px}
+.pr-side b{font-family:var(--disp);font-size:28px;font-weight:800;line-height:.95;color:var(--ink)}
+.pr-side b small{font-family:var(--font);font-size:12px;color:var(--ink3);font-weight:700}
+.pr-side .k b{font:inherit;font-weight:800;color:var(--ink)}
+.pr-delta{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink2)}
+.pr-delta.good{color:var(--ok)} .pr-delta.bad{color:var(--race)}
+.pr-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.pr-mini > div + div{border-left:1px solid var(--line);padding-left:12px}
+.pr-mini b{display:block;font-family:var(--disp);font-size:26px;font-weight:800;line-height:1;margin-top:3px;color:var(--ink)}
+.pr-mini b small{font-family:var(--font);font-size:12px;color:var(--ink3);font-weight:700;margin-left:3px}
+.pr-cal{display:grid;gap:5px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.pr-row{display:grid;grid-template-columns:42px repeat(7,minmax(0,1fr)) 44px;gap:4px;align-items:center}
+.pr-hd span{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);text-align:center}
+.pr-hd span:last-child{text-align:right}
+.pr-wl{border:0;background:none;padding:0;font:inherit;font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink2);text-align:left;white-space:nowrap;cursor:pointer}
+.pc{display:grid;place-items:center;min-width:0;height:34px;padding:0;border:0;border-radius:9px;font:inherit;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink3);background:color-mix(in srgb,var(--ink3) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kc) 28%,transparent);cursor:pointer}
+.pc.rest{background:none;box-shadow:none;cursor:default}
+.pc.rest::after{content:"";width:4px;height:4px;border-radius:50%;background:color-mix(in srgb,var(--ink3) 28%,transparent)}
+.pc.s-done,.pc.s-part{--sc:var(--kc);color:var(--ink);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--sc) 42%,transparent),transparent 75%),color-mix(in srgb,var(--sc) 18%,var(--soft));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 55%,transparent)}
+.pc.s-part{--sc:var(--gold)}
+.pc.s-miss{color:var(--ink3);opacity:.7;text-decoration:line-through;background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--ink3) 14%,transparent) 5px 6px),color-mix(in srgb,var(--bg) 55%,var(--soft));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink3) 22%,transparent)}
+.pc.s-today{color:var(--ink);box-shadow:inset 0 0 0 2px var(--accent)}
+.pr-wk{font-family:var(--mono);font-size:11px;font-weight:700;text-align:right;white-space:nowrap;color:var(--ink)}
+.pr-wk small{color:var(--ink3);font-weight:600}
+.pr-more summary{list-style:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink3);padding:6px 0}
+.pr-more summary::-webkit-details-marker{display:none}
+.pr-more summary::after{content:" ▾"}
+.pr-more[open] summary::after{content:" ▴"}
+.pr-old[open]{display:grid;gap:5px}
+.pr-more .cgrid{margin-top:4px}
+.pr-hn{font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink3);font-size:12px;margin-left:4px}
+.pr-vs{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink3)}
+.pr-chart{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.pr-chart .gl{stroke:var(--line);stroke-width:1}
+.pr-chart .tk{fill:var(--ink3);font-size:8.5px;font-family:var(--mono);font-weight:600}
+.pr-chart .pa{fill:color-mix(in srgb,var(--long) 13%,transparent)}
+.pr-chart .pl{fill:none;stroke:color-mix(in srgb,var(--long) 50%,transparent);stroke-width:1.3;stroke-dasharray:3 3}
+.pr-chart .al{fill:none;stroke:var(--long);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.pr-chart .ad{fill:var(--long);stroke:var(--paper);stroke-width:2}
+.pr-chart .now{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:2 3}
+.pr-chart .tg{stroke:var(--ok);stroke-width:1.2;stroke-dasharray:4 4}
+.pr-chart .wl{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.pr-chart .wd{fill:var(--accent);stroke:var(--paper);stroke-width:2}
+.pr-goal{margin-top:14px}
+.pr-goal .pg-bar i{background:var(--ok)}
+.pr-gl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink3)}
+.pr-empty{text-align:center;font-size:14px;font-weight:600;color:var(--ink2);padding:22px}
+.pr-gap{margin-top:4px}
+.bm-list .br{max-width:128px}
+.ef .ef-head{margin-top:4px}
+@media (min-width:901px){
+  .pr-row{grid-template-columns:58px repeat(7,minmax(0,1fr)) 58px;gap:6px}
+  .pc{height:40px;font-size:12px;border-radius:10px}
+  .pr-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+  .pr-cols > .vsec,.pr-cols.pr-gap{margin-top:0}
+  .pr-cols.pr-gap{margin-top:16px}
+  .pr-body .cgrid{grid-template-columns:repeat(4,1fr)}
 }
 /* V2-END */
 
@@ -2478,7 +2551,7 @@ function animIn(...roots){
 function countUp(root){
   if (RM.matches) return;
   const loc = LANG === "en" ? "en-US" : "id-ID";
-  root.querySelectorAll(".rcnt, .bib-num, .hkm, .kpi .v, .pg-card .v, .cm .cv, .bw .now, .ef-big, .wk-km b, .bkm").forEach(el => {
+  root.querySelectorAll(".rcnt, .bib-num, .hkm, .kpi .v, .pg-card .v, .cm .cv, .pr-big, .pr-mini b, .ef-big, .wk-km b, .bkm").forEach(el => {
     const tn = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
     if (!tn || el._cu) return;
     const raw = tn.textContent.trim(); if (!/^[\d.,]+$/.test(raw)) return;
@@ -2505,7 +2578,7 @@ const viewRoots = v => v === "home" ? [document.querySelector(".hero")] : v === 
 // ---------- BOTTOM NAV + HALAMAN (HP) ----------
 const bnav = document.getElementById("bnav");
 const VIEWS = ["home", "program", "today", "progress", "more", "moredetail", "races", "archive"];
-let curView = "home", movedPage = null, progTab = "lari";
+let curView = "home", movedPage = null, progTab = "konsisten";
 const scrollMem = {};
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2600); }
 const DEFAULT_VIEW = () => "home";
@@ -3310,54 +3383,59 @@ function extraActHTML(iso, plannedType){
   runs.forEach(a => { const pace = a.km ? a.dur / a.km : null; h += `<div class="xt">${L("Lari", "Run")}</div><div class="rv"><span>${fmt(a.km)}<small>km</small></span><span>${fmtDur(a.dur)}<small>${L("durasi", "duration")}</small></span><span>${fmtPace(pace)}<small>pace</small></span>${a.hr ? `<span>${a.hr}<small>bpm</small></span>` : ""}</div>`; });
   return h + `</div>`;
 }
-function weightCard(){
-  const E = (BODY.entries || []).slice().sort((x, y) => x.date < y.date ? -1 : 1), tgt = BODY.target_kg || 63;
-  if (!E.length) return `<div class="pg-empty"><div class="big">⚖️</div><h4>Berat badan · target ${tgt} kg</h4><p>Belum ada data. Diisi dari hasil InBody / timbangan saat update mingguan.</p></div>`;
-  const first = E[0], last = E[E.length - 1], lost = first.weight - last.weight, need = first.weight - tgt;
-  const pct = need > 0 ? Math.max(0, Math.min(100, lost / need * 100)) : 100;
-  let spark = "";
+// ---------- PROGRES · Tubuh: berat menuju target + komposisi (selisih vs data awal) ----------
+function bodyHTML(){
+  const E = (BODY.entries || []).filter(e => e.weight != null).sort((x, y) => x.date < y.date ? -1 : 1), tgt = BODY.target_kg || 63;
+  if (!E.length) return `<div class="pg-card pr-empty">${L("Belum ada data berat badan", "No weight data yet")}</div>`;
+  const first = E[0], last = E[E.length - 1], lost = Math.round((first.weight - last.weight) * 10) / 10, need = first.weight - tgt;
+  const pct = need > 0 ? Math.max(0, Math.min(100, lost / need * 100)) : 100, rem = Math.max(0, Math.round((last.weight - tgt) * 10) / 10);
+  let chart = "";
   if (E.length >= 2) {
+    const W = DESK() ? 620 : 320, H = DESK() ? 150 : 110, T = 12, Bm = 16, Lx = 6, R = 6;
     const ws = E.map(e => e.weight).concat([tgt]), mx = Math.max(...ws) + .5, mn = Math.min(...ws) - .5;
-    const t0 = pd(E[0].date).getTime(), t1 = pd(last.date).getTime() || t0 + 1, X = t => 4 + (t - t0) / Math.max(1, t1 - t0) * 292, Y = v => 6 + (mx - v) / (mx - mn) * 58;
-    spark = `<svg viewBox="0 0 300 70" preserveAspectRatio="none"><line x1="0" x2="300" y1="${Y(tgt)}" y2="${Y(tgt)}" style="stroke:var(--ok)" stroke-dasharray="4 4"/><text x="296" y="${Y(tgt)-3}" text-anchor="end" font-size="9" fill="#16a34a">${tgt} kg</text>
-      <polyline fill="none" style="stroke:var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${E.map(e => X(pd(e.date).getTime()) + "," + Y(e.weight)).join(" ")}"/>
-      ${E.map(e => `<circle cx="${X(pd(e.date).getTime())}" cy="${Y(e.weight)}" r="2.5" style="fill:var(--accent)"/>`).join("")}</svg>`;
+    const t0 = pd(first.date).getTime(), t1 = Math.max(t0 + 1, pd(last.date).getTime());
+    const X = e => Lx + (pd(e.date).getTime() - t0) / (t1 - t0) * (W - Lx - R), Y = v => T + (mx - v) / (mx - mn) * (H - T - Bm);
+    chart = `<svg class="pr-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Berat badan", "Weight")}">
+      <line class="tg" x1="${Lx}" x2="${W - R}" y1="${Y(tgt)}" y2="${Y(tgt)}"/><text class="tk" x="${W - R}" y="${Y(tgt) - 4}" text-anchor="end" style="fill:var(--ok)">${fmt(tgt)} kg</text>
+      <polyline class="wl" points="${E.map(e => X(e) + "," + Y(e.weight)).join(" ")}"/>${E.map(e => `<circle class="wd" cx="${X(e)}" cy="${Y(e.weight)}" r="3.5"/>`).join("")}
+      <text class="tk" x="${Lx}" y="${H - 2}">${fd(first.date)}</text><text class="tk" x="${W - R}" y="${H - 2}" text-anchor="end">${fd(last.date)}</text></svg>`;
   }
-  const pre = E.find(e => e.tag === "pre") || first;
-  return `<div class="pg-card"><div class="k">Berat badan · target ${tgt} kg</div>
-    <div class="bw"><div><div class="now">${fmt(last.weight)}<small> kg</small></div><div class="meta">${E.length > 1 ? `${lost >= 0 ? "−" : "+"}${fmt(Math.abs(lost))} kg sejak ${fd(first.date)}<br>` : `${L("Data awal (pre-program)", "Baseline (pre-program)")} · ${fd(first.date)}<br>`}sisa ${fmt(Math.max(0, last.weight - tgt))} kg</div></div><div>${spark}</div></div>
-    <div class="pg-bar"><i style="width:${pct}%;background:var(--ok)"></i></div></div>${compCard(E, pre)}`;
+  const delta = E.length > 1 && lost ? `<div class="pr-delta ${lost > 0 ? "good" : "bad"}">${lost > 0 ? "−" : "+"}${fmt(Math.abs(lost))} kg</div>` : "";
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Berat badan", "Weight")}</div><div class="pr-big">${fmt(last.weight)}<small>kg</small></div></div>
+      <div class="pr-side">${delta}<div class="k">${L("sisa", "to go")} <b>${fmt(rem)} kg</b></div></div></div>
+    ${chart}
+    <div class="pr-goal"><div class="pg-bar"><i style="width:${pct}%"></i></div><div class="pr-gl"><span>${fmt(first.weight)} kg · ${fd(first.date)}</span><span>target ${fmt(tgt)} kg</span></div></div></div>${compHTML(E)}`;
 }
-function compCard(E, pre){
-  const lc = E.slice().reverse().find(e => e.bodyfat != null || e.smm != null);
-  if (!lc) return "";
+function compHTML(E){
+  const C = E.filter(e => e.bodyfat != null || e.smm != null);
+  if (!C.length) return "";
+  const lc = C[C.length - 1], pre = C.length > 1 ? C[0] : null;
   const kcal = v => Math.round(v / 4.184);
   // [key, label, satuan, format, arah baik: -1 turun bagus, 1 naik bagus, 0 netral]
   const M = [
-    ["weight", L("Berat", "Weight"), "kg", v => fmt(v), -1],
     ["bodyfat", L("Lemak tubuh", "Body fat"), "%", v => fmt(v), -1],
     ["fat_kg", L("Massa lemak", "Fat mass"), "kg", v => fmt(v), -1],
-    ["smm", L("Otot rangka (SMM)", "Skeletal muscle (SMM)"), "kg", v => fmt(v), 1],
+    ["smm", L("Otot rangka", "Skeletal muscle"), "kg", v => fmt(v), 1],
+    ["visceral", L("Lemak visceral", "Visceral fat"), "", v => fmt(v), -1],
     ["slm", L("Massa otot lunak", "Soft lean mass"), "kg", v => fmt(v), 1],
     ["bmi", "BMI", "", v => fmt(v), -1],
-    ["visceral", L("Lemak visceral", "Visceral fat"), "level", v => fmt(v), -1],
     ["whr", L("Rasio pinggang-pinggul", "Waist-hip ratio"), "", v => v.toFixed(2).replace(".", LANG === "en" ? "." : ","), -1],
     ["bmr_kj", "BMR", "kkal", v => fmt(kcal(v)), 0],
     ["score", L("Skor InBody", "InBody score"), "", v => fmt(v), 1],
   ].filter(m => lc[m[0]] != null);
   const cell = ([k, lb, u, f, dirGood]) => {
     let dl = "";
-    if (pre && pre !== lc && pre[k] != null) {
-      const d = Math.round((lc[k] - pre[k]) * 10) / 10;
-      if (d) { const good = dirGood === 0 ? null : (d * dirGood > 0); dl = `<span class="cd ${good === null ? "" : good ? "good" : "bad"}">${d > 0 ? "+" : "−"}${k === "bmr_kj" ? fmt(Math.abs(kcal(lc[k]) - kcal(pre[k]))) : fmt(Math.abs(d))}</span>`; }
+    if (pre && pre[k] != null) {
+      const d = k === "bmr_kj" ? kcal(lc[k]) - kcal(pre[k]) : Math.round((lc[k] - pre[k]) * 10) / 10;
+      if (d) { const good = dirGood === 0 ? null : (d * dirGood > 0); dl = `<span class="cd ${good === null ? "" : good ? "good" : "bad"}">${d > 0 ? "+" : "−"}${fmt(Math.abs(d))}</span>`; }
     }
     return `<div class="cm"><div class="cl">${lb}</div><div class="cv">${f(lc[k])}<small>${u ? " " + u : ""}</small>${dl}</div></div>`;
   };
-  const tag = lc.tag === "pre" ? `<span class="ctag">${L("Pre-program", "Pre-program")}</span>` : "";
+  const key = M.slice(0, 4), rest = M.slice(4);
   return `<div class="vsec"><h3>${L("Komposisi tubuh", "Body composition")}</h3><div class="pg-card">
-    <div class="chead"><span>${fd(lc.date, true)}${lc.device ? ` · ${esc(lc.device)}` : ""}</span>${tag}</div>
-    <div class="cgrid">${M.map(cell).join("")}</div>
-    ${pre && pre !== lc ? `<div class="cnote">${L(`Selisih dibanding data awal ${fd(pre.date)}. Hijau = ke arah yang diinginkan.`, `Change vs baseline ${fd(pre.date)}. Green = the direction you want.`)}</div>` : `<div class="cnote">${L("Data awal sebelum program. Scan berikutnya akan dibandingkan dengan angka ini. Ukur di kondisi yang sama: pagi, sebelum makan & minum, sesudah ke toilet.", "Baseline before the program. Later scans are compared with these numbers. Measure under the same conditions: morning, before eating or drinking, after the toilet.")}</div>`}
+    <div class="chead"><span>${fd(lc.date, true)}${lc.device ? ` · ${esc(lc.device)}` : ""}</span>${pre ? `<span class="pr-vs">vs ${fd(pre.date)}</span>` : lc.tag === "pre" ? `<span class="ctag">Pre-program</span>` : ""}</div>
+    <div class="cgrid">${key.map(cell).join("")}</div>
+    ${rest.length ? `<details class="pr-more"><summary>${L("Metrik lain", "Other metrics")}</summary><div class="cgrid">${rest.map(cell).join("")}</div></details>` : ""}
   </div></div>`;
 }
 
@@ -3367,15 +3445,10 @@ const SYNC_KEY = "jrf-sync";
 const syncIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>';
 function syncState(){ try { return JSON.parse(localStorage.getItem(SYNC_KEY) || "null"); } catch(e){ return null; } }
 function syncBar(){
-  const st = syncState(), now = Date.now();
-  let msg = "";
-  if (st && now - st.t < 20*60*1000) {
-    const hm = new Date(st.t).toLocaleTimeString(LANG === "en" ? "en-GB" : "id-ID", {hour: "2-digit", minute: "2-digit"});
-    msg = `⏳ ${L("Sinkron diminta pukul", "Sync requested at")} ${hm}. ${L("Data muncul ±3–5 menit; buka ulang halaman nanti.", "Data appears in ~3–5 min; reopen the page later.")}`;
-  }
-  const upd = DATA.actuals && DATA.actuals.updated;
-  return `<div class="sync sync-big"><div class="sync-top"><span class="sync-ic">${syncIcon}</span><div class="sync-tx"><div class="sync-t">Strava & Coros</div><div class="sync-d">${upd ? `${L("Data terakhir", "Latest data")}: <b>${fd(upd, true)}</b>` : L("Belum ada data", "No data yet")}</div></div></div>
-    <button class="sync-btn" type="button" data-sync>${syncIcon}${L("Sinkronkan sekarang", "Sync now")}</button>${msg ? `<div class="sync-st">${msg}</div>` : ""}</div>`;
+  const st = syncState(), upd = DATA.actuals && DATA.actuals.updated;
+  const wait = st && Date.now() - st.t < 20*60*1000;
+  const hm = wait ? new Date(st.t).toLocaleTimeString(LANG === "en" ? "en-GB" : "id-ID", {hour: "2-digit", minute: "2-digit"}) : "";
+  return `<button class="sync-chip${wait ? " wait" : ""}" type="button" data-sync aria-label="${L("Sinkronkan Strava & Coros", "Sync Strava & Coros")}" title="Strava & Coros">${syncIcon}<span>${wait ? hm : upd ? fd(upd) : "Sync"}</span></button>`;
 }
 function openPin(){
   if (document.querySelector(".pin-ov")) return;
@@ -3395,7 +3468,7 @@ function openPin(){
   const fail = t => { dots.classList.remove("bad"); void dots.offsetWidth; dots.classList.add("bad"); pin = ""; paint(); say(t); if (navigator.vibrate) navigator.vibrate(120); };
   const mins = s => Math.max(1, Math.ceil(s / 60));
   async function submit(){
-    busy = true; say(L("Memeriksa…", "Checking…"), true); document.querySelectorAll(".sync-btn").forEach(b => b.classList.add("busy"));
+    busy = true; say(L("Memeriksa…", "Checking…"), true); document.querySelectorAll(".sync-btn, .sync-chip").forEach(b => b.classList.add("busy"));
     ov.querySelectorAll(".pin-pad button").forEach(b => b.disabled = true);
     try {
       const r = await fetch("/api/sync", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({pin})});
@@ -3403,7 +3476,7 @@ function openPin(){
       if (r.ok && j.ok) {
         try { localStorage.setItem(SYNC_KEY, JSON.stringify({t: Date.now()})); } catch(e){}
         close(); confetti(); toast(L("Sinkron dimulai — data muncul ±3–5 menit", "Sync started — data appears in ~3–5 min"));
-        document.querySelectorAll(".sync").forEach(el => el.outerHTML = syncBar());
+        document.querySelectorAll(".sync-chip").forEach(el => el.outerHTML = syncBar());
         return;
       }
       if (j.error === "pin") fail(L(`PIN salah · sisa ${j.left} percobaan`, `Wrong PIN · ${j.left} tries left`));
@@ -3413,7 +3486,7 @@ function openPin(){
       else if (j.error === "routine" && j.status === 429) fail(L("Batas pemakaian per jam tercapai. Coba lagi nanti.", "Hourly limit reached. Try again later."));
       else fail(L("Gagal menghubungi Claude. Coba lagi nanti.", "Couldn't reach Claude. Try again later."));
     } catch(e) { fail(L("Tidak ada koneksi internet.", "No internet connection.")); }
-    finally { busy = false; ov.querySelectorAll(".pin-pad button").forEach(b => b.disabled = false); document.querySelectorAll(".sync-btn").forEach(b => b.classList.remove("busy")); }
+    finally { busy = false; ov.querySelectorAll(".pin-pad button").forEach(b => b.disabled = false); document.querySelectorAll(".sync-btn, .sync-chip").forEach(b => b.classList.remove("busy")); }
   }
   function press(k){
     if (busy) return;
@@ -3467,8 +3540,8 @@ function efWeeks(){
 }
 function efCard(){
   const E = efWeeks();
-  if (E.length < 2) return `<div class="pg-card ef"><div class="ef-note">${L(`Muncul setelah ada minimal 2 minggu data easy/long run dengan HR. Menunjukkan pace setara pada HR ${EF_REF} bpm — kalau turun, aerobikmu membaik.`, `Appears once there are at least 2 weeks of easy/long runs with HR. Shows the equivalent pace at ${EF_REF} bpm — if it drops, your aerobic fitness is improving.`)}</div></div>`;
-  const W = 300, H = 110, T = 14, B = 18, Lx = 34, R = 10;
+  if (E.length < 2) return "";
+  const W = DESK() ? 560 : 300, H = DESK() ? 150 : 110, T = 14, B = 18, Lx = 34, R = 10;
   const secs = E.map(e => e.sec), lo = Math.min(...secs), hi = Math.max(...secs), pad = Math.max(5, (hi - lo) * .15);
   const y0 = lo - pad, y1 = hi + pad;
   const X = i => Lx + i * (W - Lx - R) / (E.length - 1), Y = v => T + (v - y0) / (y1 - y0) * (H - T - B);
@@ -3479,13 +3552,12 @@ function efCard(){
   const pts = E.map((e, i) => `${X(i)},${Y(e.sec)}`).join(" ");
   const dots = E.map((e, i) => `<circle class="pt" cx="${X(i)}" cy="${Y(e.sec)}" r="4" data-i="${i}"/><circle class="hit" cx="${X(i)}" cy="${Y(e.sec)}" r="13" data-i="${i}"/>`).join("");
   const xl = `<text class="tk" x="${X(0)}" y="${H - 3}" text-anchor="start">${first.w}</text><text class="tk" x="${X(E.length - 1)}" y="${H - 3}" text-anchor="end">${last.w}</text>`;
-  const trend = dl < -2 ? L(`${Math.abs(dl)} dtk/km lebih cepat sejak ${first.w}`, `${Math.abs(dl)} s/km faster since ${first.w}`)
-              : dl > 2 ? L(`${dl} dtk/km lebih lambat sejak ${first.w}`, `${dl} s/km slower since ${first.w}`)
-              : L(`stabil sejak ${first.w}`, `steady since ${first.w}`);
+  const trend = dl < -2 ? L(`${Math.abs(dl)} dtk/km lebih cepat`, `${Math.abs(dl)} s/km faster`) : dl > 2 ? L(`${dl} dtk/km lebih lambat`, `${dl} s/km slower`) : L("stabil", "steady");
   return `<div class="pg-card ef" data-ef='${JSON.stringify(E.map(e => [e.w, Math.round(e.sec), e.hr, e.n]))}'>
-    <div class="ef-head"><div class="ef-big">${fmtPace(last.sec)}<small> @${EF_REF} bpm</small></div><div class="ef-delta">${dl < -2 ? "▲ " : dl > 2 ? "▼ " : ""}${trend}</div></div>
+    <div class="k">${L(`Pace easy & long di HR ${EF_REF}`, `Easy & long pace at HR ${EF_REF}`)}</div>
+    <div class="ef-head"><div class="ef-big">${fmtPace(last.sec)}</div><div class="pr-delta ${dl < -2 ? "good" : dl > 2 ? "bad" : ""}">${dl < -2 ? "▲ " : dl > 2 ? "▼ " : ""}${trend}</div></div>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Pace setara per minggu", "Equivalent pace per week")}">${grid}<polyline class="ln" points="${pts}"/>${dots}${xl}</svg>
-    <div class="ef-note">${L(`Pace easy, long & recovery run yang disetarakan ke HR ${EF_REF} bpm (estimasi dari kecepatan ÷ HR rata-rata). Garis naik = makin cepat di detak jantung yang sama. Sumbu: lebih cepat di atas.`, `Easy, long & recovery pace normalised to ${EF_REF} bpm (estimated from speed ÷ average HR). Line going up = faster at the same heart rate. Axis: faster is up.`)}</div></div>`;
+    <div class="ef-read"></div></div>`;
 }
 document.addEventListener("pointerover", efPick); document.addEventListener("click", efPick);
 function efPick(e){
@@ -3499,12 +3571,12 @@ function execLog(){
   weeks.forEach(w => w.days.forEach(d => { if (d.type === "run" && hasData(d.date)) { const x = execSummary(d); if (x) rows.push({w, d, x}); } }));
   if (!rows.length) return "";
   const nOk = rows.filter(r => r.x.ok).length;
-  return `<div class="vsec"><h3>${L("Eksekusi per sesi", "Session execution")} <span style="font-weight:600;color:var(--ink3);font-size:13px">· ${nOk}/${rows.length} ${L("inti sesuai target", "main sets on target")}</span></h3><div class="pg-card"><div class="xlog">${rows.slice().reverse().slice(0, 12).map(({w, d, x}) => {
+  return `<div class="vsec"><h3>${L("Eksekusi sesi", "Session execution")} <span class="pr-hn">${nOk}/${rows.length} ${L("sesuai target", "on target")}</span></h3><div class="pg-card"><div class="xlog">${rows.slice().reverse().slice(0, 12).map(({w, d, x}) => {
     const m = x.main, a = m && m.a, pace = a && a[0] ? a[1] / a[0] : null;
     return `<button class="xl-r" data-xw="${w.label}" data-xd="${d.dow}"><span class="d">${DAYS[d.dow].slice(0, 3)} ${fd(d.date)}</span><span class="t">${esc(d.session.title)}<small>${m ? `${L("Inti", "Main")}: ${fmtPace(pace)} · HR ${a[2] || "–"}${m.p ? ` · target ${tgtTxt(m.p)}` : ""}` : ""}</small></span><span class="ex-st ${x.c}">${L(ST_TXT[x.c][0], ST_TXT[x.c][1])}</span></button>`;
   }).join("")}</div></div></div>`;
 }
-document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".xl-r"); if (b) openSession(b.dataset.xw, +b.dataset.xd); });
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest(".xl-r, .pc[data-xw]"); if (b) openSession(b.dataset.xw, +b.dataset.xd); });
 function setProgTab(t, el, page, dir){
   if (t === progTab) return;
   renderProgress._dir = dir || (PTABS.findIndex(x => x[0] === t) > PTABS.findIndex(x => x[0] === progTab) ? 1 : -1);
@@ -3512,85 +3584,102 @@ function setProgTab(t, el, page, dir){
   if (page) history.replaceState(null, "", "#progress/" + progTab);
   renderProgress(el, page);
 }
-const PTABS = [["lari", ["Lari", "Running"]], ["gym", ["Gym", "Gym"]], ["tubuh", ["Tubuh", "Body"]], ["bench", ["Benchmark", "Benchmarks"]]];
+
+// ---------- PROGRES: tiga pertanyaan · konsisten? · makin fit? · badan sesuai rencana? ----------
+// Periode semua angka = sejak awal program (data mingguan ada di Dashboard).
+function DESK(){ return window.matchMedia("(min-width: 901px)").matches; }
+const PTABS = [["konsisten", ["Konsisten", "Consistency"]], ["fit", ["Kebugaran", "Fitness"]], ["tubuh", ["Tubuh", "Body"]]];
+const PTAB_OLD = {lari: "konsisten", gym: "konsisten", bench: "fit"};
+const isSess = d => (d.type === "run" || d.type === "gym") && !(d.type === "gym" && d.session && d.session.mode === "skip" && !gymOn(d.date).length);
+function consistHTML(){
+  const c = {run: [0, 0], gym: [0, 0], km: [0, 0]};
+  weeks.forEach(w => w.days.forEach(d => {
+    if (!hasData(d.date) || d.date < START) return;
+    const a = actualOn(d.date); if (a) c.km[0] += a.km;
+    if (!isSess(d)) return;
+    const t = d.type === "gym" ? "gym" : "run", k = dayState(d);
+    c[t][1]++; if (k === "done" || k === "part") c[t][0]++;
+    if (t === "run") c.km[1] += d.session.km;
+  }));
+  const n = c.run[0] + c.gym[0], t = c.run[1] + c.gym[1];
+  const mini = (k, x, y) => `<div><div class="k">${k}</div><b>${fmt(x)}<small>/ ${fmt(y)}</small></b></div>`;
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Sesi dijalankan", "Sessions done")}</div><div class="pr-big">${n}<small>/ ${t}</small></div></div>${t >= 3 ? `<div class="pr-pc">${Math.round(n / t * 100)}%</div>` : ""}</div>
+    <div class="pr-mini">${mini(L("Lari", "Runs"), c.run[0], c.run[1])}${mini("Gym", c.gym[0], c.gym[1])}${mini("km", Math.round(c.km[0]), Math.round(c.km[1]))}</div>
+    ${calHTML()}</div>`;
+}
+// kalender sejak awal program: satu baris per minggu, satu kotak per hari, warna = status sesi
+function calHTML(){
+  let ws = weeks.filter(w => w.days.some(isSess) && w.start <= isoToday);
+  if (!ws.length) ws = [weeks.find(w => w.days.some(isSess))].filter(Boolean);
+  const SHOW = 8, old = ws.slice(0, Math.max(0, ws.length - SHOW)), rec = ws.slice(-SHOW);
+  const row = w => {
+    const past = w.days.some(d => hasData(d.date)), a = weekActual(w) || 0;
+    return `<div class="pr-row"><button class="pr-wl" data-l="${w.label}">${WL(w)}</button>${w.days.map(d => {
+      if (!isSess(d)) return `<span class="pc rest"></span>`;
+      const k = dayState(d), kind = d.type === "gym" ? "gym" : d.session.kind, ac = d.type === "run" && (k === "done" || k === "part") ? actualOn(d.date) : null;
+      const val = d.type === "gym" ? gymCode(d.session) : fmt(ac ? Math.round(ac.km * 10) / 10 : d.session.km);
+      return `<button class="pc k-${kind}${k ? " s-" + k : ""}" data-xw="${w.label}" data-xd="${d.dow}" aria-label="${DAYS[d.dow]} ${fd(d.date)}${k ? " · " + L(STATE_TXT[k][0], STATE_TXT[k][1]) : ""}">${val}</button>`;
+    }).join("")}<span class="pr-wk">${past ? `${fmt(a)}<small>/${fmt(w.total)}</small>` : `<small>${fmt(w.total)}</small>`}</span></div>`;
+  };
+  return `<div class="pr-cal"><div class="pr-row pr-hd"><span></span>${DAYS.map(x => `<span>${x.slice(0, 3)}</span>`).join("")}<span>km</span></div>
+    ${old.length ? `<details class="pr-more pr-old"><summary>${old.length} ${L("minggu sebelumnya", old.length > 1 ? "earlier weeks" : "earlier week")}</summary>${old.map(row).join("")}</details>` : ""}${rec.map(row).join("")}</div>`;
+}
+// long run: rencana terpanjang per minggu (area) vs lari terjauh aktual (garis) sepanjang program
+function longRunCard(){
+  const n = weeks.length;
+  const P = weeks.map(w => { const rs = w.days.filter(d => d.type === "run" && d.session && d.session.kind !== "race"); return rs.length ? Math.max(...rs.map(d => d.session.km)) : 0; });
+  const A = weeks.map(w => { if (!w.days.some(d => hasData(d.date))) return null; const v = Math.max(0, ...w.days.map(d => (actualOn(d.date) || {km: 0}).km)); return v || hasData(w.end) ? v : null; });
+  const ci = cur ? weeks.indexOf(cur) : -1, done = A.filter(x => x != null), best = done.length ? Math.max(...done) : 0;
+  const mx = Math.ceil(Math.max(5, ...P, best) / 10) * 10;
+  const W = DESK() ? 1000 : 320, H = DESK() ? 210 : 140, T = 8, Bm = 18, Lx = 20, R = 4;
+  const X = i => Lx + i * (W - Lx - R) / Math.max(1, n - 1), Y = v => T + (1 - v / mx) * (H - T - Bm), f1 = v => v.toFixed(1);
+  let g = "";
+  for (let v = 10; v <= mx; v += 10) g += `<line class="gl" x1="${Lx}" x2="${W - R}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/><text class="tk" x="${Lx - 4}" y="${f1(Y(v) + 3)}" text-anchor="end">${v}</text>`;
+  let pm = -1, lx = -99; weeks.forEach((w, i) => { const m = pd(w.end).getMonth(); if (m !== pm) { pm = m; if (X(i) - lx >= 22) { g += `<text class="tk" x="${f1(Math.max(X(i), Lx + 6))}" y="${H - 3}" text-anchor="middle">${MON[m]}</text>`; lx = X(i); } } });
+  const pts = P.map((v, i) => `${f1(X(i))},${f1(Y(v))}`);
+  const area = `<path class="pa" d="M${f1(X(0))},${f1(Y(0))} L${pts.join(" L")} L${f1(X(n - 1))},${f1(Y(0))} Z"/><polyline class="pl" points="${pts.join(" ")}"/>`;
+  const marks = weeks.map((w, i) => { const s = w.days.map(d => d.session).find(s => s && d0(s)); return s ? `<circle cx="${f1(X(i))}" cy="${f1(Y(0) + 0.5)}" r="3" style="fill:${s.kind === "race" ? (/tune-up/i.test(s.title) ? "var(--c-tune)" : "var(--c-race-a)") : "var(--c-bench)"}"/>` : ""; }).join("");
+  const ap = A.map((v, i) => v == null ? null : `${f1(X(i))},${f1(Y(v))}`).filter(Boolean);
+  const act = ap.length ? `${ap.length > 1 ? `<polyline class="al" points="${ap.join(" ")}"/>` : ""}${ap.map(p => { const [x, y] = p.split(","); return `<circle class="ad" cx="${x}" cy="${y}" r="3.5"/>`; }).join("")}` : "";
+  const now = ci >= 0 ? `<line class="now" x1="${f1(X(ci))}" x2="${f1(X(ci))}" y1="${T}" y2="${f1(Y(0))}"/>` : "";
+  const nextLR = cur ? cur.days.filter(d => d.type === "run" && d.session).sort((a, b) => b.session.km - a.session.km)[0] : null;
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Lari terjauh", "Longest run")}</div><div class="pr-big">${fmt(Math.round(best * 10) / 10)}<small>km</small></div></div>
+      ${nextLR ? `<div class="pr-side"><div class="k">${L("Minggu ini", "This week")}</div><b>${fmt(nextLR.session.km)}<small> km</small></b><div class="k">${DAYS[nextLR.dow].slice(0, 3)} · ${L("puncak", "peak")} ${fmt(Math.max(...P))} km</div></div>` : ""}</div>
+    <svg class="pr-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Long run rencana vs aktual per minggu", "Planned vs actual long run per week")}">${g}${area}${now}${act}${marks}</svg></div>`;
+}
+const d0 = s => s.kind === "race" || /Time Trial|Dress Rehearsal/i.test(s.title);
+// benchmark & race: hasil yang sudah ada + satu berikutnya
+function bmHTML(){
+  const bms = [];
+  weeks.forEach(w => w.days.forEach(d => { const s = d.session; if (s && d.type === "run" && d0(s)) bms.push({w, d, s}); }));
+  const bmName = s => {
+    const t = s.title.replace(/^[^A-Za-z0-9]+/, "").replace(/^RACE( DAY)?:\s*/i, "").trim();
+    const dm = t.match(/\b(HM|\d+K)\b/i), dist = dm ? dm[1].toUpperCase() : "";
+    if (/Time Trial/i.test(t)) return {n: `Time Trial ${dist === "HM" ? "Half Marathon" : dist}`, tag: "Benchmark", c: "var(--c-bench)"};
+    if (/Dress Rehearsal/i.test(t)) return {n: `Dress Rehearsal ${dist}`, tag: L("Simulasi", "Simulation"), c: "var(--c-tune)"};
+    const [nm, rest = ""] = t.split(/\s+—\s+/);
+    const tune = /tune-up/i.test(rest);
+    return {n: nm, sub: rest.replace(/\s*\(.*?\)\s*/g, ""), tag: tune ? "Tune-up" : L("Race utama", "Race A"), c: tune ? "var(--c-tune)" : "var(--c-race-a)"};
+  };
+  const past = bms.filter(x => x.d.date < isoToday || actualOn(x.d.date)), next = bms.find(x => x.d.date >= isoToday && !actualOn(x.d.date));
+  const list = past.concat(next ? [next] : []);
+  if (!list.length) return "";
+  return `<div class="vsec"><h3>${L("Benchmark & race", "Benchmarks & races")}</h3><div class="pg-card bm-list">${list.map(({w, d, s}) => { const a = actualOn(d.date), b = bmName(s), dd = pd(d.date), left = Math.round((dd - today) / 86400000);
+    return `<div class="bm-row" style="--bc:${b.c}"><span class="rdate"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]}</span></span>
+      <div class="bm-m"><div class="bt">${esc(b.n)}</div><div class="bd"><span class="bm-tag">${b.tag}</span>${b.sub ? esc(b.sub) + " · " : ""}${fmt(s.km)} km${WSUF(w)}</div></div>
+      <div class="br">${a ? bmResult(a, s) : left >= 0 ? `<span class="bm-cd">${left}<small>${L("hari", "days")}</small></span>` : stBadge(hasData(d.date) ? "miss" : "")}</div></div>`; }).join("")}</div></div>`;
+}
 function renderProgress(el, page){
-  if (!PTABS.some(t => t[0] === progTab)) progTab = "lari";
-  const upd = DATA.actuals && DATA.actuals.updated;
-  const sub = upd ? `Data Coros/Strava s.d. ${fd(upd, true)}` : L("Realisasi dari Coros/Strava", "Actuals from Coros/Strava");
-  let html = page ? `<div class="vhead"><h2>Progres</h2><p>${sub}</p></div>` : `<h3>Progres</h3><p class="ph-sub">${sub}</p>`;
+  if (PTAB_OLD[progTab]) progTab = PTAB_OLD[progTab];
+  if (!PTABS.some(t => t[0] === progTab)) progTab = "konsisten";
+  const sub = L(`Sejak ${fd(START, true)}`, `Since ${fd(START, true)}`);
+  let html = `<div class="pr-head${page ? " vhead" : ""}"><div>${page ? `<h2>Progres</h2>` : `<h3>Progres</h3>`}<p class="ph-sub">${sub}</p></div>${syncBar()}</div>`;
   html += `<div class="ptabs">${PTABS.map(([id, lb]) => `<button data-ptab="${id}" class="${id === progTab ? "on" : ""}">${L(lb[0], lb[1])}</button>`).join("")}</div>`;
-  html += syncBar();
-  const done = weeks.filter(w => w.days.some(d => hasData(d.date)));
-  const noData = !upd || !done.length;
-  const empty = (ic, t) => `<div class="pg-empty"><div class="big">${ic}</div><h4>Log dimulai 1 Desember 2026</h4><p>${t}</p></div>`;
-  const pc = (x, y) => y ? Math.round(x / y * 100) : 0;
-
-  if (progTab === "lari") {
-    if (noData) html += empty("📈", L("Setelah sinkron, di sini muncul km aktual vs rencana, disiplin HR, efisiensi aerobik, dan progres long run.", "After syncing, this shows actual vs planned km, HR discipline, aerobic efficiency and long-run progress."));
-    else {
-      let planKm = 0, actKm = 0, nPlan = 0, nDone = 0, nZone = 0, nZoneOk = 0, nHot = 0, longest = 0, planLongest = 0;
-      done.forEach(w => w.days.forEach(d => {
-        if (!hasData(d.date) || d.type !== "run") return;
-        planKm += d.session.km; nPlan++; if (d.session.kind === "long") planLongest = Math.max(planLongest, d.session.km);
-        const st = statusOf(d); if (st && st.a) { if (st.cls !== "miss") nDone++; if (hrRange(d.session) && st.a.hr) { nZone++; if (st.hot) nHot++; else nZoneOk++; } }
-      }));
-      ACT.forEach(a => { if (a.type === "run") { actKm += a.km || 0; longest = Math.max(longest, a.km || 0); } });
-      const maxLR = Math.max(...weeks.flatMap(w => w.days.filter(d => d.type === "run" && d.session.kind === "long").map(d => d.session.km)));
-      html += `<div class="pg-grid">
-        <div class="pg-card"><div class="k">${L("km aktual / rencana", "Actual / planned km")}</div><div class="v">${fmt(Math.round(actKm))}<small> / ${fmt(Math.round(planKm))} km</small></div><div class="pg-bar"><i style="width:${Math.min(100, pc(actKm, planKm))}%"></i></div></div>
-        <div class="pg-card"><div class="k">${L("Sesi lari dijalankan", "Runs completed")}</div><div class="v">${pc(nDone, nPlan)}<small>%</small></div><div class="s">${nDone} ${L("dari", "of")} ${nPlan} ${L("sesi", "sessions")}</div></div>
-        <div class="pg-card"><div class="k">${L("Easy/long dalam zona HR", "Easy/long within HR zone")}</div><div class="v">${nZone ? pc(nZoneOk, nZone) : "–"}<small>${nZone ? "%" : ""}</small></div><div class="s">${nHot ? `🔥 ${nHot} ${L("sesi HR kelewatan", nHot > 1 ? "sessions over HR" : "session over HR")}` : `${nZoneOk} ${L("dari", "of")} ${nZone} ${L("sesi", "sessions")}`}</div></div>
-        <div class="pg-card"><div class="k">${L("Long run terjauh", "Longest long run")}</div><div class="v">${fmt(longest)}<small> / ${fmt(maxLR)} km</small></div><div class="pg-bar"><i style="width:${Math.min(100, pc(longest, maxLR))}%"></i></div><div class="s">${L("rencana s.d. sekarang", "planned so far")} ${fmt(planLongest)} km</div></div>
-      </div>`;
-      const max = Math.max(...done.map(w => Math.max(w.total, weekActual(w) || 0)));
-      html += `<div class="vsec"><h3>${L("Rencana vs aktual per minggu", "Planned vs actual per week")}</h3><div class="pg-card">${done.slice().reverse().map(w => {
-        const a = weekActual(w) || 0;
-        return `<button class="pw-row" data-l="${w.label}"><span class="hl">${WL(w)}</span><span class="ht"><span class="plan" style="width:${w.total/max*100}%;background:${B[w.block].color}"></span><span class="act" style="width:${a/max*100}%;background:${B[w.block].color}"></span></span><span class="hk">${fmt(a)}<small>/${fmt(w.total)}</small></span></button>`;
-      }).join("")}</div></div>`;
-      html += execLog();
-      html += `<div class="vsec"><h3>${L("Efisiensi aerobik", "Aerobic efficiency")}</h3>${efCard()}</div>`;
-    }
-  }
-
-  if (progTab === "gym") {
-    if (noData) html += empty("🏋️", L("Setelah sinkron, di sini muncul konsistensi gym per jenis sesi (L, U, SC) dan per minggu.", "After syncing, this shows gym consistency per session type (L, U, SC) and per week."));
-    else {
-      const T = {L: [0, 0], U: [0, 0], SC: [0, 0]}, perW = [];
-      done.forEach(w => { let pl = 0, dn = 0; w.days.forEach(d => {
-        if (!hasData(d.date) || d.type !== "gym" || d.session.mode === "skip") return;
-        const c = gymCode(d.session), ok = gymOn(d.date).length > 0; if (T[c]) { T[c][1]++; if (ok) T[c][0]++; } pl++; if (ok) dn++;
-      }); perW.push({w, pl, dn}); });
-      const tot = Object.values(T).reduce((a, [d, p]) => [a[0] + d, a[1] + p], [0, 0]);
-      const NAMES = {L: "Lower Body", U: "Upper Body", SC: "Shoulder & Core"};
-      html += `<div class="pg-grid" style="grid-template-columns:1fr 1fr"><div class="pg-card"><div class="k">${L("Sesi gym dijalankan", "Gym sessions done")}</div><div class="v">${pc(tot[0], tot[1])}<small>%</small></div><div class="s">${tot[0]} ${L("dari", "of")} ${tot[1]} ${L("sesi", "sessions")}</div></div>
-        <div class="pg-card"><div class="k">${L("Minggu gym lengkap", "Full gym weeks")}</div><div class="v">${perW.filter(x => x.pl && x.dn >= x.pl).length}<small> / ${perW.filter(x => x.pl).length}</small></div><div class="s">${L("semua sesi gym minggu itu terlaksana", "every gym session that week done")}</div></div></div>`;
-      html += `<div class="vsec"><h3>${L("Per jenis sesi", "By session type")}</h3><div class="pg-card">${Object.entries(T).map(([c, [d, p]]) => `<div class="gym-row"><span class="gc">${c}</span><span><div class="gn">${NAMES[c]}</div><div class="pg-bar"><i style="width:${pc(d, p)}%"></i></div></span><span class="gk">${d}<small> / ${p}</small></span></div>`).join("")}</div></div>`;
-      html += `<div class="vsec"><h3>${L("Per minggu", "By week")}</h3><div class="pg-card"><div class="gwk">${perW.filter(x => x.pl).map(x => `<div><i class="f${Math.min(3, x.dn)}" title="${x.dn}/${x.pl}"></i>${WL(x.w)}</div>`).join("")}</div></div></div>`;
-    }
-  }
-
-  if (progTab === "tubuh") html += weightCard();
-
-  if (progTab === "bench") {
-    const bms = [];
-    weeks.forEach(w => w.days.forEach(d => { const s = d.session; if (s && d.type === "run" && (s.kind === "race" || /Time Trial|Dress Rehearsal/i.test(s.title))) bms.push({w, d, s}); }));
-    const bmName = s => {
-      const t = s.title.replace(/^[^A-Za-z0-9]+/, "").replace(/^RACE( DAY)?:\s*/i, "").trim();
-      const dm = t.match(/\b(HM|\d+K)\b/i), dist = dm ? dm[1].toUpperCase() : "";
-      if (/Time Trial/i.test(t)) return {n: `Time Trial ${dist === "HM" ? "Half Marathon" : dist}`, tag: "Benchmark", c: "var(--qual)"};
-      if (/Dress Rehearsal/i.test(t)) return {n: `Dress Rehearsal ${dist}`, tag: "Long run", c: "var(--long)"};
-      const [nm, rest = ""] = t.split(/\s+—\s+/);
-      const tune = /tune-up/i.test(rest);
-      return {n: nm, sub: rest.replace(/\s*\(.*?\)\s*/g, ""), tag: tune ? "Tune-up" : L("Race utama", "Race A"), c: tune ? "var(--race)" : "var(--accent)"};
-    };
-    html += `<div class="pg-card bm-list">${bms.map(({w, d, s}) => { const a = actualOn(d.date), b = bmName(s), dd = pd(d.date), left = Math.round((dd - today) / 86400000);
-      return `<div class="bm-row" style="--bc:${b.c}"><span class="rdate"><b>${dd.getDate()}</b><span>${MON[dd.getMonth()]}</span></span>
-        <div class="bm-m"><div class="bt">${esc(b.n)}</div><div class="bd"><span class="bm-tag">${b.tag}</span>${b.sub ? esc(b.sub) + " · " : ""}${fmt(s.km)} km${WSUF(w)}</div></div>
-        <div class="br">${a ? bmResult(a, s) : left >= 0 ? `<span class="bm-cd">${left}<small>${L("hari", "days")}</small></span>` : `<span class="st wait">–</span>`}</div></div>`; }).join("")}</div>`;
-  }
-
+  if (progTab === "konsisten") html += `<div class="pr-cols">${consistHTML()}${execLog()}</div>`;
+  if (progTab === "fit") { const ef = efCard(), bm = bmHTML(); html += longRunCard() + (ef || bm ? `<div class="pr-cols pr-gap">${ef ? `<div class="vsec"><h3>${L("Efisiensi aerobik", "Aerobic efficiency")}</h3>${ef}</div>` : ""}${bm}</div>` : ""); }
+  if (progTab === "tubuh") html += `<div class="pr-cols pr-body">${bodyHTML()}</div>`;
   el.innerHTML = html;
-  el.querySelectorAll(".pw-row").forEach(b => b.addEventListener("click", () => jump(b.dataset.l)));
+  el.querySelectorAll(".pr-wl").forEach(b => b.addEventListener("click", () => jump(b.dataset.l)));
   if (renderProgress._dir) animIn(el);
   if (renderProgress._dir && page) { el.classList.remove("slide-l", "slide-r"); void el.offsetWidth; el.classList.add(renderProgress._dir > 0 ? "slide-l" : "slide-r"); renderProgress._dir = 0; }
   el.querySelectorAll(".ptabs [data-ptab]").forEach(b => b.addEventListener("click", () => setProgTab(b.dataset.ptab, el, page)));
@@ -4066,12 +4155,12 @@ function kpiHTML(){
   const gd = wk.days.filter(d => d.type === "gym" && d.session && d.session.mode !== "skip"), gDone = gd.filter(d => { const k = dayState(d); return k === "done" || k === "part"; }).length;
   const m = (go, k, v, sub) => `<button class="km-i" data-go="${go}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></button>`;
   return `<div class="d-lbl"><span>${L("Ringkasan", "Summary")}</span><span class="go">›</span></div>
-    <button class="ks-wk" data-go="lari"><div class="ks-h"><div><div class="k">${cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week")}</div>
+    <button class="ks-wk" data-go="konsisten"><div class="ks-h"><div><div class="k">${cur ? L("Minggu ini", "This week") : L("Minggu pertama", "First week")}</div>
       <div class="v">${wa != null ? fmt(wa) : "–"}<small>/ ${fmt(wk.total)} km${wa != null ? ` · ${pc(wa, wk.total)}%` : ""}</small></div></div><div class="ks-gc">${gd.length ? `<b>${gDone}<small>/${gd.length}</small></b><span>gym</span>` : ""}</div></div>
       ${seg ? `<div class="ks-seg">${seg}</div>` : ""}</button>
     <div class="ks-mini">
-      ${m("lari", L("Kepatuhan", "Adherence"), nP ? `${pc(nD, nP)}<small>%</small>` : "–", L("4 minggu", "4 weeks"))}
-      ${m("lari", "Total", `${fmt(Math.round(actAll))}<small>km</small>`, `${L("dari", "of")} ${fmt(Math.round(planAll))} km`)}
+      ${m("konsisten", L("Kepatuhan", "Adherence"), nP ? `${pc(nD, nP)}<small>%</small>` : "–", L("4 minggu", "4 weeks"))}
+      ${m("konsisten", "Total", `${fmt(Math.round(actAll))}<small>km</small>`, `${L("dari", "of")} ${fmt(Math.round(planAll))} km`)}
       ${m("tubuh", L("Berat", "Weight"), lastE ? `${fmt(lastE.weight)}<small>kg</small>` : "–", lastE ? `${L("sisa", "to go")} ${fmt(Math.max(0, lastE.weight - tgt))} kg` : `${L("target", "target")} ${tgt} kg`)}
     </div>`;
 }
