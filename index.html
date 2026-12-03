@@ -2544,7 +2544,7 @@ function gymActHeroHTML(d){
   const work = ex.filter(e => !/^(warm ?up|stretch|cool ?down)/i.test(e.n)), nSets = work.reduce((t, e) => t + (e.sets ? e.sets.length : 0), 0), hr = (acts.find(a => a.hr) || {}).hr;
   return `<div class="ahero"><div class="ah-top">${stBadge("done")}<button class="shr-btn" data-share="${d.date}" aria-label="${L("Bagikan ke Story", "Share to Story")}">↗ ${L("Bagikan", "Share")}</button></div>
     <div class="ah-km">${Math.round(dur / 60)}<small>${L("menit", "min")}</small></div>
-    <div class="ah-grid"><span><b>${work.length}</b>${L("gerakan", "exercises")}</span><span><b>${nSets}${s.sets ? `<small>/${s.sets}</small>` : ""}</b>set</span><span><b>${hr || "–"}</b>${L("HR rata-rata", "avg HR")}</span></div>
+    <div class="ah-grid"><span><b>${work.length}</b>${L("gerakan", "exercises")}</span><span><b>${nSets}</b>set</span><span><b>${hr || "–"}</b>${L("HR rata-rata", "avg HR")}</span></div>
     ${ex.length ? `<div class="gx">${ex.map(e => `<div class="gx-r"><span>${esc(e.n)}</span><b>${exSummary(e.sets)}</b></div>`).join("")}</div>` : ""}</div>`;
 }
 const missHTML = () => `<div class="hmiss">${L("Tidak ada aktivitas tercatat di hari ini.", "No activity was logged on this day.")}</div>`;
@@ -3231,29 +3231,21 @@ function gymSet(s){
 // teks set yang ringkas & seragam: "30 kg × 12", "× 12", "2:30"
 const gymSetTxt = p => p.w ? `${fmt(p.w)} ${p.u} × ${p.r}` : p.r ? `${p.r} rep` : p.t;
 function shareGymData(date, w, d){
+  // realisasi apa adanya: gerakan & set yang benar-benar dikerjakan, tanpa dibandingkan dengan menu
   const acts = gymOn(date); if (!acts.length) return null;
-  const s = d ? d.session : null, plan = s && s.items ? s.items : [];
-  const norm = n => String(n).toLowerCase().split(/\s[—–-]\s/)[0].replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
-  const used = new Set();
-  const ex = acts.flatMap(a => a.ex || []).filter(e => !/^(warm ?up|stretch|cool ?down)/i.test(e.n)).map(e => {
-    const n = norm(e.n), full = String(e.n).toLowerCase();
-    const p = plan.find(i => !used.has(i) && i.name.toLowerCase() === full) || plan.find(i => !used.has(i) && norm(i.name) === n) || plan.find(i => !used.has(i) && (norm(i.name).includes(n) || n.includes(norm(i.name))));
-    if (p) used.add(p);
-    return {n: e.n, sets: (e.sets || []).map(gymSet), plan: p ? p.sets : null};
-  });
-  const missed = plan.filter(i => !used.has(i)).map(i => i.name);
+  const s = d ? d.session : null;
+  const ex = acts.flatMap(a => a.ex || []).filter(e => !/^(warm ?up|stretch|cool ?down)/i.test(e.n)).map(e => ({n: e.n, sets: (e.sets || []).map(gymSet)}));
   let vol = 0; ex.forEach(e => e.sets.forEach(x => { if (x.w && x.r) vol += (x.u === "lb" ? x.w * .4536 : x.w) * x.r; }));
   const dur = acts.reduce((t, a) => t + (a.dur || 0), 0), hrs = acts.filter(a => a.hr);
   const hr = hrs.length ? Math.round(hrs.reduce((t, a) => t + a.hr * (a.dur || 1), 0) / hrs.reduce((t, a) => t + (a.dur || 1), 0)) : null;
   const hrmax = Math.max(0, ...acts.map(a => a.hrmax || 0)) || null;
   const sets = ex.reduce((t, e) => t + e.sets.length, 0);
-  const done = plan.length > 0 && !missed.length && ex.every(e => e.plan == null || e.sets.length >= e.plan);
-  return {gym: true, date, w, d, s, acts, ex, missed, sets, vol: Math.round(vol), dur, hr, hrmax, done, title: s ? s.title : "Gym", kind: "GYM",
+  return {gym: true, date, w, d, s, acts, ex, sets, vol: Math.round(vol), dur, hr, hrmax, title: s ? s.title : "Gym", kind: "GYM",
     focus: s ? s.focus : "", acc: SH_GYM, when: shUp(LONGDAY(pd(date))), min: Math.round(dur / 60)};
 }
-// bar set: satu kotak per set, dikelompokkan per gerakan (set rencana yang tidak dikerjakan = garis tepi)
+// bar set: satu kotak per set yang dikerjakan, dikelompokkan per gerakan
 function shSetBar(c, D, y){
-  const groups = D.ex.map(e => ({done: e.sets.length, plan: Math.max(e.plan || 0, e.sets.length)})).concat(D.missed.map(() => ({done: 0, plan: 0})).filter(g => g.plan));
+  const groups = D.ex.map(e => ({done: e.sets.length, plan: e.sets.length})).filter(g => g.plan);
   const tot = groups.reduce((t, g) => t + g.plan, 0) || 1, gg = 22, g = 7, W = SH.W - SH.X * 2, bw = (W - gg * (groups.length - 1) - g * (tot - groups.length)) / tot;
   let x = SH.X;
   groups.forEach((gr, gi) => { for (let i = 0; i < gr.plan; i++) {
@@ -3273,14 +3265,13 @@ function shGymHero(c, D){
   const items = [[L("GERAKAN", "EXERCISES"), String(D.ex.length)], ["SET", String(D.sets)]];
   items.push(D.vol ? ["VOLUME", fmt(D.vol), "kg"] : [L("HR RATA2", "AVG HR"), D.hr ? String(D.hr) : "–", D.hr ? "bpm" : ""]);
   y = shStats(c, items, y);
-  if (D.done) shBadge(c, {ok: true, t: L("Menu tuntas", "Full menu done"), c: SC.green}, SH.X, y + 110);
   shFoot(c);
 }
-// G2 · CATATAN LATIHAN — semua gerakan & set, dibandingkan dengan menu
+// G2 · CATATAN LATIHAN — semua gerakan & set yang dikerjakan
 function shGymLog(c, D){
   const acc = D.acc; shBg(c, acc);
   const top = shHead(c, D, L("CATATAN LATIHAN", "WORKOUT LOG"), acc);
-  const W = SH.W - SH.X * 2, sY = SH.BOT - 250, avail = sY - 60 - (top + 36) - (D.missed.length ? 60 : 0);
+  const W = SH.W - SH.X * 2, sY = SH.BOT - 250, avail = sY - 60 - (top + 36);
   const merge = sets => { const out = []; sets.forEach(p => { const t = gymSetTxt(p), l = out[out.length - 1]; if (l && l.t === t) l.n++; else out.push({t, n: 1, p}); });
     return out.map(o => o.n < 2 ? o.t : o.p.w ? `${o.n} × ${o.p.r} · ${fmt(o.p.w)} ${o.p.u}` : o.p.r ? `${o.n} × ${o.p.r}` : `${o.n} × ${o.t}`); };
   const layout = (f, compact) => { let H = 0; const L2 = D.ex.map(e => {
@@ -3296,8 +3287,7 @@ function shGymLog(c, D){
     const hh = h - 18; c.fillStyle = SC.card; shRR(c, SH.X, y, W, hh, 24); c.fill(); c.strokeStyle = SC.line; c.lineWidth = 2; shRR(c, SH.X, y, W, hh, 24); c.stroke();
     const ty = y + 50 * f, num = String(i + 1).padStart(2, "0");
     const nw = shText(c, num, SH.X + 30, ty, {size: Math.round(24 * f), weight: 700, fam: "mono", color: acc});
-    const okP = e.plan == null ? null : e.sets.length >= e.plan, ps = e.plan == null ? `${e.sets.length} set` : `${e.sets.length}/${e.plan} set`;
-    const pw = shText(c, ps, SH.W - SH.X - 30, ty, {size: Math.round(24 * f), weight: 700, fam: "mono", color: okP == null ? SC.ink2 : okP ? SC.green : SC.amber, align: "right"});
+    const pw = shText(c, `${e.sets.length} set`, SH.W - SH.X - 30, ty, {size: Math.round(24 * f), weight: 700, fam: "mono", color: SC.ink2, align: "right"});
     shText(c, shFit(c, e.n, W - 60 - nw - 24 - pw - 30, {size: Math.round(31 * f), weight: 800}), SH.X + 30 + nw + 22, ty + 2, {size: Math.round(31 * f), weight: 800, color: SC.white});
     let x = SH.X + 30, cy = y + 72 * f; const ch = 42 * f;
     chips.forEach((t, k) => { const w = cw[k]; if (x + w > SH.W - SH.X - 30 && x > SH.X + 30) { x = SH.X + 30; cy += 54 * f; }
@@ -3305,8 +3295,6 @@ function shGymLog(c, D){
       shText(c, t, x + w / 2, cy + ch * .68, {size: Math.round(23 * f), weight: 600, fam: "mono", color: SC.white, align: "center"}); x += w + 12 * f; if (false) cy += 0; });
     y += h;
   });
-  if (D.missed.length) { c.fillStyle = SC.amber; c.beginPath(); c.arc(SH.X + 9, y + 22, 8, 0, 7); c.fill();
-    shText(c, shFit(c, `${L("Belum tercatat", "Not logged")}: ${D.missed.join(", ")}`, W - 36, {size: 24, weight: 600}), SH.X + 32, y + 31, {size: 24, weight: 600, color: SC.ink2}); }
   const st = [[L("DURASI", "DURATION"), String(D.min), L("menit", "min")]];
   if (D.vol) st.push(["VOLUME", fmt(D.vol), "kg"]);
   st.push([L("HR RATA2", "AVG HR"), D.hr ? String(D.hr) : "–", D.hr ? "bpm" : ""]);
