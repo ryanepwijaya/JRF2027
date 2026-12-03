@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "note": "Realisasi latihan dari Coros/Strava. Lari: tanggal, jarak, durasi, HR rata-rata/maks, cadence, elevasi, training load, aerobic TE, perceived effort, step workout (km, detik, HR rata-rata, HR maks, cadence) dan split per km (km, detik, HR rata-rata, HR maks). Gym: gerakan + set. Rute hanya bentuk garis ternormalisasi (0–1000, tanpa koordinat GPS) di routes/<tanggal>.json. Tanpa koordinat, jam mulai, nama/catatan aktivitas.",
  "activities": [
   {
@@ -241,6 +241,78 @@
      135,
      152
     ]
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "type": "gym",
+   "km": 0,
+   "dur": 3476,
+   "hr": null,
+   "ex": [
+    {
+     "n": "Warm Up",
+     "sets": [
+      "1:00"
+     ]
+    },
+    {
+     "n": "Pull Up",
+     "sets": [
+      "39 kg × 12",
+      "39 kg × 8",
+      "39 kg × 7",
+      "44 kg × 6"
+     ]
+    },
+    {
+     "n": "Assisted Chest Dip",
+     "sets": [
+      "39 kg × 8",
+      "44 kg × 12",
+      "44 kg × 12"
+     ]
+    },
+    {
+     "n": "Incline Dumbbell Bench Press",
+     "sets": [
+      "25 kg × 12",
+      "25 kg × 10",
+      "25 kg × 12",
+      "25 kg × 12"
+     ]
+    },
+    {
+     "n": "Bent-Over Barbell Row",
+     "sets": [
+      "20 kg × 12",
+      "20 kg × 12",
+      "20 kg × 12",
+      "20 kg × 12"
+     ]
+    },
+    {
+     "n": "Standing Dumbbell Biceps Curl",
+     "sets": [
+      "15 kg × 12",
+      "15 kg × 10",
+      "15 kg × 9"
+     ]
+    },
+    {
+     "n": "Triceps Extension",
+     "sets": [
+      "7.5 kg × 12",
+      "10 kg × 12",
+      "12.5 kg × 12"
+     ]
+    },
+    {
+     "n": "Stretch",
+     "sets": [
+      "1:30"
+     ]
+    }
    ]
   }
  ]
