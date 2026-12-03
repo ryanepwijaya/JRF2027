@@ -2192,10 +2192,10 @@ function actHeroHTML(d, st){
 }
 function gymActHeroHTML(d){
   const acts = gymOn(d.date), s = d.session, dur = acts.reduce((t, a) => t + (a.dur || 0), 0), ex = acts.flatMap(a => a.ex || []);
-  const work = ex.filter(e => !/^(warm ?up|stretch|cool ?down)/i.test(e.n)), nSets = work.reduce((t, e) => t + (e.sets ? e.sets.length : 0), 0), hr = (acts.find(a => a.hr) || {}).hr;
+  const work = ex.filter(e => !/^(warm ?up|stretch|cool ?down)/i.test(e.n)), nSets = work.reduce((t, e) => t + (e.sets ? e.sets.length : 0), 0), G = shareGymData(d.date, null, d) || {};
   return `<div class="ahero"><div class="ah-top">${stBadge("done")}<button class="shr-btn" data-share="${d.date}" aria-label="${L("Bagikan ke Story", "Share to Story")}">↗ ${L("Bagikan", "Share")}</button></div>
     <div class="ah-km">${Math.round(dur / 60)}<small>${L("menit", "min")}</small></div>
-    <div class="ah-grid"><span><b>${work.length}</b>${L("gerakan", "exercises")}</span><span><b>${nSets}</b>set</span><span><b>${hr || "–"}</b>${L("HR rata-rata", "avg HR")}</span></div>
+    <div class="ah-grid"><span><b>${work.length}</b>${L("gerakan", "exercises")}</span><span><b>${nSets}</b>set</span>${G.vol ? `<span><b>${fmt(G.vol)}</b>${L("volume kg", "volume kg")}</span>` : G.reps ? `<span><b>${G.reps}</b>rep</span>` : G.hr ? `<span><b>${G.hr}</b>${L("HR rata-rata", "avg HR")}</span>` : ""}</div>
     ${ex.length ? `<div class="gx">${ex.map(e => `<div class="gx-r"><span>${esc(e.n)}</span><b>${exSummary(e.sets)}</b></div>`).join("")}</div>` : ""}</div>`;
 }
 const missHTML = () => `<div class="hmiss">${L("Tidak ada aktivitas tercatat di hari ini.", "No activity was logged on this day.")}</div>`;
@@ -2890,8 +2890,8 @@ function shareGymData(date, w, d){
   const dur = acts.reduce((t, a) => t + (a.dur || 0), 0), hrs = acts.filter(a => a.hr);
   const hr = hrs.length ? Math.round(hrs.reduce((t, a) => t + a.hr * (a.dur || 1), 0) / hrs.reduce((t, a) => t + (a.dur || 1), 0)) : null;
   const hrmax = Math.max(0, ...acts.map(a => a.hrmax || 0)) || null;
-  const sets = ex.reduce((t, e) => t + e.sets.length, 0);
-  return {gym: true, date, w, d, s, acts, ex, sets, vol: Math.round(vol), dur, hr, hrmax, title: s ? s.title : "Gym", kind: "GYM",
+  const sets = ex.reduce((t, e) => t + e.sets.length, 0), reps = ex.reduce((t, e) => t + e.sets.reduce((u, x) => u + (x.r || 0), 0), 0);
+  return {gym: true, date, w, d, s, acts, ex, sets, reps, vol: Math.round(vol), dur, hr, hrmax, title: s ? s.title : "Gym", kind: "GYM",
     focus: s ? s.focus : "", acc: SH_GYM, when: shUp(LONGDAY(pd(date))), min: Math.round(dur / 60)};
 }
 // bar set: satu kotak per set yang dikerjakan, dikelompokkan per gerakan
@@ -2914,7 +2914,7 @@ function shGymHero(c, D){
   if (D.ex.length) { shSetBar(c, D, y);
     shText(c, `${D.ex.length} ${L("gerakan", "exercises")} · ${D.sets} set`, SH.X, y + 62, {size: 22, weight: 600, fam: "mono", color: SC.mute, ls: 1}); y += 150; } else y += 40;
   const items = [[L("GERAKAN", "EXERCISES"), String(D.ex.length)], ["SET", String(D.sets)]];
-  items.push(D.vol ? ["VOLUME", fmt(D.vol), "kg"] : [L("HR RATA2", "AVG HR"), D.hr ? String(D.hr) : "–", D.hr ? "bpm" : ""]);
+  if (D.vol) items.push(["VOLUME", fmt(D.vol), "kg"]); else if (D.reps) items.push(["REP", String(D.reps)]); else if (D.hr) items.push([L("HR RATA2", "AVG HR"), String(D.hr), "bpm"]);
   y = shStats(c, items, y);
   shFoot(c);
 }
@@ -2948,8 +2948,8 @@ function shGymLog(c, D){
   });
   const st = [[L("DURASI", "DURATION"), String(D.min), L("menit", "min")]];
   if (D.vol) st.push(["VOLUME", fmt(D.vol), "kg"]);
-  st.push([L("HR RATA2", "AVG HR"), D.hr ? String(D.hr) : "–", D.hr ? "bpm" : ""]);
-  if (D.hrmax) st.push([L("HR MAKS", "MAX HR"), String(D.hrmax), "bpm"]);
+  if (D.reps) st.push(["REP", String(D.reps)]);
+  if (D.hr) st.push([L("HR RATA2", "AVG HR"), String(D.hr), "bpm"]);
   shStats(c, st, sY, 92);
   shFoot(c);
 }
