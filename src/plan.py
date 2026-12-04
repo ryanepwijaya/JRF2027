@@ -516,24 +516,49 @@ KEYS = {1:"tue",2:"wed",5:"sat",6:"sun"}
 
 
 # ---------------- GYM (Senin lower, Kamis upper, Jumat shoulder & core; Senin & Kamis = hari puasa, gym malam setelah Isya) ----------------
-# Gerakan diambil dari log Hevy/Strava Ryan (alat yang tersedia di gym-nya). Menu A/B bergantian tiap minggu.
+# Gerakan diambil dari log Hevy/Strava Ryan (alat yang tersedia di gym-nya).
+# 10 menu (A–J) per hari, bergiliran tiap minggu. Tiap menu disusun dari slot yang sama supaya seimbang:
+#  Lower: squat/press · hinge · unilateral/isolasi · glute · betis · tibialis (+ aksesori pinggul)
+#  Upper: press dada · tarik vertikal · row · aksesori dada · biceps · triceps
+#  Shoulder & core: bahu ×2 · core ×3 · kaki bawah ringan (besok long run)
+TIB = ("Weighted Tibialis",3)
+L_ = lambda *x: list(x)
 GYM_MENU = {
   0: dict(focus="Lower Body", menus={
-      "A": [("Squat (Machine)",4),("Romanian Deadlift (Barbell)",4),("Bulgarian Split Squat (Dumbbell)",3),
-            ("Hip Thrust (Smith Machine)",3),("Standing Calf Raise (Machine)",4),("Weighted Tibialis",3)],
-      "B": [("Leg Press (Machine)",4),("Romanian Deadlift (Dumbbell)",4),("Lying Leg Curl (Machine)",3),
-            ("Hip Thrust (Dumbbell)",3),("Calf Press (Machine)",4),("Weighted Tibialis",3),("Hip Abduction (Machine)",2)]}),
+      "A": L_(("Squat (Machine)",4),("Romanian Deadlift (Barbell)",4),("Bulgarian Split Squat (Dumbbell)",3),("Hip Thrust (Smith Machine)",3),("Standing Calf Raise (Machine)",4),TIB),
+      "B": L_(("Leg Press (Machine)",4),("Romanian Deadlift (Dumbbell)",4),("Lying Leg Curl (Machine)",3),("Hip Thrust (Dumbbell)",3),("Calf Press (Machine)",4),TIB,("Hip Abduction (Machine)",2)),
+      "C": L_(("Squat (Smith Machine)",4),("Deadlift (Smith Machine)",4),("Lying Leg Curl (Machine)",3),("Hip Abduction (Machine)",3),("Standing Calf Raise (Smith)",4),TIB,("Hip Adduction (Machine)",2)),
+      "D": L_(("Bulgarian Split Squat (Dumbbell)",4),("Romanian Deadlift (Barbell)",4),("Leg Extension (Machine)",3),("Hip Thrust (Smith Machine)",3),("Standing Calf Raise (Machine)",4),TIB),
+      "E": L_(("Squat (Machine)",4),("Deadlift (Dumbbell)",4),("Lying Leg Curl (Machine)",3),("Hip Thrust (Dumbbell)",3),("Calf Press (Machine)",4),TIB,("Hip Adduction (Machine)",2)),
+      "F": L_(("Leg Press (Machine)",4),("Romanian Deadlift (Barbell)",4),("Bulgarian Split Squat (Dumbbell)",3),("Hip Abduction (Machine)",3),("Standing Calf Raise (Machine)",4),TIB),
+      "G": L_(("Squat (Smith Machine)",4),("Romanian Deadlift (Dumbbell)",4),("Leg Extension (Machine)",3),("Hip Thrust (Smith Machine)",3),("Calf Press (Machine)",4),TIB),
+      "H": L_(("Squat (Machine)",4),("Deadlift (Smith Machine)",4),("Bulgarian Split Squat (Dumbbell)",3),("Hip Thrust (Dumbbell)",3),("Standing Calf Raise (Smith)",4),TIB),
+      "I": L_(("Leg Press (Machine)",4),("Deadlift (Dumbbell)",4),("Leg Extension (Machine)",3),("Hip Thrust (Smith Machine)",3),("Standing Calf Raise (Machine)",4),TIB,("Hip Abduction (Machine)",2)),
+      "J": L_(("Bulgarian Split Squat (Dumbbell)",4),("Romanian Deadlift (Barbell)",4),("Lying Leg Curl (Machine)",3),("Hip Abduction (Machine)",3),("Calf Press (Machine)",4),TIB,("Hip Adduction (Machine)",2))}),
   3: dict(focus="Upper Body", menus={
-      "A": [("Incline Chest Press (Machine)",4),("Lat Pulldown (Cable)",4),("Seated Cable Row - V Grip (Cable)",4),
-            ("Chest Fly (Machine)",3),("Bicep Curl (Dumbbell)",3),("Triceps Rope Pushdown",3)],
-      "B": [("Incline Bench Press (Dumbbell)",4),("Pull Up (Assisted)",4),("Bent Over Row (Barbell)",4),
-            ("Chest Dip (Assisted)",3),("Bicep Curl (Cable)",3),("Triceps Extension (Dumbbell)",3)]}),
+      "A": L_(("Incline Chest Press (Machine)",4),("Lat Pulldown (Cable)",4),("Seated Cable Row - V Grip (Cable)",4),("Chest Fly (Machine)",3),("Bicep Curl (Dumbbell)",3),("Triceps Rope Pushdown",3)),
+      "B": L_(("Incline Bench Press (Dumbbell)",4),("Pull Up (Assisted)",4),("Bent Over Row (Barbell)",4),("Chest Dip (Assisted)",3),("Bicep Curl (Cable)",3),("Triceps Extension (Dumbbell)",3)),
+      "C": L_(("Chest Press (Machine)",4),("Single Arm Lat Pulldown",4),("Dumbbell Row",4),("Cable Fly Crossovers",3),("Bicep Curl (Barbell)",3),("Skullcrusher (Dumbbell)",3)),
+      "D": L_(("Bench Press (Dumbbell)",4),("Lat Pulldown (Cable)",4),("Bent Over Row (Dumbbell)",4),("Chest Fly (Machine)",3),("Bicep Curl (Dumbbell)",3),("Triceps Rope Pushdown",3)),
+      "E": L_(("Incline Chest Press (Machine)",4),("Pull Up (Assisted)",4),("Seated Cable Row - V Grip (Cable)",4),("Pullover (Dumbbell)",3),("Bicep Curl (Cable)",3),("Triceps Extension (Dumbbell)",3)),
+      "F": L_(("Incline Bench Press (Dumbbell)",4),("Single Arm Lat Pulldown",4),("Bent Over Row (Barbell)",4),("Cable Fly Crossovers",3),("Bicep Curl (Dumbbell)",3),("Skullcrusher (Dumbbell)",3)),
+      "G": L_(("Chest Press (Machine)",4),("Lat Pulldown (Cable)",4),("Dumbbell Row",4),("Chest Dip (Assisted)",3),("Bicep Curl (Barbell)",3),("Triceps Rope Pushdown",3)),
+      "H": L_(("Bench Press (Dumbbell)",4),("Pull Up (Assisted)",4),("Seated Cable Row - V Grip (Cable)",4),("Chest Fly (Machine)",3),("Bicep Curl (Cable)",3),("Skullcrusher (Dumbbell)",3)),
+      "I": L_(("Incline Chest Press (Machine)",4),("Single Arm Lat Pulldown",4),("Bent Over Row (Dumbbell)",4),("Chest Dip (Assisted)",3),("Bicep Curl (Dumbbell)",3),("Triceps Extension (Dumbbell)",3)),
+      "J": L_(("Incline Bench Press (Dumbbell)",4),("Lat Pulldown (Cable)",4),("Bent Over Row (Barbell)",4),("Pullover (Dumbbell)",3),("Bicep Curl (Cable)",3),("Triceps Rope Pushdown",3))}),
   4: dict(focus="Shoulder & Core", menus={
-      "A": [("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Plank",3),("Dead Bug",3),("Side Plank",3),
-            ("Standing Calf Raise (Machine) — ringan",3)],
-      "B": [("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Lying Leg Raise",3),("Russian Twist (Bodyweight)",3),
-            ("Superman",3),("Weighted Tibialis — ringan",2)]}),
+      "A": L_(("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Plank",3),("Dead Bug",3),("Side Plank",3),("Standing Calf Raise (Machine) — ringan",3)),
+      "B": L_(("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Lying Leg Raise",3),("Russian Twist (Bodyweight)",3),("Superman",3),("Weighted Tibialis — ringan",2)),
+      "C": L_(("Shoulder Press (Dumbbell)",3),("Lateral Raise (Dumbbell)",3),("Plank",3),("Flutter Kicks",3),("Superman",3),("Weighted Tibialis — ringan",2)),
+      "D": L_(("Seated Shoulder Press (Machine)",3),("Face Pull",3),("Dead Bug",3),("Side Plank",3),("Russian Twist (Bodyweight)",3),("Standing Calf Raise (Machine) — ringan",3)),
+      "E": L_(("Lateral Raise (Dumbbell)",4),("Front Raise (Dumbbell)",3),("Lying Leg Raise",3),("Plank",3),("Superman",3),("Weighted Tibialis — ringan",2)),
+      "F": L_(("Overhead Press (Dumbbell)",3),("Face Pull",3),("Sit Up",3),("Side Plank",3),("Dead Bug",3),("Standing Calf Raise (Machine) — ringan",3)),
+      "G": L_(("Lateral Raise (Dumbbell)",4),("Shrug (Dumbbell)",3),("Plank",3),("Russian Twist (Bodyweight)",3),("Flutter Kicks",3),("Weighted Tibialis — ringan",2)),
+      "H": L_(("Shoulder Press (Dumbbell)",3),("Face Pull",3),("Lying Leg Raise",3),("Dead Bug",3),("Superman",3),("Standing Calf Raise (Machine) — ringan",3)),
+      "I": L_(("Seated Shoulder Press (Machine)",3),("Lateral Raise (Dumbbell)",3),("Side Plank",3),("Sit Up",3),("Plank",3),("Weighted Tibialis — ringan",2)),
+      "J": L_(("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Flutter Kicks",3),("Russian Twist (Bodyweight)",3),("Dead Bug",3),("Standing Calf Raise (Machine) — ringan",3))}),
 }
+VARIANTS = "ABCDEFGHIJ"
 GYM_NOTES = {
   "f1":      {0:"Fase bangun kekuatan: 8–12 rep, beban naik bertahap, sisakan 1–2 rep.",
               3:"8–12 rep, beban naik bertahap. Fokus dada & punggung (bahu dilatih Jumat).",
@@ -607,7 +632,7 @@ def build_week(start, wk, phase, label, num):
                 entry["type"] = "holiday"
             else:
                 entry["type"] = "gym"
-                variant = "A" if (len(weeks) % 2 == 1) else "B"
+                variant = VARIANTS[(len(weeks) + 1) % len(VARIANTS)]   # minggu ini (W pertama) = B, lalu C, D, … J, A
                 entry["session"] = gym_session(label, phase, wk["block"], i, variant, ram)
         else:
             key = KEYS[i]
