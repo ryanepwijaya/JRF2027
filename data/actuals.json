@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "note": "Realisasi latihan dari Coros/Strava. Lari: tanggal, jarak, durasi, HR rata-rata/maks, cadence, elevasi, training load, aerobic TE, perceived effort, step workout (km, detik, HR rata-rata, HR maks, cadence) dan split per km (km, detik, HR rata-rata, HR maks). Gym: gerakan + set. Rute hanya bentuk garis ternormalisasi (0–1000, tanpa koordinat GPS) di routes/<tanggal>.json. Tanpa koordinat, jam mulai, nama/catatan aktivitas.",
  "activities": [
   {
@@ -305,6 +305,79 @@
       "7.5 kg × 12",
       "10 kg × 12",
       "12.5 kg × 12"
+     ]
+    },
+    {
+     "n": "Stretch",
+     "sets": [
+      "1:30"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "type": "gym",
+   "km": 0,
+   "dur": 3047,
+   "hr": null,
+   "ex": [
+    {
+     "n": "Warm Up",
+     "sets": [
+      "1:00"
+     ]
+    },
+    {
+     "n": "Face Pull",
+     "sets": [
+      "36 kg × 12",
+      "36 kg × 12",
+      "36 kg × 12",
+      "36 kg × 12"
+     ]
+    },
+    {
+     "n": "Lateral Raise",
+     "sets": [
+      "14 kg × 12",
+      "14 kg × 12",
+      "14 kg × 12",
+      "14 kg × 12"
+     ]
+    },
+    {
+     "n": "Lying Straight Leg Raise",
+     "sets": [
+      "× 12",
+      "× 12",
+      "× 12",
+      "× 12"
+     ]
+    },
+    {
+     "n": "Russian Twist",
+     "sets": [
+      "× 12",
+      "× 12",
+      "× 12",
+      "× 12"
+     ]
+    },
+    {
+     "n": "Superman",
+     "sets": [
+      "× 12",
+      "× 12",
+      "× 12"
+     ]
+    },
+    {
+     "n": "Plank",
+     "sets": [
+      "1:00",
+      "1:00",
+      "1:00"
      ]
     },
     {

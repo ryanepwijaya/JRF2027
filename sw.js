@@ -1,5 +1,5 @@
-// Service worker Training Block · Ryan — dibuat otomatis oleh build.py (versi: 5fb62dbe58)
-const CACHE = "jrf2027-5fb62dbe58";
+// Service worker Training Block · Ryan — dibuat otomatis oleh build.py (versi: cb82fa2b20)
+const CACHE = "jrf2027-cb82fa2b20";
 const CORE = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png"];
 
 self.addEventListener("install", e => {
