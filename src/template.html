@@ -3361,9 +3361,13 @@ function realHTML(d){
 // realisasi gym: durasi + gerakan & set dari Strava/Hevy
 function exSummary(sets){
   if (!sets || !sets.length) return "";
-  const same = sets.every(x => x === sets[0]);
-  if (same) { const m = sets[0].match(/^(.+?)\s*×\s*(\d+)$/); return m ? `${sets.length} × ${m[2]}<small> · ${esc(m[1])}</small>` : `${sets.length > 1 ? sets.length + " × " : ""}${esc(sets[0])}`; }
-  return sets.map(esc).join(" · ");
+  // set tanpa beban (mis. "× 12") = bodyweight: cukup jumlah rep
+  const P = sets.map(gymSet), same = sets.every(x => x === sets[0]), n = sets.length;
+  if (same) { const p = P[0];
+    if (p.w) return `${n} × ${p.r}<small> · ${fmt(p.w)} ${p.u}</small>`;
+    if (p.r) return `${n > 1 ? n + " × " : ""}${p.r}<small> rep</small>`;
+    return `${n > 1 ? n + " × " : ""}${esc(p.t)}`; }
+  return P.map(p => esc(gymSetTxt(p))).join(" · ");
 }
 function gymActHTML(acts){
   if (!acts || !acts.length) return "";

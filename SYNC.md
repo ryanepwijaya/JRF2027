@@ -18,7 +18,8 @@ Tidak ada orang yang menunggu: JANGAN bertanya, kerjakan sampai selesai dengan k
 Dasar (semua aktivitas):
 `{"date": "YYYY-MM-DD" (lokal Asia/Jakarta), "type": "run" | "gym", "km": 2 desimal (gym = 0), "dur": workout time dalam detik (int), "hr": HR rata-rata (int) atau null}`
 
-Gym: tambah `"ex": [{"n": nama gerakan, "sets": ["30 kg × 12", ...] atau ["2:30"] untuk durasi}]` dari Strava (`get_strength_workout_details` kalau ada).
+Gym: tambah `"ex": [{"n": nama gerakan, "sets": [...]}]`. **Sumber utama: deskripsi aktivitas Strava yang ditulis Hevy** (format `Nama Gerakan` lalu `Set 1: 36 kg x 12`), supaya nama gerakan sama persis dengan di aplikasi Hevy (mis. "Lateral Raise (Dumbbell)", "Pull Up (Assisted)", "Stretching"). Abaikan catatan dalam tanda kutip dan "@ x rpe". Hanya kalau deskripsi kosong, pakai `get_strength_workout_details`.
+  - Format set: berbeban `"36 kg × 12"`; tanpa beban (bodyweight) `"× 12"`; durasi `"1:00"` (menit:detik). Tulis apa adanya, jangan dicocokkan dengan menu.
 
 Lari dari Coros: untuk tiap lari panggil `getActivityDetail` **dan** `queryActivityLapData` (labelId + sportType), lalu tambah:
 - dari `getActivityDetail`: `cad` (Average Cadence, int), `elev` (Elevation Gain m, int), `load` (Training Load, int), `te` (Aerobic TE, 1 desimal), `feel` (Perceived Effort persis teks Coros, mis. "Very Easy"; null kalau tidak ada).

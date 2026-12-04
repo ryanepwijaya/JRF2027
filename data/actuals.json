@@ -257,7 +257,7 @@
      ]
     },
     {
-     "n": "Pull Up",
+     "n": "Pull Up (Assisted)",
      "sets": [
       "39 kg × 12",
       "39 kg × 8",
@@ -266,7 +266,7 @@
      ]
     },
     {
-     "n": "Assisted Chest Dip",
+     "n": "Chest Dip (Assisted)",
      "sets": [
       "39 kg × 8",
       "44 kg × 12",
@@ -274,7 +274,7 @@
      ]
     },
     {
-     "n": "Incline Dumbbell Bench Press",
+     "n": "Incline Bench Press (Dumbbell)",
      "sets": [
       "25 kg × 12",
       "25 kg × 10",
@@ -283,7 +283,7 @@
      ]
     },
     {
-     "n": "Bent-Over Barbell Row",
+     "n": "Bent Over Row (Barbell)",
      "sets": [
       "20 kg × 12",
       "20 kg × 12",
@@ -292,7 +292,7 @@
      ]
     },
     {
-     "n": "Standing Dumbbell Biceps Curl",
+     "n": "Bicep Curl (Dumbbell)",
      "sets": [
       "15 kg × 12",
       "15 kg × 10",
@@ -300,7 +300,7 @@
      ]
     },
     {
-     "n": "Triceps Extension",
+     "n": "Triceps Extension (Dumbbell)",
      "sets": [
       "7.5 kg × 12",
       "10 kg × 12",
@@ -308,7 +308,7 @@
      ]
     },
     {
-     "n": "Stretch",
+     "n": "Stretching",
      "sets": [
       "1:30"
      ]
@@ -338,7 +338,7 @@
      ]
     },
     {
-     "n": "Lateral Raise",
+     "n": "Lateral Raise (Dumbbell)",
      "sets": [
       "14 kg × 12",
       "14 kg × 12",
@@ -347,7 +347,7 @@
      ]
     },
     {
-     "n": "Lying Straight Leg Raise",
+     "n": "Lying Leg Raise",
      "sets": [
       "× 12",
       "× 12",
@@ -356,7 +356,7 @@
      ]
     },
     {
-     "n": "Russian Twist",
+     "n": "Russian Twist (Bodyweight)",
      "sets": [
       "× 12",
       "× 12",
@@ -381,7 +381,7 @@
      ]
     },
     {
-     "n": "Stretch",
+     "n": "Stretching",
      "sets": [
       "1:30"
      ]
