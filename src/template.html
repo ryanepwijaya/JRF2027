@@ -1713,6 +1713,9 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .pr-chart .wl{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .pr-chart .wd{fill:var(--accent);stroke:var(--paper);stroke-width:2}
 .pr-goal{margin-top:14px}
+.pr-chart .gp{stroke:color-mix(in srgb,var(--ok) 65%,transparent);stroke-width:1.5;stroke-dasharray:2 4}
+.pr-chart .gt{fill:var(--ok)}
+.pr-cnt.good{color:var(--ok)} .pr-cnt.bad{color:var(--race)}
 .pr-goal .pg-bar i{background:var(--ok)}
 .pr-gl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink3)}
 .pr-empty{text-align:center;font-size:14px;font-weight:600;color:var(--ink2);padding:22px}
@@ -3712,26 +3715,38 @@ function extraActHTML(iso, plannedType){
 function bodyHTML(){
   const E = (BODY.entries || []).filter(e => e.weight != null).sort((x, y) => x.date < y.date ? -1 : 1), tgt = BODY.target_kg || 63;
   if (!E.length) return `<div class="pg-card pr-empty">${L("Belum ada data berat badan", "No weight data yet")}</div>`;
+  // tenggat target berat = awal Training Block (BLK0)
+  const due = BODY.target_date || (BLK0 && BLK0.start), dueD = due ? pd(due) : null;
   const first = E[0], last = E[E.length - 1], lost = Math.round((first.weight - last.weight) * 10) / 10, need = first.weight - tgt;
   const pct = need > 0 ? Math.max(0, Math.min(100, lost / need * 100)) : 100, rem = Math.max(0, Math.round((last.weight - tgt) * 10) / 10);
+  const wkLeft = dueD ? Math.max(0, (dueD - pd(isoToday)) / 864e5 / 7) : null, needRate = wkLeft ? rem / wkLeft : null;
+  // jalur rencana: garis lurus dari berat awal ke target di tenggat; status = posisi sekarang vs jalur
+  const planAt = dt => dueD ? first.weight - (first.weight - tgt) * Math.min(1, Math.max(0, (pd(dt) - pd(first.date)) / (dueD - pd(first.date)))) : null;
+  const gap = dueD && E.length > 1 ? Math.round((last.weight - planAt(last.date)) * 10) / 10 : null;
   let chart = "";
   {
-    const W = DESK() ? 620 : 320, H = DESK() ? 150 : 110, T = 12, Bm = 16, Lx = 6, R = 6;
+    const W = DESK() ? 620 : 320, H = DESK() ? 150 : 120, T = 12, Bm = 16, Lx = 6, R = 6;
     const ws = E.map(e => e.weight).concat([tgt]), mx = Math.max(...ws) + .5, mn = Math.min(...ws) - .5;
-    const t0 = pd(first.date).getTime(), t1 = Math.max(t0 + 1, pd(last.date).getTime());
-    const X = e => Lx + (pd(e.date).getTime() - t0) / (t1 - t0) * (W - Lx - R), Y = v => T + (mx - v) / (mx - mn) * (H - T - Bm);
-    chart = `<svg class="pr-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Berat badan", "Weight")}">
-      <line class="tg" x1="${Lx}" x2="${W - R}" y1="${Y(tgt)}" y2="${Y(tgt)}"/><text class="tk" x="${W - R}" y="${Y(tgt) - 4}" text-anchor="end" style="fill:var(--ok)">${fmt(tgt)} kg</text>
-      <polyline class="wl" points="${E.map(e => X(e) + "," + Y(e.weight)).join(" ")}"/>${E.map(e => `<circle class="wd" cx="${X(e)}" cy="${Y(e.weight)}" r="3.5"/>`).join("")}
-      <text class="tk" x="${Lx}" y="${H - 2}">${fd(first.date)}</text>${E.length > 1 ? `<text class="tk" x="${W - R}" y="${H - 2}" text-anchor="end">${fd(last.date)}</text>` : ""}</svg>`;
+    const t0 = pd(first.date).getTime(), t1 = Math.max(t0 + 1, dueD ? dueD.getTime() : pd(last.date).getTime());
+    const XT = t => Lx + (t - t0) / (t1 - t0) * (W - Lx - R), X = e => XT(pd(e.date).getTime()), Y = v => T + (mx - v) / (mx - mn) * (H - T - Bm);
+    const nowX = XT(pd(isoToday).getTime());
+    chart = `<svg class="pr-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Berat badan vs jalur target", "Weight vs target path")}">
+      <line class="tg" x1="${Lx}" x2="${W - R}" y1="${Y(tgt)}" y2="${Y(tgt)}"/>
+      ${dueD ? `<line class="gp" x1="${X(first)}" y1="${Y(first.weight)}" x2="${XT(t1)}" y2="${Y(tgt)}"/><circle class="gt" cx="${XT(t1) - 1}" cy="${Y(tgt)}" r="4"/><line class="now" x1="${nowX}" x2="${nowX}" y1="${T}" y2="${H - Bm}"/>` : ""}
+      <text class="tk" x="${W - R}" y="${Y(tgt) - 7}" text-anchor="end" style="fill:var(--ok)">${fmt(tgt)} kg${dueD ? " · " + fd(due) : ""}</text>
+      ${E.length > 1 ? `<polyline class="wl" points="${E.map(e => X(e) + "," + Y(e.weight)).join(" ")}"/>` : ""}${E.map(e => `<circle class="wd" cx="${X(e)}" cy="${Y(e.weight)}" r="3.5"/>`).join("")}
+      <text class="tk" x="${Lx}" y="${H - 2}">${fd(first.date)}</text>${dueD ? `<text class="tk" x="${W - R}" y="${H - 2}" text-anchor="end">${fd(due)}</text>` : ""}</svg>`;
   }
   const delta = E.length > 1 && lost ? `<div class="pr-delta ${lost > 0 ? "good" : "bad"}">${lost > 0 ? "−" : "+"}${fmt(Math.abs(lost))} kg</div>` : "";
+  const track = gap == null ? "" : gap <= .3 ? `<div class="pr-delta good">${L("Sesuai jalur", "On track")}</div>` : `<div class="pr-delta bad">${L(`${fmt(gap)} kg di atas jalur`, `${fmt(gap)} kg above path`)}</div>`;
   return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Berat badan", "Weight")}</div><div class="pr-big">${fmt(last.weight)}<small>kg</small></div></div>
-      <div class="pr-side">${delta}<div class="k">${L("sisa", "to go")} <b>${fmt(rem)} kg</b></div></div></div>
+      <div class="pr-side">${delta}<div class="k">${L("sisa", "to go")} <b>${fmt(rem)} kg</b></div>${dueD ? `<div class="k">${L(`${Math.ceil(wkLeft)} mgg lagi`, `${Math.ceil(wkLeft)} wk left`)}</div>` : ""}${track}</div></div>
     ${chart}
-    <div class="pr-goal"><div class="pg-bar"><i style="width:${pct}%"></i></div><div class="pr-gl"><span>${fmt(first.weight)} kg · ${fd(first.date)}</span><span>target ${fmt(tgt)} kg</span></div></div>
+    <div class="pr-goal"><div class="pg-bar"><i style="width:${pct}%"></i></div><div class="pr-gl"><span>${fmt(first.weight)} kg · ${fd(first.date)}</span><span>${fmt(tgt)} kg${dueD ? " · Training Block " + fd(due) : ""}</span></div></div>
     ${(() => { const pj = bodyProj(E, tgt), cell = (k, v) => `<div><div class="k">${k}</div><b>${v}</b></div>`;
-      return `<div class="pr-mini">${cell(L("Laju", "Rate"), pj ? `${pj.rate < 0 ? "−" : "+"}${fmt(Math.round(Math.abs(pj.rate) * 100) / 100)}<small> ${L("kg/mgg", "kg/wk")}</small>` : prNA(`${E.length}/3 ${L("timbangan", "weigh-ins")}`))}${cell(L(`Perkiraan ${fmt(tgt)} kg`, `Reach ${fmt(tgt)} kg`), pj && pj.when ? `${MON[pj.when.getMonth()]}<small> ${pj.when.getFullYear()}</small>` : prNA())}${cell(L("Turun", "Lost"), E.length > 1 ? `${fmt(Math.abs(lost))}<small> kg</small>` : prNA())}</div>`; })()}</div>${compHTML(E)}`;
+      const late = pj && pj.when && dueD ? Math.round((pj.when - dueD) / 864e5 / 7) : null;
+      const when = pj && pj.when ? `${MON[pj.when.getMonth()]}<small> ${pj.when.getFullYear()}</small>${late != null ? `<span class="pr-cnt ${late > 0 ? "bad" : "good"}">${late > 0 ? L(`telat ±${late} mgg`, `±${late} wk late`) : L("sebelum tenggat", "before deadline")}</span>` : ""}` : prNA(pj ? L("berat belum turun", "not dropping yet") : "");
+      return `<div class="pr-mini">${cell(L("Perlu turun", "Needed"), needRate != null ? `−${fmt(Math.round(needRate * 100) / 100)}<small> ${L("kg/mgg", "kg/wk")}</small>` : prNA())}${cell(L("Laju sekarang", "Current rate"), pj ? `${pj.rate < 0 ? "−" : "+"}${fmt(Math.round(Math.abs(pj.rate) * 100) / 100)}<small> ${L("kg/mgg", "kg/wk")}</small>` : prNA(`${E.length}/3 ${L("timbangan", "weigh-ins")}`))}${cell(L(`Perkiraan ${fmt(tgt)} kg`, `Reach ${fmt(tgt)} kg`), when)}</div>`; })()}</div>${compHTML(E)}`;
 }
 function compHTML(E){
   const C = E.filter(e => e.bodyfat != null || e.smm != null);
