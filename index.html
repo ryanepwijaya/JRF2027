@@ -4653,7 +4653,14 @@ document.body.dataset.view = "home";
   });
   document.addEventListener("click", e => { if (!tip.hidden && !tip.contains(e.target)) tip.hidden = true; });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+    // Versi baru ter-deploy → SW baru aktif (skipWaiting + claim) → muat ulang sekali. Dicek tiap app kembali dibuka.
+    const hadCtl = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadCtl && !reloaded) { reloaded = true; location.reload(); } });
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").then(reg => {
+      const chk = () => reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") chk(); });
+      setInterval(chk, 30 * 60 * 1000);
+    }).catch(() => {}));
   }
 })();
 
