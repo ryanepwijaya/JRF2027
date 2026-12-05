@@ -5179,9 +5179,11 @@ renderDash(); loadWx();
 // ---------- SWIPE kiri/kanan (HP) ----------
 (function(){
   let x0 = 0, y0 = 0, t0 = 0, ok = false;
-  const NO = ".ptabs, .toolbar, .tabs, svg, .sheet, .sheet-back, .bnav, input, textarea, .pin-ov, .wx-grid, .jbar";
+  const NO = ".ptabs, .toolbar, .tabs, svg, .sheet, .sheet-back, .bnav, input, textarea, .pin-ov, .wx-grid, .jbar, .pr-recs";
+  // sentuhan di dalam elemen yang bisa digeser horizontal (deret kartu, tabel lebar) tidak memicu ganti halaman/tab
+  const inHScroll = el => { for (; el && el !== document.body; el = el.parentElement) { if (el.scrollWidth > el.clientWidth + 2) { const o = getComputedStyle(el).overflowX; if (o === "auto" || o === "scroll") return true; } } return false; };
   document.addEventListener("touchstart", e => {
-    ok = isMobile() && e.touches.length === 1 && ["today", "progress", "program"].includes(curView) && !e.target.closest(NO) && !document.body.classList.contains("sheet-open");
+    ok = isMobile() && e.touches.length === 1 && ["today", "progress", "program"].includes(curView) && !e.target.closest(NO) && !inHScroll(e.target) && !document.body.classList.contains("sheet-open");
     if (!ok) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
   }, {passive: true});
   document.addEventListener("touchend", e => {
