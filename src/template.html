@@ -2924,6 +2924,30 @@ function shGroups(rows){
     if (last && last.k === k) { last.km += r.a[0]; last.rows.push(r); } else g.push({k, km: r.a[0], rows: [r]}); });
   return g;
 }
+// split per km → bagian sesi (WU / inti / CD), dari jarak step workout. Batasnya digambar sebagai garis tipis.
+function shSegs(D){
+  const S = D.a && D.a.splits; if (!D.rows || !S || !S.length) return null;
+  const G = shGroups(D.rows); if (G.length < 2) return null;
+  let t = 0; const ends = G.map(g => (t += g.km));
+  let cum = 0; const of = S.map(v => { const mid = cum + v[0] / 2; cum += v[0]; const i = ends.findIndex(e => mid <= e + .02); return i < 0 ? G.length - 1 : i; });
+  const lab = gi => `${G[gi].k === "wu" ? "WU" : G[gi].k === "cd" ? "CD" : "MAIN"} · ${fmt(Math.round(G[gi].km * 10) / 10)} km`;
+  return {G, of, lab, n: new Set(of).size};
+}
+// grafik batang vertikal: garis tipis di batas bagian + label bagian di atasnya
+function shSegLines(c, SG, x0, cw, yTop, yBot, acc, mute, line){
+  let st = 0;
+  SG.of.forEach((g, i) => { const last = i === SG.of.length - 1 || SG.of[i + 1] !== g; if (!last) return;
+    const xa = x0 + st * cw, xb = x0 + (i + 1) * cw, gk = SG.G[g].k, lab = SG.lab(g), o = {size: 20, weight: 700, fam: "mono", color: gk === "main" ? acc : mute, ls: 1};
+    const short = (gk === "wu" ? "WU" : gk === "cd" ? "CD" : "MAIN");
+    // label penuh ("WU · 1,5 km"); kalau bagian sempit: rata kiri (bagian pertama) / kanan (bagian terakhir), selain itu disingkat
+    const lw = shMeasure(c, lab, o), first = st === 0, lastG = i === SG.of.length - 1;
+    if (lw <= xb - xa - 8) shText(c, lab, (xa + xb) / 2, yTop, Object.assign(o, {align: "center"}));
+    else if (first) shText(c, lab, xa, yTop, Object.assign(o, {align: "left"}));
+    else if (lastG) shText(c, lab, xb, yTop, Object.assign(o, {align: "right"}));
+    else shText(c, short, (xa + xb) / 2, yTop, Object.assign(o, {align: "center"}));
+    if (i < SG.of.length - 1) { c.fillStyle = line; c.fillRect(xb - 1, yTop + 14, 2, yBot - yTop - 14); }
+    st = i + 1; });
+}
 // bar struktur sesi, panjang sesuai km realisasi (seperti kartu sesi di app)
 function shStruct(c, D, y, acc){
   const rows = D.rows, tot = rows.reduce((t, r) => t + r.a[0], 0) || 1, W = SH.W - SH.X * 2, gap = 8;
@@ -3110,20 +3134,26 @@ function shSplits(c, D){
   let cum = 0; const lab = S.map(v => { cum += v[0]; const r = Math.round(cum * 10) / 10; return fmt(r); });
   const sY = SH.BOT - 290, y0 = top + 70, y1 = sY - 90, n = S.length;
   const rel = p => p ? (slow - p) / (slow - fast || 1) : 0;
+  const SG = shSegs(D), HD = SG ? 50 : 0;
   if (n <= 16) {
-    const rh = Math.min(96, (y1 - y0) / n), bx = SH.X + 92, hrW = 130, bw = SH.W - SH.X - hrW - bx, bh = Math.round(rh * .66);
+    const rh = Math.min(96, (y1 - y0 - (SG ? SG.n * HD : 0)) / n), bx = SH.X + 92, hrW = 130, bw = SH.W - SH.X - hrW - bx, bh = Math.round(rh * .66);
+    let yc = y0;
     shText(c, "KM", bx - 26, y0 - 22, {size: 20, weight: 600, fam: "mono", color: SC.mute, align: "right", ls: 2});
     shText(c, "PACE", bx, y0 - 22, {size: 20, weight: 600, fam: "mono", color: SC.mute, ls: 2});
     shText(c, "HR", SH.W - SH.X, y0 - 22, {size: 20, weight: 600, fam: "mono", color: SC.mute, align: "right", ls: 2});
     S.forEach((v, i) => {
-      const yy = y0 + i * rh, mid = yy + bh / 2, w = bw * (.42 + .58 * rel(sp[i])), best = i === fi;
+      if (SG && (i === 0 || SG.of[i] !== SG.of[i - 1])) { // judul bagian + garis tipis batas
+        const g = SG.G[SG.of[i]], lw = shText(c, SG.lab(SG.of[i]), SH.X, yc + 30, {size: 21, weight: 700, fam: "mono", color: g.k === "main" ? acc : SC.mute, ls: 1});
+        c.fillStyle = shA(SC.ink2, .3); c.fillRect(SH.X + lw + 16, yc + 22, SH.W - SH.X * 2 - lw - 16, 2); yc += HD; }
+      const yy = yc, mid = yy + bh / 2, w = bw * (.42 + .58 * rel(sp[i])), best = i === fi; yc += rh;
       shText(c, lab[i], bx - 26, mid + 9, {size: 26, weight: 600, fam: "mono", color: best ? SC.white : SC.mute, align: "right"});
       c.fillStyle = best ? acc : shA(acc, .22); shRR(c, bx, yy, w, bh, Math.min(14, bh / 2)); c.fill();
       shText(c, shP(sp[i]), bx + 20, mid + bh * .26, {size: Math.round(bh * .74), weight: 800, fam: "disp", color: best ? SC.bg : SC.white});
       shText(c, v[2] ? String(v[2]) : "–", SH.W - SH.X, mid + 9, {size: 26, weight: 600, fam: "mono", color: SC.ink2, align: "right"});
     });
   } else {
-    const gap = 6, cw = (SH.W - SH.X * 2) / n, H = y1 - y0 - 50;
+    const gap = 6, cw = (SH.W - SH.X * 2) / n, H = y1 - y0 - 50 - (SG ? 90 : 0);
+    if (SG) shSegLines(c, SG, SH.X, cw, y1 - 50 - H - 74, y1 - 40, acc, SC.mute, shA(SC.ink2, .4));
     S.forEach((v, i) => {
       const h = H * (.3 + .7 * rel(sp[i])), x = SH.X + i * cw, best = i === fi;
       c.fillStyle = best ? acc : shA(acc, .3); shRR(c, x + gap / 2, y1 - 50 - h, cw - gap, h, Math.min(10, (cw - gap) / 2)); c.fill();
@@ -3284,9 +3314,10 @@ function shTable(c, D){
   const cols = c0 => two ? {xK: c0 + 70, xP: c0 + 96, bx: null, xH: c0 + colW - 14, xM: null} : {xK: c0 + 96, xP: c0 + 130, bx: c0 + 290, bw: 330, xH: c0 + W - 120, xM: c0 + W};
   for (let k = 0; k < (two ? 2 : 1); k++) { const C = cols(SH.X + k * (colW + 36));
     [["KM", C.xK, "right"], ["PACE", C.xP, "left"], [two ? `HR / ${L("MAKS", "MAX")}` : "HR", C.xH, "right"], [L("MAKS", "MAX"), C.xM, "right"]].forEach(([t, x, al]) => { if (x != null) shText(c, t, x, y0 - 18, {size: 19, weight: 600, fam: "mono", color: SC.mute, align: al, ls: 2}); }); }
-  let cum = 0;
+  let cum = 0; const SG = shSegs(D);
   S.forEach((v, i) => { const prev = cum; cum += v[0]; const col = two && i >= per ? 1 : 0, C = cols(SH.X + col * (colW + 36)), x0 = SH.X + col * (colW + 36), ri = i - col * per;
     const yy = y0 + ri * rh, mid = yy + rh / 2, k = stepAt((prev + cum) / 2), main = isMain(k) || k === "work";
+    if (SG && i > 0 && ri > 0 && SG.of[i] !== SG.of[i - 1]) { c.fillStyle = shA(acc, .7); c.fillRect(x0, yy - 1, colW, 2); }
     if (ri % 2 === 0) { c.fillStyle = "rgba(255,255,255,.03)"; shRR(c, x0, yy + 2, colW, rh - 4, 12); c.fill(); }
     c.fillStyle = main ? acc : k === "rec" ? shA(acc, .35) : "rgba(174,185,204,.35)"; shRR(c, x0, yy + 6, 6, rh - 12, 3); c.fill();
     const fs = Math.round(26 * f);
@@ -3298,8 +3329,10 @@ function shTable(c, D){
     shText(c, v[2] ? String(v[2]) : "–", hx, mid + fs * .36, {size: fs, weight: 700, fam: "mono", color: hot ? SC.red : SC.white, align: "right"});
     if (C.xM != null) shText(c, v[3] ? String(v[3]) : "–", C.xM, mid + fs * .36, {size: fs, weight: 600, fam: "mono", color: SC.mute, align: "right"}); });
   const ly = y0 + per * rh + 44;
-  if (D.rows) { let lx = SH.X; [[acc, L("inti", "main")], ["rgba(174,185,204,.5)", "WU / CD"]].forEach(([col, t]) => { c.fillStyle = col; shRR(c, lx, ly - 16, 6, 20, 3); c.fill(); lx += 20 + shText(c, t, lx + 18, ly, {size: 20, weight: 600, fam: "mono", color: SC.mute}) + 40; });
-    if (cap) shText(c, `HR ${L("merah", "red")} > ${cap}`, lx, ly, {size: 20, weight: 600, fam: "mono", color: SC.mute}); }
+  if (D.rows) { let lx = SH.X;
+    const items = SG ? SG.G.map((g, gi) => [g.k === "main" ? acc : "rgba(174,185,204,.5)", SG.lab(gi)]) : [[acc, L("inti", "main")], ["rgba(174,185,204,.5)", "WU / CD"]];
+    items.forEach(([col, t]) => { c.fillStyle = col; shRR(c, lx, ly - 16, 6, 20, 3); c.fill(); lx += 20 + shText(c, t, lx + 18, ly, {size: 20, weight: 600, fam: "mono", color: SC.mute}) + 34; });
+    if (cap && lx < SH.W - SH.X - 200) shText(c, `HR ${L("merah", "red")} > ${cap}`, lx, ly, {size: 20, weight: 600, fam: "mono", color: SC.mute}); }
   shStats(c, [[L("RATA-RATA", "AVERAGE"), shP(D.pace), "/km"], [L("TERCEPAT", "FASTEST"), shP(fast), "/km"], [L("TERLAMBAT", "SLOWEST"), shP(slow), "/km"], [L("HR RATA2", "AVG HR"), a.hr ? String(a.hr) : "–"]], sY, 84);
   shFoot(c);
 }
@@ -3369,7 +3402,8 @@ function tpR3(c, D, P){
 function tpR4(c, D, P){
   const S = D.a.splits, sp = S.map(v => v[0] ? v[1] / v[0] : null), ok = sp.filter(Boolean), fast = Math.min(...ok), slow = Math.max(...ok), fi = sp.indexOf(fast), n = S.length;
   let y = tpTag(c, D, P, TP.PAD + 28) + 60;
-  const H = 300, gap = n > 24 ? 5 : 10, cw = tpW() / n, rel = p => p ? (slow - p) / (slow - fast || 1) : 0, top = y + 64;
+  const SG = shSegs(D), H = 300, gap = n > 24 ? 5 : 10, cw = tpW() / n, rel = p => p ? (slow - p) / (slow - fast || 1) : 0, top = y + 64 + (SG ? 56 : 0);
+  if (SG) shSegLines(c, SG, TP.X, cw, top - 78, top + H, P.acc, P.mute, P.faint);
   shText(c, shP(fast), TP.X + fi * cw + cw / 2, top - 18, {size: 46, weight: 800, fam: "disp", color: P.ink, align: fi < 2 ? "left" : fi > n - 3 ? "right" : "center"});
   S.forEach((v, i) => { const h = H * (.28 + .72 * rel(sp[i])), x = TP.X + i * cw;
     c.fillStyle = i === fi ? P.acc : shA(P.acc, .45); shRR(c, x + gap / 2, top + H - h, cw - gap, h, Math.min(12, (cw - gap) / 2)); c.fill(); });

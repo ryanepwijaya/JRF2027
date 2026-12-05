@@ -132,7 +132,7 @@ Angka diikuti satuan kecil: `56<small>hari lagi</small>`, `6,5<small> km</small>
 | Menu bawah (HP) | `.bnav` | item aktif: pill oranye transparan + glow di belakang ikon, label oranye tebal; tombol tengah (Hari ini) oranye penuh **hanya saat aktif**, selain itu bulatan gelap bertepi oranye; tinggi diukur JS → `--bnav-h` (sheet, toast, padding halaman mengikuti) |
 | Sheet | `.sheet-back > .sheet` | berhenti di atas menu bawah; tap menu menutup sheet |
 | Card share (Transparan) | canvas `TP_TPL`, `tpRender`, `tpPal`; sheet `.shr-mode` (tab Story / Transparan), `.shr-tp .tpf` (pratinjau kotak-kotak), `.shr-ink` | stiker PNG tanpa latar, dipotong rapat ke isi; 6 tingkat data (lari: Jarak → Tiga angka → Sesi → Split → Rute → Lengkap; gym: Durasi → Tiga angka → Sesi → Set → Daftar gerakan → Lengkap), tingkat tanpa data disembunyikan; teks **Putih** (bayangan halus) atau **Gelap** (aksen memakai `TOK.onLight` = token tema terang); aksi **Salin** (clipboard PNG) & **Simpan** (share sheet / unduh) |
-| Card share (Story) | canvas `SH_TPL` | 1080×1920, zona aman atas 300 / bawah 1580, latar `shBg` (glow warna sesi + grid titik + peta), satu card = satu ide; gym ungu |
+| Card share (Story) | canvas `SH_TPL` | 1080×1920, zona aman atas 300 / bawah 1580, latar `shBg` (glow warna sesi + grid titik + peta), satu card = satu ide; gym ungu. Split lari (`shSplits`, `shTable`, stiker `tpR4`): bagian WU / MAIN / CD ditandai garis tipis di batasnya + label "WU · 1,5 km" (`shSegs`, `shSegLines`; jarak dari step workout, label inti pakai warna sesi, lainnya `ink3`) |
 
 ### 6.1 Halaman Progres
 
