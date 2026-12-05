@@ -1727,6 +1727,16 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
   .pr-cols.pr-gap{margin-top:16px}
   .pr-body .cgrid{grid-template-columns:repeat(4,1fr)}
 }
+/* ---------- SHARE · mode transparan (stiker PNG, lihat DESIGN.md · Card share) ---------- */
+.shr-mode{position:static;margin:2px 0 14px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--s3)}
+.shr-tp figure .tpf{display:grid;place-items:center;aspect-ratio:9/16;padding:22px;border-radius:18px;background:repeating-conic-gradient(var(--dk-paper) 0 25%, var(--dk-deep) 0 50%) 0 0/28px 28px;box-shadow:inset 0 0 0 1px var(--line)}
+.shr-tp.ink-dark figure .tpf{background:repeating-conic-gradient(var(--dk-hi) 0 25%, var(--dk-track) 0 50%) 0 0/28px 28px}
+.shr-car.shr-tp img{width:auto;max-width:100%;max-height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:none}
+.shr-ink{display:flex;justify-content:center;gap:8px;margin:0 0 12px}
+.shr-ink button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.shr-ink button i{width:20px;height:20px;border-radius:50%;background:var(--dk-ink);box-shadow:inset 0 0 0 1px var(--line)}
+.shr-ink button[data-ink="dark"] i{background:var(--dk-deep)}
+.shr-ink button.on{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -2824,7 +2834,9 @@ const TOK = {bg: "#0a1020", line: "rgba(174,185,204,.16)", card: "rgba(255,255,2
   easy: "#4ade80", recovery: "#94a3b8", long: "#38bdf8", quality: "#fb923c", race: "#f87171", gym: "#a78bfa", ok: "#4ade80", gold: "#fbbf24",
   paper: "#f6f1e7", paperInk: "#0f1729", paperMute: "#6b7385",
   feel: ["#4ade80", "#4ade80", "#86efac", "#bef264", "#fbbf24", "#fb923c", "#f87171", "#ef4444"],   // skala rasa 1–8
-  confetti: ["#ff5a1f", "#16a34a", "#0ea5e9", "#8b5cf6", "#eab308", "#ec4899"]};
+  confetti: ["#ff5a1f", "#16a34a", "#0ea5e9", "#8b5cf6", "#eab308", "#ec4899"],
+  // nilai token tema TERANG — dipakai stiker transparan dengan teks gelap (di atas foto terang)
+  onLight: {easy: "#15803d", recovery: "#475569", long: "#0369a1", quality: "#c2410c", race: "#b91c1c", gym: "#5b21b6", ok: "#15803d", gold: "#b45309", brand: "#c2410c"}};
 const SC = {bg: TOK.bg, line: TOK.line, card: TOK.card, white: TOK.ink, ink2: TOK.ink2, mute: TOK.ink3, orange: TOK.brand, green: TOK.ok, red: TOK.race, amber: TOK.gold, sky: TOK.long, paper: TOK.paper, pink: TOK.paperInk, pmute: TOK.paperMute};
 const SK = {easy: TOK.easy, recovery: TOK.recovery, long: TOK.long, quality: TOK.quality, race: TOK.race};
 function shA(hex, a){ const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
@@ -3303,36 +3315,258 @@ const SH_TPL = [
   ["receipt", L("Struk", "Receipt"), shReceipt, () => true],
   ["journey", L("Perjalanan", "Journey"), shJourney, () => true],
 ];
+// ---------- TRANSPARAN: stiker PNG tanpa latar, untuk ditempel di foto sendiri ----------
+// 6 tingkat data (sederhana → lengkap), lari & gym. Lebar 1080, tinggi mengikuti isi. Teks putih (default) atau gelap.
+const TP = {W: 1080, X: 60, PAD: 56};
+let tpInk = "light";
+function tpPal(acc){
+  const lt = tpInk === "light", base = lt ? TOK.ink : TOK.paperInk;
+  if (!lt) { const k = Object.keys(TOK.onLight).find(k => TOK[k] === acc); acc = k ? TOK.onLight[k] : TOK.onLight.brand; }
+  return {ink: base, ok: lt ? TOK.ok : TOK.onLight.ok, warn: lt ? TOK.gold : TOK.onLight.gold, bad: lt ? TOK.race : TOK.onLight.race, ink2: shA(base, lt ? .86 : .78), mute: shA(base, lt ? .7 : .62), faint: shA(base, lt ? .24 : .16), fill: shA(base, lt ? .1 : .07), acc, lt};
+}
+function tpShadow(c, P, on){ if (on && P.lt) { c.shadowColor = shA(TOK.bg, .55); c.shadowBlur = 18; c.shadowOffsetY = 3; } else { c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0; } }
+const tpW = () => TP.W - TP.X * 2;
+// label kecil: titik warna sesi + jenis · tanggal
+function tpTag(c, D, P, y){
+  c.fillStyle = P.acc; c.beginPath(); c.arc(TP.X + 10, y - 10, 10, 0, 7); c.fill();
+  const w = shText(c, D.kind, TP.X + 34, y, {size: 28, weight: 800, color: P.ink, ls: 3});
+  shText(c, "·  " + D.when, TP.X + 34 + w + 18, y, {size: 26, weight: 600, fam: "mono", color: P.mute});
+  return y;
+}
+function tpTitle(c, D, P, y, size){ size = size || 58; return y + shWrap(c, D.title, TP.X, y, tpW(), size * 1.18, {size, weight: 800, color: P.ink}, 2); }
+function tpBrand(c, P, y){
+  c.fillStyle = TOK.brand; shRR(c, TP.X, y - 26, 28, 28, 8); c.fill();
+  shText(c, "TRAINING BLOCK", TP.X + 44, y - 2, {size: 24, weight: 800, fam: "mono", color: P.mute, ls: 3});
+  return y + 8;
+}
+// angka besar + satuan berwarna
+function tpBig(c, P, num, unit, y, size, maxW){
+  size = size || 300; while (shMeasure(c, num, {size, weight: 800, fam: "disp"}) > (maxW || 760) && size > 160) size -= 10;
+  const base = y + size * .74, nw = shText(c, num, TP.X - 6, base, {size, weight: 800, fam: "disp", color: P.ink});
+  shText(c, unit, TP.X + nw + 14, base, {size: Math.round(size * .28), weight: 800, fam: "disp", color: P.acc});
+  return base;
+}
+function tpStats(c, P, items, y, size){
+  size = size || 110; const cw = tpW() / items.length;
+  const need = items.reduce((m, [, v, u]) => Math.max(m, shMeasure(c, v, {size, weight: 800, fam: "disp"}) + (u ? 8 + shMeasure(c, u, {size: Math.round(size * .26), weight: 700}) : 0)), 0);
+  if (need > cw - 26) size = Math.floor(size * (cw - 26) / need);
+  items.forEach(([k, v, u], i) => { const x = TP.X + i * cw;
+    shText(c, k, x, y, {size: 24, weight: 700, fam: "mono", color: P.mute, ls: 2});
+    const w = shText(c, v, x - 3, y + 16 + size * .78, {size, weight: 800, fam: "disp", color: P.ink});
+    if (u) shText(c, u, x + w + 8, y + 16 + size * .78, {size: Math.round(size * .26), weight: 700, color: P.mute}); });
+  return y + 16 + size * .78;
+}
+const tpRunStats = D => [[L("JARAK", "DISTANCE"), shKm(D.a.km), "km"], ["PACE", shP(D.pace), "/km"], [L("WAKTU", "TIME"), fmtDur(D.a.dur)]];
+// --- lari ---
+function tpR1(c, D, P){ let y = TP.PAD; y = tpBig(c, P, shKm(D.a.km), "km", y, 320); return tpBrand(c, P, y + 70); }
+function tpR2(c, D, P){ let y = TP.PAD + 24; y = tpStats(c, P, tpRunStats(D), y, 124); return tpBrand(c, P, y + 76); }
+function tpR3(c, D, P){
+  let y = tpTag(c, D, P, TP.PAD + 28) + 84; y = tpTitle(c, D, P, y) + 4;
+  y = tpBig(c, P, shKm(D.a.km), "km", y, 260);
+  y = tpStats(c, P, [["PACE", shP(D.pace), "/km"], [L("WAKTU", "TIME"), fmtDur(D.a.dur)], [L("HR RATA2", "AVG HR"), D.a.hr ? String(D.a.hr) : "–", D.a.hr ? "bpm" : ""]], y + 70, 96);
+  return tpBrand(c, P, y + 76);
+}
+function tpR4(c, D, P){
+  const S = D.a.splits, sp = S.map(v => v[0] ? v[1] / v[0] : null), ok = sp.filter(Boolean), fast = Math.min(...ok), slow = Math.max(...ok), fi = sp.indexOf(fast), n = S.length;
+  let y = tpTag(c, D, P, TP.PAD + 28) + 60;
+  const H = 300, gap = n > 24 ? 5 : 10, cw = tpW() / n, rel = p => p ? (slow - p) / (slow - fast || 1) : 0, top = y + 64;
+  shText(c, shP(fast), TP.X + fi * cw + cw / 2, top - 18, {size: 46, weight: 800, fam: "disp", color: P.ink, align: fi < 2 ? "left" : fi > n - 3 ? "right" : "center"});
+  S.forEach((v, i) => { const h = H * (.28 + .72 * rel(sp[i])), x = TP.X + i * cw;
+    c.fillStyle = i === fi ? P.acc : shA(P.acc, .45); shRR(c, x + gap / 2, top + H - h, cw - gap, h, Math.min(12, (cw - gap) / 2)); c.fill(); });
+  let cum = 0; S.forEach((v, i) => { cum += v[0]; if (n <= 12 || (i + 1) % 5 === 0 || i === n - 1) shText(c, fmt(Math.round(cum * 10) / 10), TP.X + i * cw + cw / 2, top + H + 40, {size: 22, weight: 600, fam: "mono", color: P.mute, align: "center"}); });
+  y = tpStats(c, P, [[L("RATA-RATA", "AVERAGE"), shP(D.pace), "/km"], [L("TERCEPAT", "FASTEST"), shP(fast), "/km"], [L("JARAK", "DISTANCE"), shKm(D.a.km), "km"]], top + H + 120, 96);
+  return tpBrand(c, P, y + 76);
+}
+function tpR5(c, D, P){
+  const R = D.route; let y = tpTag(c, D, P, TP.PAD + 28) + 50;
+  const P0 = []; for (let i = 0; i + 1 < R.length; i += 2) P0.push([R[i], R[i + 1]]);
+  const xs = P0.map(p => p[0]), ys = P0.map(p => p[1]), mx0 = Math.min(...xs), my0 = Math.min(...ys), sw = Math.max(...xs) - mx0 || 1, shh = Math.max(...ys) - my0 || 1;
+  const bw = tpW() - 40, bh = Math.min(640, Math.max(360, bw * shh / sw)), k = Math.min(bw / sw, bh / shh), ox = TP.X + 20 + (bw - sw * k) / 2, oy = y + 20 + (bh - shh * k) / 2;
+  const Q = P0.map(p => [ox + (p[0] - mx0) * k, oy + (p[1] - my0) * k]);
+  const path = () => { c.beginPath(); Q.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); };
+  c.lineJoin = "round"; c.lineCap = "round";
+  c.save(); c.shadowColor = shA(P.acc, .6); c.shadowBlur = 36; c.strokeStyle = P.acc; c.lineWidth = 14; path(); c.stroke(); c.restore();
+  c.strokeStyle = P.acc; c.lineWidth = 14; path(); c.stroke();
+  const s0 = Q[0], s1 = Q[Q.length - 1];
+  c.fillStyle = P.lt ? TOK.bg : TOK.paper; c.beginPath(); c.arc(s0[0], s0[1], 16, 0, 7); c.fill(); c.strokeStyle = P.ink; c.lineWidth = 6; c.stroke();
+  c.fillStyle = P.acc; c.beginPath(); c.arc(s1[0], s1[1], 14, 0, 7); c.fill(); c.strokeStyle = P.ink; c.lineWidth = 6; c.stroke();
+  y = tpStats(c, P, tpRunStats(D), y + bh + 90, 100);
+  return tpBrand(c, P, y + 76);
+}
+function tpR6(c, D, P){
+  const a = D.a, W = tpW(); let y = tpTag(c, D, P, TP.PAD + 28) + 84; y = tpTitle(c, D, P, y, 54);
+  y = tpStats(c, P, tpRunStats(D), y + 10, 112);
+  const M = [[L("HR RATA2", "AVG HR"), a.hr, "bpm"], [L("HR MAKS", "MAX HR"), a.hrmax, "bpm"], ["CADENCE", a.cad, "spm"], [L("ELEVASI", "ELEV"), a.elev != null ? "+" + a.elev : null, "m"], ["LOAD", a.load, ""], ["AEROBIC TE", a.te != null ? fmt(a.te) : null, ""]].filter(m => m[1] != null && m[1] !== "");
+  if (M.length) { y += 50; const cols = 3, cw = W / cols;
+    c.fillStyle = P.faint; c.fillRect(TP.X, y, W, 2); y += 54;
+    M.forEach((m, i) => { const x = TP.X + (i % cols) * cw, yy = y + Math.floor(i / cols) * 120;
+      shText(c, m[0], x, yy, {size: 21, weight: 700, fam: "mono", color: P.mute, ls: 1});
+      const vw = shText(c, String(m[1]), x - 2, yy + 66, {size: 62, weight: 800, fam: "disp", color: P.ink});
+      if (m[2]) shText(c, m[2], x + vw + 8, yy + 66, {size: 20, weight: 700, color: P.mute}); });
+    y += Math.ceil(M.length / cols) * 120 - 20; }
+  if (D.rows && D.rows.length) {
+    const rows = shRowsCompact(D.rows), COL = {ok: P.ok, hi: P.bad, fast: P.bad, lo: P.warn, slow: P.warn, short: P.warn, na: P.mute};
+    y += 30; c.fillStyle = P.faint; c.fillRect(TP.X, y, W, 2); y += 60;
+    const cx = [TP.X, TP.X + 230, TP.X + 450, TP.X + 680];
+    rows.forEach(r => { const x = r.a, main = isMain(r.k);
+      shText(c, r.tag, cx[0], y, {size: 26, weight: 700, fam: "mono", color: main ? P.acc : P.mute});
+      shText(c, `${shKm(x[0])} km`, cx[1], y, {size: 28, weight: 600, fam: "mono", color: P.ink2});
+      shText(c, shP(x[0] ? x[1] / x[0] : null), cx[2], y + 6, {size: 48, weight: 800, fam: "disp", color: P.ink});
+      shText(c, x[2] ? `HR ${x[2]}` : "", cx[3], y, {size: 28, weight: 600, fam: "mono", color: P.ink2});
+      if (r.c !== "na") { c.fillStyle = COL[r.c] || P.mute; c.beginPath(); c.arc(TP.W - TP.X - 10, y - 10, 9, 0, 7); c.fill(); }
+      y += 70; });
+    y -= 20;
+  }
+  return tpBrand(c, P, y + 84);
+}
+// --- gym ---
+const tpGymStats = D => { const s = [[L("DURASI", "DURATION"), String(D.min), L("menit", "min")], [L("GERAKAN", "EXERCISES"), String(D.ex.length)], ["SET", String(D.sets)]]; return s; };
+const tpGymMore = D => D.vol ? ["VOLUME", fmt(D.vol), "kg"] : D.reps ? ["REP", String(D.reps)] : D.hr ? [L("HR RATA2", "AVG HR"), String(D.hr), "bpm"] : null;
+function tpG1(c, D, P){ let y = TP.PAD; y = tpBig(c, P, String(D.min), L("menit", "min"), y, 320); return tpBrand(c, P, y + 70); }
+function tpG2(c, D, P){ let y = TP.PAD + 24; y = tpStats(c, P, tpGymStats(D), y, 124); return tpBrand(c, P, y + 76); }
+function tpG3(c, D, P){
+  let y = tpTag(c, D, P, TP.PAD + 28) + 84; y = tpTitle(c, D, P, y) + 4;
+  y = tpBig(c, P, String(D.min), L("menit", "min"), y, 260);
+  const st = [[L("GERAKAN", "EXERCISES"), String(D.ex.length)], ["SET", String(D.sets)]], m = tpGymMore(D); if (m) st.push(m);
+  y = tpStats(c, P, st, y + 70, 96);
+  return tpBrand(c, P, y + 76);
+}
+function tpG4(c, D, P){
+  let y = tpTag(c, D, P, TP.PAD + 28) + 84; y = tpTitle(c, D, P, y) + 30;
+  const groups = D.ex.map(e => e.sets.length).filter(Boolean), tot = groups.reduce((t, g) => t + g, 0) || 1, gg = 22, g = 8, W = tpW(), bw = (W - gg * (groups.length - 1) - g * (tot - groups.length)) / tot;
+  let x = TP.X; groups.forEach(n => { for (let i = 0; i < n; i++) { c.fillStyle = P.acc; shRR(c, x, y, bw, 22, 7); c.fill(); x += bw + (i < n - 1 ? g : 0); } x += gg; });
+  shText(c, `${D.ex.length} ${L("gerakan", "exercises")} · ${D.sets} set`, TP.X, y + 70, {size: 24, weight: 600, fam: "mono", color: P.mute, ls: 1});
+  const st = [[L("DURASI", "DURATION"), String(D.min), L("menit", "min")], ["SET", String(D.sets)]], m = tpGymMore(D); if (m) st.push(m);
+  y = tpStats(c, P, st, y + 170, 100);
+  return tpBrand(c, P, y + 76);
+}
+function tpG5(c, D, P){
+  const W = tpW(); let y = tpTag(c, D, P, TP.PAD + 28) + 84; y = tpTitle(c, D, P, y) + 20;
+  D.ex.forEach((e, i) => {
+    c.fillStyle = P.faint; c.fillRect(TP.X, y, W, 2); y += 62;
+    const nw = shText(c, String(i + 1).padStart(2, "0"), TP.X, y, {size: 26, weight: 700, fam: "mono", color: P.acc});
+    const sw = shText(c, `${e.sets.length} set`, TP.W - TP.X, y, {size: 26, weight: 700, fam: "mono", color: P.ink2, align: "right"});
+    shText(c, shFit(c, e.n, W - nw - sw - 60, {size: 36, weight: 800}), TP.X + nw + 24, y + 2, {size: 36, weight: 800, color: P.ink}); y += 34; });
+  c.fillStyle = P.faint; c.fillRect(TP.X, y, W, 2);
+  y = tpStats(c, P, tpGymStats(D), y + 70, 96);
+  return tpBrand(c, P, y + 76);
+}
+function tpG6(c, D, P){
+  const W = tpW(); let y = tpTag(c, D, P, TP.PAD + 28) + 84; y = tpTitle(c, D, P, y, 54) + 10;
+  D.ex.forEach((e, i) => {
+    c.fillStyle = P.faint; c.fillRect(TP.X, y, W, 2); y += 58;
+    const nw = shText(c, String(i + 1).padStart(2, "0"), TP.X, y, {size: 24, weight: 700, fam: "mono", color: P.acc});
+    shText(c, shFit(c, e.n, W - nw - 30, {size: 32, weight: 800}), TP.X + nw + 22, y + 2, {size: 32, weight: 800, color: P.ink}); y += 26;
+    let x = TP.X; const ch = 46;
+    e.sets.forEach(p => { const t = gymSetTxt(p), w = shMeasure(c, t, {size: 24, weight: 600, fam: "mono"}) + 36;
+      if (x + w > TP.W - TP.X && x > TP.X) { x = TP.X; y += ch + 12; }
+      c.strokeStyle = shA(P.acc, .7); c.lineWidth = 2.5; shRR(c, x + 1, y + 1, w - 2, ch - 2, ch / 2); c.stroke();
+      shText(c, t, x + w / 2, y + ch * .66, {size: 24, weight: 600, fam: "mono", color: P.ink, align: "center"}); x += w + 12; });
+    y += ch + 22; });
+  c.fillStyle = P.faint; c.fillRect(TP.X, y, W, 2);
+  const st = [[L("DURASI", "DURATION"), String(D.min), L("menit", "min")]]; if (D.vol) st.push(["VOLUME", fmt(D.vol), "kg"]); if (D.reps) st.push(["REP", String(D.reps)]); if (D.hr) st.push([L("HR RATA2", "AVG HR"), String(D.hr), "bpm"]);
+  y = tpStats(c, P, st, y + 70, 92);
+  return tpBrand(c, P, y + 76);
+}
+// [id, nama, gambar, syarat] — urut dari data paling sedikit ke paling lengkap
+const TP_TPL = [
+  ["t1", L("Jarak", "Distance"), tpR1, D => !D.gym],
+  ["t2", L("Tiga angka", "Three numbers"), tpR2, D => !D.gym],
+  ["t3", L("Sesi", "Session"), tpR3, D => !D.gym],
+  ["t4", "Split", tpR4, D => !D.gym && D.a.splits && D.a.splits.length > 1],
+  ["t5", L("Rute", "Route"), tpR5, D => !D.gym && D.route && D.route.length > 4],
+  ["t6", L("Lengkap", "Full"), tpR6, D => !D.gym],
+  ["g1", L("Durasi", "Duration"), tpG1, D => D.gym],
+  ["g2", L("Tiga angka", "Three numbers"), tpG2, D => D.gym],
+  ["g3", L("Sesi", "Session"), tpG3, D => D.gym],
+  ["g4", "Set", tpG4, D => D.gym && D.ex.length],
+  ["g5", L("Daftar gerakan", "Exercise list"), tpG5, D => D.gym && D.ex.length],
+  ["g6", L("Lengkap", "Full"), tpG6, D => D.gym && D.ex.length],
+];
+async function tpRender(t, D){
+  const P = tpPal(D.acc), big = document.createElement("canvas"); big.width = TP.W; big.height = 3200;
+  const c = big.getContext("2d"); tpShadow(c, P, true);
+  const h = Math.min(3200, Math.ceil(t[2](c, D, P) + TP.PAD));
+  // potong rapat ke isi (kiri-kanan & atas-bawah) supaya stiker gampang diatur besarnya di Story
+  const px = c.getImageData(0, 0, TP.W, h).data; let x0 = TP.W, x1 = -1, y0 = h, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < TP.W; x++) if (px[(y * TP.W + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 < 0) { x0 = 0; x1 = TP.W - 1; y0 = 0; y1 = h - 1; }
+  const m = 28; x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(TP.W - 1, x1 + m); y1 = Math.min(h - 1, y1 + m);
+  const cv = document.createElement("canvas"); cv.width = x1 - x0 + 1; cv.height = y1 - y0 + 1; cv.getContext("2d").drawImage(big, -x0, -y0);
+  return new Promise(r => cv.toBlob(r, "image/png"));
+}
 async function shareFonts(){
   if (!document.fonts || !document.fonts.load) return;
   const want = [`italic 800 100px "Barlow Condensed"`, `800 100px "Barlow Condensed"`, `800 40px "Plus Jakarta Sans"`, `700 40px "Plus Jakarta Sans"`, `600 40px "Plus Jakarta Sans"`, `700 40px "JetBrains Mono"`, `600 40px "JetBrains Mono"`];
   await Promise.race([Promise.all(want.map(f => document.fonts.load(f).catch(() => null))), new Promise(r => setTimeout(r, 2500))]);
 }
-let shFiles = [];
+let shFiles = [], tpFiles = [], shD = null, shMode = "story";
 async function openShare(date){
   const D = shareData(date); if (!D) return;
-  showSheet(`<div class="sheet-h"><b>${L("Bagikan ke Story", "Share to Story")}</b><button class="x" data-sheetclose aria-label="${L("Tutup", "Close")}">✕</button></div><div class="shr-load">${L("Menyiapkan gambar…", "Preparing images…")}</div>`);
+  shD = D; shMode = "story"; tpFiles = [];
+  showSheet(`<div class="sheet-h"><b>${L("Bagikan", "Share")}</b><button class="x" data-sheetclose aria-label="${L("Tutup", "Close")}">✕</button></div><div class="shr-load">${L("Menyiapkan gambar…", "Preparing images…")}</div>`);
   if (D.a && D.a.route) { try { D.route = await (await fetch("/routes/" + (typeof D.a.route === "string" ? D.a.route : date) + ".json")).json(); } catch (_) {} }
   await shareFonts();
-  const tpl = SH_TPL.filter(t => t[3](D));
   shFiles = [];
-  for (const t of tpl) {
+  for (const t of SH_TPL.filter(t => t[3](D))) {
     const cv = document.createElement("canvas"); cv.width = SH.W; cv.height = SH.H;
     const c = cv.getContext("2d"); try { t[2](c, D); } catch (e) { console.error(e); continue; }
     const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", .92));
     if (blob) shFiles.push({id: t[0], name: t[1], blob, url: URL.createObjectURL(blob), file: new File([blob], `training-${date}-${t[0]}.jpg`, {type: "image/jpeg"})});
   }
-  const body = sheetBody;
-  body.innerHTML = `<div class="sheet-h"><b>${L("Bagikan ke Story", "Share to Story")}</b><button class="x" data-sheetclose aria-label="${L("Tutup", "Close")}">✕</button></div>
-    <div class="shr-car">${shFiles.map((f, i) => `<figure data-i="${i}"><img src="${f.url}" alt="${esc(f.name)}"><figcaption>${i + 1}. ${esc(f.name)}</figcaption></figure>`).join("")}</div>
-    <div class="shr-dots">${shFiles.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>
-    <div class="shr-act"><button class="shr-go" data-shr="one">${L("Bagikan yang ini", "Share this one")}</button><button class="shr-all" data-shr="all">${L(`Simpan semua (${shFiles.length})`, `Save all (${shFiles.length})`)}</button></div>`;
-  body.querySelectorAll("[data-sheetclose]").forEach(x => x.addEventListener("click", closeSheet));
-  const car = body.querySelector(".shr-car"), dots = [...body.querySelectorAll(".shr-dots i")];
-  let cur = 0;
+  sheetBody.innerHTML = `<div class="sheet-h"><b>${L("Bagikan", "Share")}</b><button class="x" data-sheetclose aria-label="${L("Tutup", "Close")}">✕</button></div>
+    <div class="ptabs shr-mode"><button data-mode="story" class="on">Story</button><button data-mode="tp">${L("Transparan", "Transparent")}</button></div><div class="shr-pane"></div>`;
+  sheetBody.querySelectorAll("[data-sheetclose]").forEach(x => x.addEventListener("click", closeSheet));
+  sheetBody.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => shSetMode(b.dataset.mode)));
+  shPane();
+}
+function shSetMode(m){
+  if (m === shMode) return; shMode = m;
+  sheetBody.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  shPane();
+}
+// carousel + titik penanda; kembalikan fungsi indeks aktif
+function shCar(pane){
+  const car = pane.querySelector(".shr-car"), dots = [...pane.querySelectorAll(".shr-dots i")]; let cur = 0;
   car.addEventListener("scroll", () => { const i = Math.round(car.scrollLeft / car.firstElementChild.offsetWidth); if (i !== cur && dots[i]) { dots[cur].classList.remove("on"); dots[i].classList.add("on"); cur = i; } }, {passive: true});
-  body.querySelector('[data-shr="one"]').addEventListener("click", () => shareFiles([shFiles[cur]]));
-  body.querySelector('[data-shr="all"]').addEventListener("click", () => shareFiles(shFiles));
+  return () => cur;
+}
+const shDots = n => `<div class="shr-dots">${Array.from({length: n}, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>`;
+async function shPane(){
+  const pane = sheetBody.querySelector(".shr-pane"); if (!pane) return;
+  if (shMode === "story") {
+    pane.innerHTML = `<div class="shr-car">${shFiles.map((f, i) => `<figure data-i="${i}"><img src="${f.url}" alt="${esc(f.name)}"><figcaption>${i + 1}. ${esc(f.name)}</figcaption></figure>`).join("")}</div>${shDots(shFiles.length)}
+      <div class="shr-act"><button class="shr-go" data-shr="one">${L("Bagikan yang ini", "Share this one")}</button><button class="shr-all" data-shr="all">${L(`Simpan semua (${shFiles.length})`, `Save all (${shFiles.length})`)}</button></div>`;
+    const cur = shCar(pane);
+    pane.querySelector('[data-shr="one"]').addEventListener("click", () => shareFiles([shFiles[cur()]]));
+    pane.querySelector('[data-shr="all"]').addEventListener("click", () => shareFiles(shFiles));
+    return;
+  }
+  if (!tpFiles.length || tpFiles.ink !== tpInk) {
+    pane.innerHTML = `<div class="shr-load">${L("Menyiapkan gambar…", "Preparing images…")}</div>`;
+    const D = shD, list = []; list.ink = tpInk;
+    for (const t of TP_TPL.filter(t => t[3](D))) {
+      let blob = null; try { blob = await tpRender(t, D); } catch (e) { console.error(e); }
+      if (blob) list.push({id: t[0], name: t[1], blob, url: URL.createObjectURL(blob), file: new File([blob], `training-${D.date}-${t[0]}.png`, {type: "image/png"})});
+    }
+    tpFiles.forEach(f => URL.revokeObjectURL(f.url)); tpFiles = list;
+    if (shMode !== "tp") return;
+  }
+  pane.innerHTML = `<div class="shr-car shr-tp ink-${tpInk}">${tpFiles.map((f, i) => `<figure data-i="${i}"><div class="tpf"><img src="${f.url}" alt="${esc(f.name)}"></div><figcaption>${i + 1}. ${esc(f.name)}</figcaption></figure>`).join("")}</div>${shDots(tpFiles.length)}
+    <div class="shr-ink"><button data-ink="light" class="${tpInk === "light" ? "on" : ""}" aria-label="${L("Teks putih", "White text")}"><i></i>${L("Putih", "White")}</button><button data-ink="dark" class="${tpInk === "dark" ? "on" : ""}" aria-label="${L("Teks gelap", "Dark text")}"><i></i>${L("Gelap", "Dark")}</button></div>
+    <div class="shr-act"><button class="shr-go" data-tp="copy">${L("Salin", "Copy")}</button><button data-tp="save">${L("Simpan", "Save")}</button></div>`;
+  const cur = shCar(pane);
+  pane.querySelectorAll("[data-ink]").forEach(b => b.addEventListener("click", () => { if (b.dataset.ink !== tpInk) { tpInk = b.dataset.ink; shPane(); } }));
+  pane.querySelector('[data-tp="copy"]').addEventListener("click", () => tpCopy(tpFiles[cur()]));
+  pane.querySelector('[data-tp="save"]').addEventListener("click", () => shareFiles([tpFiles[cur()]]));
+}
+async function tpCopy(f){
+  if (!f) return;
+  try {
+    if (!navigator.clipboard || !window.ClipboardItem) throw new Error("no clipboard");
+    await navigator.clipboard.write([new ClipboardItem({"image/png": f.blob})]);
+    toast(L("Gambar disalin", "Image copied"));
+  } catch (e) { toast(L("Browser ini belum bisa menyalin gambar", "This browser can't copy images")); }
 }
 async function shareFiles(list){
   const files = list.map(f => f.file);
