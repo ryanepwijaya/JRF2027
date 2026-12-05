@@ -136,10 +136,10 @@ Angka diikuti satuan kecil: `56<small>hari lagi</small>`, `6,5<small> km</small>
 
 ### 6.1 Halaman Progres
 
-Progres menjawab **tiga pertanyaan**, satu tab masing-masing: **Konsisten** (sesi dijalankan, kalender, eksekusi sesi) · **Kebugaran** (long run rencana vs aktual, efisiensi aerobik, benchmark & race) · **Tubuh** (berat menuju target, komposisi tubuh).
+Progres menjawab **empat pertanyaan**, satu tab masing-masing, dengan deret **Rekor program** (`.pr-recs`: lari terjauh, km tercepat, minggu terbanyak, load tertinggi, set terberat; `.is-new` + label "Baru" kalau rekor pecah minggu ini) di atas tab: **Konsisten** (sesi dijalankan, streak, minggu lengkap, jam latihan, kalender, eksekusi sesi) · **Daya tahan** (beban 7 hari vs rata-rata 4 minggu + penanda naik terlalu cepat >×1,3, disiplin easy/long di bawah batas HR `.pr-pill`, pace inti sesi kualitas vs target, long run rencana vs aktual, efisiensi aerobik, benchmark & race) · **Kekuatan** (paling naik sejak awal, beban terberat per gerakan `.pr-lift` + sparkline — untuk gerakan *assisted* bantuan makin ringan = naik, volume per minggu Lower/Upper/SC) · **Tubuh** (berat menuju target, laju kg/minggu & perkiraan tanggal target setelah ≥ 3 timbangan, komposisi tubuh).
 - Periode semua angka = **sejak awal program**. Angka mingguan tempatnya di Dashboard, jangan diulang di sini.
 - Persentase baru muncul kalau sudah ≥ 3 sesi; sebelum itu cukup `x / y`.
-- Bagian tanpa data **disembunyikan**, bukan diisi placeholder atau penjelasan.
+- **Data belum cukup → kartu tetap tampil**: angka diganti `–` (`.pr-na`) + penghitung kecil (`.pr-cnt`, mis. `1/3 timbangan`, `hari 6/7`, `0/5 minggu`); grafik tetap digambar kerangkanya (sumbu, garis rencana, slot minggu samar `.bf`, `–` di tengah `.pr-ce`). Penghitung = informasi, bukan petunjuk. Yang disembunyikan hanya yang tidak relevan (mis. gerakan yang tidak pernah dilakukan).
 - Komposisi tubuh: 4 metrik utama (lemak %, massa lemak, otot rangka, visceral), sisanya di `Metrik lain`; selisih vs scan pertama berwarna `good/bad`.
 - Benchmark & race: hasil yang sudah ada + **satu** berikutnya (jadwal lengkap ada di Overview).
 

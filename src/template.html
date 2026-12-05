@@ -1737,6 +1737,59 @@ body[data-view="progress"] #v-progress{padding-bottom:24px}
 .shr-ink button i{width:20px;height:20px;border-radius:50%;background:var(--dk-ink);box-shadow:inset 0 0 0 1px var(--line)}
 .shr-ink button[data-ink="dark"] i{background:var(--dk-deep)}
 .shr-ink button.on{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+/* ---------- PROGRES v2 · rekor, data kurang ("–" + penghitung), grafik batang, pil HR, beban per gerakan ---------- */
+.pr-na{color:var(--ink3)}
+.pr-cnt{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:0;margin-top:4px;line-height:1.2}
+.pr-big .pr-cnt{font-size:11.5px}
+.pr-big > .pr-na,.pr-mini b > .pr-na,.pr-side b > .pr-na,.pr-rec b > .pr-na{font-size:.72em}
+.pr-mini b .pr-cnt,.pr-side b .pr-cnt{font-size:10.5px}
+.pr-chart .pr-ce,svg .pr-ce{fill:var(--ink3);font-family:var(--disp);font-size:34px;font-weight:800;opacity:.6}
+.pr-sub{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:6px;max-width:220px}
+.pr-recs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:4px -16px 14px;padding:2px 16px 6px;scrollbar-width:none}
+.pr-recs::-webkit-scrollbar{display:none}
+.pr-rec{flex:none;width:132px;scroll-snap-align:start;padding:12px 13px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.pr-rec .k{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+.pr-rec b{display:block;font-family:var(--disp);font-size:30px;font-weight:800;line-height:1;margin-top:6px;color:var(--ink)}
+.pr-rec b small{font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink3)}
+.pr-rd{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink3);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-rec.is-new{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),0 8px 22px color-mix(in srgb,var(--accent) 18%,transparent)}
+.pr-new{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--on-fill);background:var(--accent);border-radius:999px;padding:2px 6px}
+.pr-mini2{margin-top:0;border-top:0;padding-top:10px}
+.pr-chart .bv{fill:var(--accent)}
+.pr-chart .bv.part{opacity:.55}
+.pr-chart .bf{fill:color-mix(in srgb,var(--ink3) 16%,transparent)}
+.pr-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pr-pill{display:grid;justify-items:center;gap:2px;min-width:54px;padding:8px 8px 7px;border:0;border-radius:12px;font:inherit;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--pc) 16%,var(--soft));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 45%,transparent)}
+.pr-pill.ok{--pc:var(--ok)} .pr-pill.bad{--pc:var(--race)}
+.pr-pill.ghost{--pc:var(--ink3);background:none;box-shadow:none;border:1px dashed color-mix(in srgb,var(--ink3) 40%,transparent);cursor:default;color:var(--ink3)}
+.pr-pill b{font-family:var(--disp);font-size:22px;font-weight:800;line-height:1}
+.pr-pill b + small{font-family:var(--mono);font-size:10px;color:var(--ink3);margin-top:-2px}
+.pr-pill span{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--ink3)}
+.pr-chart .qb{fill:color-mix(in srgb,var(--qual) 22%,transparent)}
+.pr-chart .qd{stroke:var(--paper);stroke-width:2}
+.pr-chart .qd.ok{fill:var(--ok)} .pr-chart .qd.bad{fill:var(--race)}
+.pr-chart .qg{fill:none;stroke:color-mix(in srgb,var(--ink3) 40%,transparent);stroke-width:1.5;stroke-dasharray:2 2}
+.pr-lifts{display:grid;margin-top:12px}
+.pr-lift{display:grid;grid-template-columns:minmax(0,1fr) 76px 64px;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.pr-lift.ghost{grid-template-columns:1fr;color:var(--ink3)}
+.pr-ln b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-ln span{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink3)}
+.pr-spark{width:76px;height:26px;overflow:visible}
+.pr-spark polyline{fill:none;stroke:var(--gym);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pr-spark circle{fill:var(--gym)}
+.pr-spark .g{stroke:color-mix(in srgb,var(--ink3) 30%,transparent);stroke-width:1.5;stroke-dasharray:2 3}
+.pr-lg{font-family:var(--disp);font-size:20px;font-weight:800;text-align:right;color:var(--ink2);line-height:1}
+.pr-lg small{font-family:var(--font);font-size:11px;color:var(--ink3)}
+.pr-lg.good{color:var(--ok)} .pr-lg.bad{color:var(--race)}
+.pr-lg .pr-cnt{margin-top:2px;font-size:10px}
+.pr-key{display:flex;gap:14px;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink3)}
+.pr-key i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pr-stack{display:grid;gap:14px}
+@media (min-width:901px){
+  .pr-recs{margin:4px 0 16px;padding:2px 0 6px;overflow:visible;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .pr-rec{width:auto}
+  .pr-stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+}
 /* V2-END */
 
 /* ===== RACES (riwayat race + arsip block) ===== */
@@ -3662,7 +3715,7 @@ function bodyHTML(){
   const first = E[0], last = E[E.length - 1], lost = Math.round((first.weight - last.weight) * 10) / 10, need = first.weight - tgt;
   const pct = need > 0 ? Math.max(0, Math.min(100, lost / need * 100)) : 100, rem = Math.max(0, Math.round((last.weight - tgt) * 10) / 10);
   let chart = "";
-  if (E.length >= 2) {
+  {
     const W = DESK() ? 620 : 320, H = DESK() ? 150 : 110, T = 12, Bm = 16, Lx = 6, R = 6;
     const ws = E.map(e => e.weight).concat([tgt]), mx = Math.max(...ws) + .5, mn = Math.min(...ws) - .5;
     const t0 = pd(first.date).getTime(), t1 = Math.max(t0 + 1, pd(last.date).getTime());
@@ -3670,13 +3723,15 @@ function bodyHTML(){
     chart = `<svg class="pr-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Berat badan", "Weight")}">
       <line class="tg" x1="${Lx}" x2="${W - R}" y1="${Y(tgt)}" y2="${Y(tgt)}"/><text class="tk" x="${W - R}" y="${Y(tgt) - 4}" text-anchor="end" style="fill:var(--ok)">${fmt(tgt)} kg</text>
       <polyline class="wl" points="${E.map(e => X(e) + "," + Y(e.weight)).join(" ")}"/>${E.map(e => `<circle class="wd" cx="${X(e)}" cy="${Y(e.weight)}" r="3.5"/>`).join("")}
-      <text class="tk" x="${Lx}" y="${H - 2}">${fd(first.date)}</text><text class="tk" x="${W - R}" y="${H - 2}" text-anchor="end">${fd(last.date)}</text></svg>`;
+      <text class="tk" x="${Lx}" y="${H - 2}">${fd(first.date)}</text>${E.length > 1 ? `<text class="tk" x="${W - R}" y="${H - 2}" text-anchor="end">${fd(last.date)}</text>` : ""}</svg>`;
   }
   const delta = E.length > 1 && lost ? `<div class="pr-delta ${lost > 0 ? "good" : "bad"}">${lost > 0 ? "−" : "+"}${fmt(Math.abs(lost))} kg</div>` : "";
   return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Berat badan", "Weight")}</div><div class="pr-big">${fmt(last.weight)}<small>kg</small></div></div>
       <div class="pr-side">${delta}<div class="k">${L("sisa", "to go")} <b>${fmt(rem)} kg</b></div></div></div>
     ${chart}
-    <div class="pr-goal"><div class="pg-bar"><i style="width:${pct}%"></i></div><div class="pr-gl"><span>${fmt(first.weight)} kg · ${fd(first.date)}</span><span>target ${fmt(tgt)} kg</span></div></div></div>${compHTML(E)}`;
+    <div class="pr-goal"><div class="pg-bar"><i style="width:${pct}%"></i></div><div class="pr-gl"><span>${fmt(first.weight)} kg · ${fd(first.date)}</span><span>target ${fmt(tgt)} kg</span></div></div>
+    ${(() => { const pj = bodyProj(E, tgt), cell = (k, v) => `<div><div class="k">${k}</div><b>${v}</b></div>`;
+      return `<div class="pr-mini">${cell(L("Laju", "Rate"), pj ? `${pj.rate < 0 ? "−" : "+"}${fmt(Math.round(Math.abs(pj.rate) * 100) / 100)}<small> ${L("kg/mgg", "kg/wk")}</small>` : prNA(`${E.length}/3 ${L("timbangan", "weigh-ins")}`))}${cell(L(`Perkiraan ${fmt(tgt)} kg`, `Reach ${fmt(tgt)} kg`), pj && pj.when ? `${MON[pj.when.getMonth()]}<small> ${pj.when.getFullYear()}</small>` : prNA())}${cell(L("Turun", "Lost"), E.length > 1 ? `${fmt(Math.abs(lost))}<small> kg</small>` : prNA())}</div>`; })()}</div>${compHTML(E)}`;
 }
 function compHTML(E){
   const C = E.filter(e => e.bodyfat != null || e.smm != null);
@@ -3812,7 +3867,9 @@ function efWeeks(){
 }
 function efCard(){
   const E = efWeeks();
-  if (E.length < 2) return "";
+  if (E.length < 2) { const W = DESK() ? 560 : 300, H = DESK() ? 150 : 110;
+    return `<div class="pg-card ef"><div class="k">${L(`Pace easy & long di HR ${EF_REF}`, `Easy & long pace at HR ${EF_REF}`)}</div><div class="ef-head"><div class="ef-big">${E.length ? fmtPace(E[0].sec) : prNA()}</div><span class="pr-cnt">${E.length}/2 ${L("minggu", "weeks")}</span></div>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Pace setara per minggu", "Equivalent pace per week")}"><line class="gl" x1="34" x2="${W - 10}" y1="${H * .3}" y2="${H * .3}"/><line class="gl" x1="34" x2="${W - 10}" y1="${H * .62}" y2="${H * .62}"/>${E.length ? `<circle class="pt" cx="34" cy="${H * .46}" r="4"/>` : `<text class="pr-ce" x="${W / 2}" y="${H / 2 + 8}" text-anchor="middle">–</text>`}</svg></div>`; }
   const W = DESK() ? 560 : 300, H = DESK() ? 150 : 110, T = 14, B = 18, Lx = 34, R = 10;
   const secs = E.map(e => e.sec), lo = Math.min(...secs), hi = Math.max(...secs), pad = Math.max(5, (hi - lo) * .15);
   const y0 = lo - pad, y1 = hi + pad;
@@ -3857,11 +3914,186 @@ function setProgTab(t, el, page, dir){
   renderProgress(el, page);
 }
 
+// ---------- PROGRES v2: Rekor + Daya tahan (load, disiplin easy, sesi kualitas) + Kekuatan (beban per gerakan, volume) ----------
+// Aturan data kurang: kartu tetap tampil, angka "–" + penghitung kecil; grafik tetap tampil kerangkanya.
+const prNA = cnt => `<span class="pr-na">–</span>${cnt ? `<span class="pr-cnt">${cnt}</span>` : ""}`;
+const progActs = () => ACT.filter(a => a.date >= START && hasData(a.date)).sort((x, y) => x.date < y.date ? -1 : 1);
+const progWeeks = () => weeks.filter(w => w.end >= START && w.start <= isoToday);
+const kgOf = x => x.u === "lb" ? x.w * .4536 : x.w;
+const isAssist = n => /assist/i.test(n);
+const r1 = v => Math.round(v * 10) / 10;
+const wkDayTxt = () => { const n = cur ? Math.min(7, Math.round((pd(isoToday) - pd(cur.start)) / 864e5) + 1) : 0; return L(`hari ${n}/7`, `day ${n}/7`); };
+// kerangka grafik batang per minggu: slot minimal 8, minggu yang belum datang tampil samar
+function prBars(vals, opt){
+  opt = opt || {};
+  const n = Math.max(8, vals.length), W = DESK() ? 560 : 320, H = DESK() ? 150 : 120, T = 10, Bm = 18, Lx = 4, R = 4, gap = n > 20 ? 2 : 4;
+  const tot = v => v == null ? 0 : Array.isArray(v) ? v.reduce((t, x) => t + x, 0) : v;
+  const mx = Math.max(1, ...vals.map(tot)) * 1.12, bw = (W - Lx - R) / n;
+  let g = `<line class="gl" x1="${Lx}" x2="${W - R}" y1="${H - Bm}" y2="${H - Bm}"/>`;
+  for (let i = 0; i < n; i++) {
+    const x = Lx + i * bw + gap / 2, w = bw - gap, v = vals[i], y0 = H - Bm;
+    if (i >= vals.length || v == null) { g += `<rect class="bf" x="${x.toFixed(1)}" y="${y0 - 6}" width="${w.toFixed(1)}" height="6" rx="2"/>`; continue; }
+    const parts = Array.isArray(v) ? v : [v]; let y = y0;
+    parts.forEach((p, j) => { if (!p) return; const h = Math.max(2, p / mx * (H - T - Bm)); y -= h; g += `<rect class="bv${opt.part && i === vals.length - 1 ? " part" : ""}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2" style="${opt.styles ? opt.styles[j] : ""}"/>`; });
+    if (opt.labels && opt.labels[i]) g += `<text class="tk" x="${(x + w / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle">${opt.labels[i]}</text>`;
+  }
+  if (!vals.some(v => tot(v) > 0)) g += `<text class="pr-ce" x="${W / 2}" y="${(H - Bm) / 2 + 8}" text-anchor="middle">–</text>`;
+  return `<svg class="pr-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.aria || ""}">${g}</svg>`;
+}
+// ----- Rekor program -----
+function recordsHTML(){
+  const A = progActs(), runs = A.filter(a => a.type === "run"), wk0 = cur ? cur.start : isoToday;
+  const rec = (label, items, unit, fv, better, cnt) => {
+    if (!items.length) return {label, cnt};
+    const cmp = (a, b) => better === "min" ? a.v < b.v : a.v > b.v;
+    const best = items.reduce((b, x) => cmp(x, b) ? x : b), prev = items.filter(x => x.d < wk0);
+    const pb = prev.length ? prev.reduce((b, x) => cmp(x, b) ? x : b) : null;
+    return {label, val: fv(best.v), unit, d: best.d, dt: best.dt, sub: best.sub, isNew: pb && best.d >= wk0 && cmp(best, pb)};
+  };
+  const days = [...new Set(runs.map(a => a.date))].map(d => ({v: actualOn(d).km, d}));
+  const spl = []; runs.forEach(a => (a.splits || []).forEach(s => { if (s[0] >= .95 && s[1]) spl.push({v: s[1] / s[0], d: a.date}); }));
+  const wks = progWeeks().filter(w => hasData(w.end)).map(w => ({v: weekActual(w) || 0, d: w.end, dt: L(`minggu ${WL(w)}`, `week of ${WL(w)}`)}));
+  const loads = runs.filter(a => a.load).map(a => ({v: a.load, d: a.date}));
+  const sets = []; A.filter(a => a.type === "gym").forEach(a => (a.ex || []).forEach(e => { if (isAssist(e.n)) return; (e.sets || []).map(gymSet).forEach(x => { if (x.w && x.r) sets.push({v: kgOf(x), d: a.date, sub: e.n}); }); }));
+  const R = [
+    rec(L("Lari terjauh", "Longest run"), days, "km", v => fmt(r1(v)), "max", L("0 lari", "0 runs")),
+    rec(L("Km tercepat", "Fastest km"), spl, "/km", v => fmtPace(v).replace("/km", ""), "min", L("0 split", "0 splits")),
+    rec(L("Minggu terbanyak", "Biggest week"), wks, "km", v => fmt(r1(v)), "max", wkDayTxt()),
+    rec(L("Load tertinggi", "Highest load"), loads, "", v => String(v), "max", L("0 lari", "0 runs")),
+    rec(L("Set terberat", "Heaviest set"), sets, "kg", v => fmt(r1(v)), "max", L("0 set", "0 sets")),
+  ];
+  return `<div class="pr-recs">${R.map(r => `<div class="pr-rec${r.isNew ? " is-new" : ""}"><div class="k">${r.label}${r.isNew ? `<span class="pr-new">${L("Baru", "New")}</span>` : ""}</div>
+    ${r.val != null ? `<b>${r.val}<small>${r.unit ? " " + r.unit : ""}</small></b><div class="pr-rd">${r.sub ? esc(r.sub) + " · " : ""}${r.dt || fd(r.d)}</div>` : `<b>${prNA()}</b><div class="pr-rd">${r.cnt}</div>`}</div>`).join("")}</div>`;
+}
+// ----- Konsisten: streak, minggu lengkap, jam latihan -----
+function consistExtra(){
+  const due = []; weeks.forEach(w => w.days.forEach(d => { if (isSess(d) && hasData(d.date) && d.date >= START) due.push(d); }));
+  let streak = 0; for (let i = due.length - 1; i >= 0; i--) { const k = dayState(due[i]); if (k === "done" || k === "part") streak++; else break; }
+  const fw = progWeeks().filter(w => hasData(w.end)), full = fw.filter(w => w.days.filter(d => isSess(d)).every(d => { const k = dayState(d); return k === "done" || k === "part"; })).length;
+  const hrs = progActs().reduce((t, a) => t + (a.dur || 0), 0) / 3600;
+  const cell = (k, v, u) => `<div><div class="k">${k}</div><b>${v}${u ? `<small>${u}</small>` : ""}</b></div>`;
+  return `<div class="pr-mini pr-mini2">${cell(L("Streak", "Streak"), due.length ? String(streak) : prNA(), due.length ? L(" sesi", " sessions") : "")}${cell(L("Minggu lengkap", "Full weeks"), fw.length ? `${full}<small>/ ${fw.length}</small>` : prNA(wkDayTxt()), "")}${cell(L("Jam latihan", "Training hours"), hrs ? fmt(r1(hrs)) : prNA(), hrs ? L(" jam", " h") : "")}</div>`;
+}
+// ----- Daya tahan: beban latihan -----
+function loadCard(){
+  const ws = progWeeks(), upd = DATA.actuals && DATA.actuals.updated;
+  const vals = ws.map(w => hasData(w.start) ? ACT.filter(a => a.date >= w.start && a.date <= w.end && hasData(a.date) && a.load).reduce((t, a) => t + a.load, 0) : null);
+  const sumRange = (a, b) => ACT.filter(x => x.date > a && x.date <= b && x.load).reduce((t, x) => t + x.load, 0);
+  const shift = (s, n) => { const t = pd(s); t.setDate(t.getDate() + n); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`; };
+  const end = upd || isoToday, acute = upd ? sumRange(shift(end, -7), end) : 0;
+  const days = upd ? Math.round((pd(end) - pd(START)) / 86400000) + 1 : 0;
+  let ratio = null, flag = "";
+  if (days >= 35) { const chronic = sumRange(shift(end, -35), shift(end, -7)) / 4; if (chronic) { ratio = acute / chronic; flag = ratio > 1.3 ? "bad" : ratio < .8 ? "" : "good"; } }
+  const flagTxt = ratio == null ? "" : ratio > 1.3 ? L("Naik terlalu cepat", "Rising too fast") : ratio < .8 ? L("Turun", "Dropping") : L("Aman", "Safe");
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Beban 7 hari", "7-day load")}</div><div class="pr-big">${upd ? acute : prNA()}</div></div>
+      <div class="pr-side"><div class="k">${L("vs rata-rata 4 minggu", "vs 4-week average")}</div>${ratio != null ? `<b>×${fmt(Math.round(ratio * 100) / 100)}</b><div class="pr-delta ${flag}">${flagTxt}</div>` : `<b>${prNA()}</b><div class="pr-cnt">${Math.min(5, Math.floor(days / 7))}/5 ${L("minggu", "weeks")}</div>`}</div></div>
+    ${prBars(vals, {part: true, labels: ws.map(w => WL(w).split(" ")[0]), aria: L("Training load per minggu", "Training load per week")})}</div>`;
+}
+// ----- Daya tahan: disiplin easy (HR inti di bawah batas zona) -----
+function easyDisc(){
+  const out = [];
+  weeks.forEach(w => w.days.forEach(d => { const s = d.session;
+    if (d.type !== "run" || !s || !["easy", "long", "recovery"].includes(s.kind) || !hasData(d.date) || d.date < START) return;
+    const a = ACT.find(x => x.date === d.date && x.type === "run"), cap = (hrRange(s) || [0, 0])[1]; if (!a || !a.hr || !cap) return;
+    let hr = a.hr; if (a.steps && a.steps.length) { const core = execRows(s, a).filter(r => isMain(r.k) && r.a[2]); const t = core.reduce((x, r) => x + r.a[1], 0); if (t) hr = Math.round(core.reduce((x, r) => x + r.a[2] * r.a[1], 0) / t); }
+    out.push({d, w, hr, cap, ok: hr <= cap + 2}); }));
+  return out;
+}
+function easyCard(){
+  const E = easyDisc(), n = E.length, ok = E.filter(e => e.ok).length;
+  const pills = E.slice(-10).map(e => `<button class="pr-pill ${e.ok ? "ok" : "bad"}" data-xw="${e.w.label}" data-xd="${e.d.dow}"><b>${e.hr}</b><small>/${e.cap}</small><span>${fd(e.d.date)}</span></button>`).join("");
+  const ghost = Array.from({length: Math.max(0, 3 - n)}, () => `<span class="pr-pill ghost"><b>–</b><span>&nbsp;</span></span>`).join("");
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Easy & long di bawah batas HR", "Easy & long under HR cap")}</div><div class="pr-big">${n >= 3 ? `${Math.round(ok / n * 100)}<small>%</small>` : prNA(`${n}/3 ${L("sesi", "runs")}`)}</div></div>
+      <div class="pr-side"><div class="k">${L("sesuai", "on cap")}</div><b>${n ? `${ok}<small>/ ${n}</small>` : prNA()}</b></div></div>
+    <div class="pr-pills">${pills}${ghost}</div></div>`;
+}
+// ----- Daya tahan: sesi kualitas (pace step inti vs target) -----
+function qualData(){
+  const out = [];
+  weeks.forEach(w => w.days.forEach(d => { const s = d.session;
+    if (d.type !== "run" || !s || s.kind !== "quality" || !hasData(d.date) || d.date < START) return;
+    const a = runAct(d.date); if (!a) return;
+    const core = execRows(s, a).filter(r => isMain(r.k)), pc = core.filter(r => r.p && r.p[2] === "pace" && r.a[0]);
+    const km = pc.reduce((t, r) => t + r.a[0], 0), dur = pc.reduce((t, r) => t + r.a[1], 0);
+    out.push({d, w, pace: km ? dur / km : null, lo: pc.length ? pc.reduce((t, r) => t + r.p[3], 0) / pc.length : null, hi: pc.length ? pc.reduce((t, r) => t + r.p[4], 0) / pc.length : null,
+      ok: core.filter(r => r.c === "ok").length, n: core.filter(r => r.c !== "na").length}); }));
+  return out;
+}
+function qualCard(){
+  const Q = qualData(), P = Q.filter(q => q.pace), okN = Q.reduce((t, q) => t + q.ok, 0), nN = Q.reduce((t, q) => t + q.n, 0);
+  const n = Math.max(4, P.length), W = DESK() ? 560 : 320, H = DESK() ? 150 : 120, T = 12, Bm = 18, Lx = 34, R = 10;
+  const vs = P.flatMap(q => [q.pace, q.lo, q.hi]).filter(Boolean), lo = vs.length ? Math.min(...vs) - 10 : 300, hi = vs.length ? Math.max(...vs) + 10 : 420;
+  const X = i => Lx + (i + .5) * (W - Lx - R) / n, Y = v => T + (v - lo) / (hi - lo) * (H - T - Bm);
+  let g = ""; const step = hi - lo > 90 ? 30 : 15;
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line class="gl" x1="${Lx}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="tk" x="${Lx - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end">${fmtPace(v).replace("/km", "")}</text>`;
+  P.forEach((q, i) => { const x = X(i);
+    if (q.lo) g += `<rect class="qb" x="${(x - 7).toFixed(1)}" y="${Y(q.lo).toFixed(1)}" width="14" height="${Math.max(3, Y(q.hi) - Y(q.lo)).toFixed(1)}" rx="4"/>`;
+    g += `<circle class="qd ${q.ok === q.n ? "ok" : "bad"}" cx="${x.toFixed(1)}" cy="${Y(q.pace).toFixed(1)}" r="5"/><text class="tk" x="${x.toFixed(1)}" y="${H - 4}" text-anchor="middle">${fd(q.d.date)}</text>`; });
+  for (let i = P.length; i < n; i++) g += `<circle class="qg" cx="${X(i).toFixed(1)}" cy="${((H - Bm + T) / 2).toFixed(1)}" r="4"/>`;
+  const last = P[P.length - 1], first = P[0], dl = P.length > 1 ? Math.round(last.pace - first.pace) : null;
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Pace inti sesi kualitas", "Quality main-set pace")}</div><div class="pr-big">${last ? fmtPace(last.pace).replace("/km", "") : prNA()}${last ? "<small>/km</small>" : ""}</div></div>
+      <div class="pr-side"><div class="k">${L("step inti sesuai target", "main steps on target")}</div><b>${nN ? `${okN}<small>/ ${nN}</small>` : prNA()}</b>${dl != null ? `<div class="pr-delta ${dl < -2 ? "good" : dl > 2 ? "bad" : ""}">${dl < 0 ? "−" : "+"}${Math.abs(dl)} ${L("dtk/km sejak awal", "s/km since start")}</div>` : `<div class="pr-cnt">${P.length}/2 ${L("sesi", "sessions")}</div>`}</div></div>
+    <svg class="pr-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Pace inti vs target per sesi", "Main pace vs target per session")}">${g}</svg></div>`;
+}
+// ----- Kekuatan: beban terberat per gerakan + volume per minggu -----
+function gymLifts(){
+  const M = {};
+  progActs().filter(a => a.type === "gym").forEach(a => (a.ex || []).forEach(e => {
+    if (/^(warm ?up|stretch|cool ?down)/i.test(e.n)) return;
+    const sets = (e.sets || []).map(gymSet).filter(x => x.w && x.r); if (!sets.length) return;
+    const as = isAssist(e.n), top = sets.reduce((b, x) => (as ? kgOf(x) < kgOf(b) : kgOf(x) > kgOf(b)) || (kgOf(x) === kgOf(b) && x.r > b.r) ? x : b);
+    const m = M[e.n] || (M[e.n] = {n: e.n, as, pts: []}), last = m.pts[m.pts.length - 1];
+    if (last && last.d === a.date) { if (as ? kgOf(top) < last.kg : kgOf(top) > last.kg) Object.assign(last, {kg: kgOf(top), top}); }
+    else m.pts.push({d: a.date, kg: kgOf(top), top});
+  }));
+  return Object.values(M).map(m => Object.assign(m, {gain: m.pts.length > 1 ? (m.pts[m.pts.length - 1].kg - m.pts[0].kg) * (m.as ? -1 : 1) : null}))
+    .sort((a, b) => b.pts.length - a.pts.length || a.n.localeCompare(b.n));
+}
+function spark(pts, as){
+  const W = 76, H = 26, vs = pts.map(p => p.kg), lo = Math.min(...vs), hi = Math.max(...vs), n = Math.max(2, pts.length);
+  const X = i => 3 + i * (W - 6) / (n - 1), Y = v => hi === lo ? H / 2 : (as ? 3 + (v - lo) / (hi - lo) * (H - 6) : H - 3 - (v - lo) / (hi - lo) * (H - 6));
+  return `<svg class="pr-spark" viewBox="0 0 ${W} ${H}" aria-hidden="true">${pts.length > 1 ? `<polyline points="${pts.map((p, i) => `${X(i).toFixed(1)},${Y(p.kg).toFixed(1)}`).join(" ")}"/>` : `<line class="g" x1="3" x2="${W - 3}" y1="${H / 2}" y2="${H / 2}"/>`}${pts.length ? `<circle cx="${X(pts.length - 1).toFixed(1)}" cy="${Y(pts[pts.length - 1].kg).toFixed(1)}" r="3"/>` : ""}</svg>`;
+}
+function liftsHTML(){
+  const M = gymLifts(), gain = M.filter(m => m.gain != null).sort((a, b) => b.gain - a.gain), top = gain[0], maxN = Math.max(0, ...M.map(m => m.pts.length));
+  const row = m => { const l = m.pts[m.pts.length - 1];
+    return `<div class="pr-lift"><div class="pr-ln"><b>${esc(m.n)}</b><span>${gymSetTxt(l.top)}${m.as ? ` · ${L("bantuan", "assist")}` : ""}</span></div>${spark(m.pts, m.as)}<div class="pr-lg ${m.gain > 0 ? "good" : m.gain < 0 ? "bad" : ""}">${m.gain == null ? prNA(`${m.pts.length}/2`) : `${m.gain > 0 ? "+" : m.gain < 0 ? "−" : "±"}${fmt(r1(Math.abs(m.gain)))}<small> kg</small>`}</div></div>`; };
+  const shown = M.slice(0, 8), rest = M.slice(8);
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Paling naik sejak awal", "Biggest gain since start")}</div><div class="pr-big">${top && top.gain > 0 ? `+${fmt(r1(top.gain))}<small>kg</small>` : prNA(`${Math.min(maxN, 2)}/2 ${L("sesi per gerakan", "sessions per lift")}`)}</div>${top && top.gain > 0 ? `<div class="pr-sub">${esc(top.n)}</div>` : ""}</div>
+      <div class="pr-side"><div class="k">${L("gerakan naik", "lifts up")}</div><b>${gain.length ? `${gain.filter(m => m.gain > 0).length}<small>/ ${gain.length}</small>` : prNA()}</b></div></div>
+    <div class="pr-lifts">${M.length ? shown.map(row).join("") : `<div class="pr-lift ghost"><div class="pr-ln"><b>–</b></div></div>`}</div>
+    ${rest.length ? `<details class="pr-more"><summary>${L(`Gerakan lain (${rest.length})`, `Other lifts (${rest.length})`)}</summary><div class="pr-lifts">${rest.map(row).join("")}</div></details>` : ""}</div>`;
+}
+function gymVolCard(){
+  const ws = progWeeks(), codeOn = {};
+  weeks.forEach(w => w.days.forEach(d => { if (d.type === "gym" && d.session) codeOn[d.date] = gymCode(d.session); }));
+  const ORD = ["L", "U", "SC", "X"], vals = ws.map(w => { if (!hasData(w.start)) return null; const v = [0, 0, 0, 0];
+    ACT.filter(a => a.type === "gym" && a.date >= w.start && a.date <= w.end && hasData(a.date)).forEach(a => { const ix = ORD.indexOf(codeOn[a.date] || "X"), i = ix < 0 ? 3 : ix; (a.ex || []).forEach(e => (e.sets || []).map(gymSet).forEach(x => { if (x.w && x.r) v[i] += kgOf(x) * x.r; })); });
+    return v; });
+  const cw = ws.find(w => w === cur) ? vals[ws.indexOf(cur)] : null, now = cw ? Math.round(cw.reduce((t, x) => t + x, 0)) : 0;
+  const setsWk = cur ? ACT.filter(a => a.type === "gym" && a.date >= cur.start && a.date <= cur.end && hasData(a.date)).reduce((t, a) => t + (a.ex || []).reduce((u, e) => u + (/^(warm ?up|stretch|cool ?down)/i.test(e.n) ? 0 : (e.sets || []).length), 0), 0) : 0;
+  const ST = ["fill:var(--gym)", "fill:var(--gym);opacity:.62", "fill:var(--gym);opacity:.34", "fill:var(--ink3);opacity:.4"];
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Volume minggu ini", "Volume this week")}</div><div class="pr-big">${now ? fmt(now) : prNA()}${now ? "<small>kg</small>" : ""}</div></div>
+      <div class="pr-side"><div class="k">${L("set minggu ini", "sets this week")}</div><b>${setsWk || prNA()}</b></div></div>
+    ${prBars(vals, {part: true, styles: ST, labels: ws.map(w => WL(w).split(" ")[0]), aria: L("Volume gym per minggu", "Gym volume per week")})}
+    <div class="pr-key"><span><i style="background:var(--gym)"></i>Lower</span><span><i style="background:var(--gym);opacity:.62"></i>Upper</span><span><i style="background:var(--gym);opacity:.34"></i>SC</span></div></div>`;
+}
+// ----- Tubuh: laju & perkiraan tanggal target -----
+function bodyProj(E, tgt){
+  if (E.length < 3) return null;
+  const t0 = pd(E[0].date).getTime(), xs = E.map(e => (pd(e.date).getTime() - t0) / 864e5 / 7), ys = E.map(e => e.weight);
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
+  const den = xs.reduce((t, x) => t + (x - mx) ** 2, 0); if (!den) return null;
+  const rate = xs.reduce((t, x, i) => t + (x - mx) * (ys[i] - my), 0) / den, last = E[E.length - 1];
+  let when = null; if (rate < -0.02 && last.weight > tgt) { const d = pd(last.date); d.setDate(d.getDate() + Math.round((last.weight - tgt) / -rate * 7)); when = d; }
+  return {rate, when};
+}
+
 // ---------- PROGRES: tiga pertanyaan · konsisten? · makin fit? · badan sesuai rencana? ----------
 // Periode semua angka = sejak awal program (data mingguan ada di Dashboard).
 function DESK(){ return window.matchMedia("(min-width: 901px)").matches; }
-const PTABS = [["konsisten", ["Konsisten", "Consistency"]], ["fit", ["Kebugaran", "Fitness"]], ["tubuh", ["Tubuh", "Body"]]];
-const PTAB_OLD = {lari: "konsisten", gym: "konsisten", bench: "fit"};
+const PTABS = [["konsisten", ["Konsisten", "Consistency"]], ["lari", ["Daya tahan", "Endurance"]], ["gym", ["Kekuatan", "Strength"]], ["tubuh", ["Tubuh", "Body"]]];
+const PTAB_OLD = {fit: "lari", bench: "lari"};
 const isSess = d => (d.type === "run" || d.type === "gym") && !(d.type === "gym" && d.session && d.session.mode === "skip" && !gymOn(d.date).length);
 function consistHTML(){
   const c = {run: [0, 0], gym: [0, 0], km: [0, 0]};
@@ -3877,6 +4109,7 @@ function consistHTML(){
   const mini = (k, x, y) => `<div><div class="k">${k}</div><b>${fmt(x)}<small>/ ${fmt(y)}</small></b></div>`;
   return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Sesi dijalankan", "Sessions done")}</div><div class="pr-big">${n}<small>/ ${t}</small></div></div>${t >= 3 ? `<div class="pr-pc">${Math.round(n / t * 100)}%</div>` : ""}</div>
     <div class="pr-mini">${mini(L("Lari", "Runs"), c.run[0], c.run[1])}${mini("Gym", c.gym[0], c.gym[1])}${mini("km", Math.round(c.km[0]), Math.round(c.km[1]))}</div>
+    ${consistExtra()}
     ${calHTML()}</div>`;
 }
 // kalender sejak awal program: satu baris per minggu, satu kotak per hari, warna = status sesi
@@ -3946,9 +4179,11 @@ function renderProgress(el, page){
   if (!PTABS.some(t => t[0] === progTab)) progTab = "konsisten";
   const sub = L(`Sejak ${fd(START, true)}`, `Since ${fd(START, true)}`);
   let html = `<div class="pr-head${page ? " vhead" : ""}"><div>${page ? `<h2>Progres</h2>` : `<h3>Progres</h3>`}<p class="ph-sub">${sub}</p></div>${syncBar()}</div>`;
+  html += recordsHTML();
   html += `<div class="ptabs">${PTABS.map(([id, lb]) => `<button data-ptab="${id}" class="${id === progTab ? "on" : ""}">${L(lb[0], lb[1])}</button>`).join("")}</div>`;
   if (progTab === "konsisten") html += `<div class="pr-cols">${consistHTML()}${execLog()}</div>`;
-  if (progTab === "fit") { const ef = efCard(), bm = bmHTML(); html += longRunCard() + (ef || bm ? `<div class="pr-cols pr-gap">${ef ? `<div class="vsec"><h3>${L("Efisiensi aerobik", "Aerobic efficiency")}</h3>${ef}</div>` : ""}${bm}</div>` : ""); }
+  if (progTab === "lari") html += `<div class="pr-cols pr-stack">${loadCard()}${easyCard()}</div><div class="pr-cols pr-gap pr-stack">${qualCard()}${longRunCard()}</div><div class="pr-cols pr-gap"><div class="vsec"><h3>${L("Efisiensi aerobik", "Aerobic efficiency")}</h3>${efCard()}</div>${bmHTML()}</div>`;
+  if (progTab === "gym") html += `<div class="pr-cols pr-stack">${liftsHTML()}${gymVolCard()}</div>`;
   if (progTab === "tubuh") html += `<div class="pr-cols pr-body">${bodyHTML()}</div>`;
   el.innerHTML = html;
   el.querySelectorAll(".pr-wl").forEach(b => b.addEventListener("click", () => jump(b.dataset.l)));
