@@ -37,21 +37,24 @@ def _main(s):
     base = _base(s)
     if t.startswith("Progression Run 5 km"):
         return [_s("run", 2000, _hr(140, 148)), _s("run", 2000, _pace(380, 395)), _s("run", 1000, _pace(355, 365))]
-    if t == "Fartlek 6 × 400 m":
-        return [_g(6, _s("work", 400, _pace(320, 335)), _s("rec", 400, JOG))]
+    if t == "Fartlek Terkontrol 6 × 400 m":
+        return [_g(6, _s("work", 400, _pace(345, 360)), _s("rec", 400, JOG))]
     if t == "Fartlek Ringan 6 × 300 m":
-        return [_g(6, _s("work", 300, _pace(335, 350)), _s("rec", 300, JOG))]
-    if t == "Tempo 2 × 2 km":
-        return [_g(2, _s("work", 2000, _pace(350, 365)), _s("rec", 400, JOG))]
-    if t == "Fartlek Km 600/400":
-        return [_g(5, _s("work", 600, _pace(350, 365)), _s("rec", 400, JOG))]
+        return [_g(6, _s("work", 300, _pace(350, 365)), _s("rec", 300, JOG))]
+    if t == "Tempo Terkontrol 2 × 2 km":
+        return [_g(2, _s("work", 2000, _pace(365, 380)), _s("rec", 400, JOG))]
+    if t == "Fartlek Terkontrol 4 × 600/400":
+        return [_g(4, _s("work", 600, _pace(360, 375)), _s("rec", 400, JOG))]
+    if t == "Cruise Interval Terkontrol 3 × 1 km":
+        return [_g(3, _s("work", 1000, _pace(360, 370)), _s("rec", 400, JOG))]
     m = re.match(r"Cruise Interval (\d) × 1 km", t)
     if m:
         return [_g(int(m.group(1)), _s("work", 1000, _pace(350, 365)), _s("rec", 400, JOG))]
     if t.startswith("Time Trial 5K"):
         return [_s("work", 5000, _pace(300, 330))]
     if t.startswith("Hill Repeats"):
-        return [_g(6, _s("work", 200, _hr(160, 180)), _s("rec", 200, JOG))]
+        n = int(re.search(r"(\d+) × 200", t).group(1)); top = 172 if "Flyover" in t else 180
+        return [_g(n, _s("work", 200, _hr(150 if top == 172 else 160, top)), _s("rec", 200, JOG))]
     if t == "Pickup Ringan 6 × 200 m":
         return [_g(6, _s("work", 200, _pace(340, 350)), _s("rec", 200, JOG)), _s("run", 1100, EZ)]
     if t == "Easy Progresif Ringan" and mk == 5.0 and len(st) == 3:
