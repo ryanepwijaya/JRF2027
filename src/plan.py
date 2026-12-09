@@ -719,6 +719,12 @@ for w in weeks:
         if s and s["kind"] == "quality" and s["target"]["mode"] == "HR":
             s["kind"] = "easy"
 
+# penyesuaian otomatis sesi terlewat (data/adjust.json, lihat src/adjust.py & ADJUST.md)
+import os as _os
+if not _os.environ.get("NO_ADJ"):
+    import adjust as _adjust
+    _adjust.apply(weeks)
+
 # step workout Coros per sesi lari (untuk rencana vs realisasi per step)
 from coros_steps import steps_for
 for w in weeks:

@@ -116,6 +116,7 @@ Angka diikuti satuan kecil: `56<small>hari lagi</small>`, `6,5<small> km</small>
 | Status terlewat | `.st-miss` | gelap + arsir miring tipis, teks pudar, badge `Terlewat` |
 | Hari ini | `.st-today` | bingkai `--accent` 2px |
 | Badge status | `.sbadge.s-done/s-part/s-miss/s-today` | pill kecil uppercase |
+| Catatan penyesuaian | `.dnotes` + awalan ↻ (`adjHTML`) | di bawah judul card sesi; sesi pengganti / catatan / "Dipindah ke …" dari penyesuaian otomatis sesi terlewat (`src/adjust.py`). Pakai komponen catatan yang sama, tanpa gaya baru |
 | Realisasi di card detail | `.ahero` | muncul di atas saat sesi selesai; rencana awal dilipat di `.hplan` |
 | Bar progres minggu | `.wprog` | satu kotak per sesi, warna status |
 | Strip minggu | `.wstrip > .wd` | kotak per hari; `.wck` centang |

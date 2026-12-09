@@ -2058,6 +2058,7 @@ body[data-view="archive"] #v-archive{display:block}
         <div class="rule"><h4>🏃 WU & CD itu lari</h4><p>Warm up & cool down sudah termasuk total km. Dynamic stretching di luar program.</p></div>
         <div class="rule"><h4>📅 Libur = kosong</h4><p>Libur & cuti bersama di hari lari dikosongkan, isi sendiri kalau mau. Sabtu–Minggu tetap latihan.</p></div>
         <div class="rule"><h4>🏋️ Gym 3×/minggu</h4><p>Senin lower, Kamis upper, Jumat shoulder & core. Senin & Kamis hari puasa, jadi gym malam setelah Isya. 10 menu (A–J) bergiliran tiap minggu supaya tidak bosan; jumlah set menyesuaikan fase. Karena Senin leg day, Selasa selalu easy dan leg day jangan sampai gagal (Rabu ada sesi kualitas).</p></div>
+        <div class="rule"><h4>↻ Sesi terlewat bukan utang</h4><p>Tidak dibayar dengan menumpuk dua sesi. Yang dikejar hanya: long run (pindah ke Minggu), lower body (ganti easy Selasa), upper body (ganti shoulder & core Jumat, + core 10 menit), dan time trial (ganti sesi kualitas minggu berikutnya). Sisanya dihapus. Jadwal disesuaikan otomatis tiap pagi dari data Coros & Strava.</p></div>
         <div class="rule"><h4>🌙 Ramadhan ± 8 Feb – 9 Mar</h4><p>Deload. Lari setelah tarawih atau ngabuburun pendek. Tanpa sesi berat saat puasa.</p></div>
         <div class="rule"><h4>🕌 Latih jeda sholat</h4><p>Long run panjang di tahap Peak dimulai sebelum Subuh, biasakan ritme berhenti–lanjut seperti race.</p></div>
         <div class="rule"><h4>⚡ Asupan saat long run</h4><p>≥ 18 km: gel/karbo tiap ± 45 menit. Mulai W7: simulasi WS tiap 2,5–3 km seperti JRF.</p></div>
@@ -2338,6 +2339,20 @@ function gymActHeroHTML(d){
     ${ex.length ? `<div class="gx">${ex.map(e => `<div class="gx-r"><span>${esc(e.n)}</span><b>${exSummary(e.sets)}</b></div>`).join("")}</div>` : ""}</div>`;
 }
 const missHTML = () => `<div class="hmiss">${L("Tidak ada aktivitas tercatat di hari ini.", "No activity was logged on this day.")}</div>`;
+// Penyesuaian otomatis sesi terlewat (src/adjust.py): d.adj = hari pengganti, d.adjn = catatan, d.moved = sesi asli yang dipindah
+function adjHTML(d){
+  const dn = x => { const t = pd(x); return `${DAYS[(t.getDay() + 6) % 7].slice(0, 3)} ${fd(x)}`; }, out = [];
+  if (d.adj) { const f = dn(d.adj.frm); out.push({
+    lr: L(`Pengganti long run ${f} yang terlewat.`, `Makes up the missed long run from ${f}.`),
+    lower: L(`Pengganti lower body ${f} yang terlewat. Easy run hari ini dihapus.`, `Makes up the missed lower-body session from ${f}. Today's easy run is dropped.`),
+    upper: L(`Pengganti upper body ${f} yang terlewat, ditambah core 10 menit. Shoulder & core hari ini dihapus.`, `Makes up the missed upper-body session from ${f}, plus 10 min of core. Today's shoulder & core is dropped.`),
+    tt: L(`Benchmark ${f} yang terlewat dipindah ke sini, menggantikan sesi kualitas minggu ini.`, `The missed benchmark from ${f} moves here, replacing this week's quality session.`)}[d.adj.r]); }
+  (d.adjn || []).forEach(n => out.push({
+    legs_light: L("Kemarin long run pengganti. Turunkan beban leg day sedikit.", "Yesterday was a make-up long run. Go a bit lighter on leg day."),
+    legs_wed: L("Kemarin lower body pengganti. Kalau kaki masih pegal, jalankan sebagai easy run.", "Yesterday was a make-up lower-body session. If your legs are still sore, run it as an easy run.")}[n.r]));
+  if (d.moved) out.push(L(`Dipindah ke ${dn(d.moved.to)}.`, `Moved to ${dn(d.moved.to)}.`));
+  return out.filter(Boolean).map(t => `<div class="dnotes">↻ ${esc(t)}</div>`).join("");
+}
 function gymDetailHTML(w, d){
   const s = d.session;
   const when = `${DAYS[d.dow].slice(0,3)} ${fd(d.date)}${WSUF(w)}`;
@@ -2345,7 +2360,7 @@ function gymDetailHTML(w, d){
   const rows = items.map((i, n) => `<li><span class="tg">${String(n + 1).padStart(2, "0")}</span><div class="ds">${esc(i.name)}</div><span class="kk">${typeof i.sets === "number" ? `${i.sets}<small> set</small>` : `<small>${esc(i.sets)}</small>`}</span></li>`).join("");
   const k = dayState(d), plate = `<svg class="hplate" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74"/><circle cx="80" cy="80" r="56"/><circle cx="80" cy="80" r="16"/><circle class="hole" cx="80" cy="80" r="6"/><path d="M80 10v16M80 134v16M10 80h16M134 80h16"/></svg>`;
   const top = `<div class="htop"><span class="hchip">Gym · ${esc(s.focus)}</span><span class="hwhen">${when}</span><button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button></div>
-    <h3 class="htitle">${esc(s.title)}</h3>`;
+    <h3 class="htitle">${esc(s.title)}</h3>${adjHTML(d)}`;
   const planBody = `<ol class="hph hgym">${rows}</ol>${s.note ? `<div class="hnote">${INFO_SVG}<span>${esc(s.note)}</span></div>` : ""}`;
   const sum = s.sets ? `${items.length} ${L("gerakan", "exercises")} · ${s.sets} set` : "Mobility";
   if (k === "done" || k === "part") return `<div class="details"><div class="det hero2 k-gym st-done" data-theme="dark">${plate}${top}${gymActHeroHTML(d)}${planFold(sum, planBody)}</div></div>`;
@@ -2374,7 +2389,7 @@ function detailHTML(w, d, o){
   const k = dayState(d);
   if (k === "done" || k === "part" || k === "miss") {
     const route = `<svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>`;
-    const top = `<div class="htop"><span class="hchip">${KIND[s.kind]}</span>${k === "miss" ? stBadge("miss") : ""}<span class="hwhen">${when}</span>${o.cta ? "" : `<button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button>`}</div><h3 class="htitle">${esc(s.title)}</h3>`;
+    const top = `<div class="htop"><span class="hchip">${KIND[s.kind]}</span>${k === "miss" ? stBadge("miss") : ""}<span class="hwhen">${when}</span>${o.cta ? "" : `<button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button>`}</div><h3 class="htitle">${esc(s.title)}</h3>${adjHTML(d)}`;
     const planBody = `<div class="hstats"><div class="hkm">${fmt(s.km)}<small>km</small></div><div class="htarget"><span class="mode ${t.mode}">${t.mode}</span><span class="hrange">${esc(t.range)}</span></div></div>
       <div class="hsplit">${seg("", "WU", s.wu.km)}${seg("m", "MAIN", s.main.km)}${seg("", "CD", s.cd.km)}</div>
       <ol class="hph">${ph("", "WU", s.wu)}${ph("m", "MAIN", s.main)}${ph("", "CD", s.cd)}</ol>
@@ -2386,7 +2401,7 @@ function detailHTML(w, d, o){
   return `<div class="details"><div class="det hero2 k-${s.kind}" data-theme="dark">
     <svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>
     <div class="htop"><span class="hchip">${KIND[s.kind]}</span>${o.cta ? `<span class="hwhen">${when}</span>` : `<span class="hwhen">${when}</span><button class="x" data-closesess="${w.label}" aria-label="Tutup">✕</button>`}</div>
-    <h3 class="htitle">${esc(s.title)}</h3>
+    <h3 class="htitle">${esc(s.title)}</h3>${adjHTML(d)}
     <div class="hstats"><div class="hkm">${fmt(s.km)}<small>km</small></div>
       <div class="htarget"><span class="mode ${t.mode}">${t.mode}</span><span class="hrange">${esc(t.range)}</span></div></div>
     <div class="hsplit">${seg("", "WU", s.wu.km)}${seg("m", "MAIN", s.main.km)}${seg("", "CD", s.cd.km)}</div>

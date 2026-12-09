@@ -99,3 +99,16 @@ def sections_for(s):
     for x in _tree(s):
         out.append(sec(x) if "rep" not in x else dict(intervalGroup=True, repeats=x["rep"], sets=[sec(y) for y in x["sets"]]))
     return out
+
+
+def _f(x): return str(x).rstrip("0").rstrip(".") if isinstance(x, float) else str(x)
+
+
+def course_for(s):
+    """Satu course lengkap untuk plan Coros (nama + deskripsi + sections), format sama dengan plan yang sudah ada."""
+    t = s["target"]; m = s["main"]
+    tgt = f"Target {t['mode']}: {t['range']}." if t["mode"] in ("HR", "Pace") else f"Target: {t['range']}."
+    desc = (f"Total {_f(s['km'])} km · WU {_f(s['wu']['km'])} km + inti {_f(m['km'])} km + CD {_f(s['cd']['km'])} km. {m['desc']} "
+            + (f"Menu: {' · '.join(m['steps'])}. " if m.get("steps") else "")
+            + f"{tgt} {t.get('note', '')} Pemanasan: {s['wu']['desc']} Pendinginan: jog pelan, 3 menit pertama abaikan HR, lalu HR ≤ 145.")
+    return dict(courseName=s["title"][:100], courseDescription=" ".join(desc.split()), sportType=1, sections=sections_for(s))

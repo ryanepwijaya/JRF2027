@@ -48,6 +48,9 @@ Benchmark: kalau di program (`python3 src/plan.py` lalu baca `src/plan.json`, ca
 - Belum ada → tambahkan.
 - Urutkan `activities` menurut date. Set `updated` = hari ini (Asia/Jakarta). Pertahankan `note`. Jangan sentuh `data/body.json`.
 
+## 4b. Batalkan penyesuaian yang keliru
+Penyesuaian otomatis (lihat ADJUST.md) bisa salah kalau aktivitas telat tersinkron. Setelah actuals digabung, jalankan `python3 src/adjust.py --revert-only`. Kalau output `coros` tidak kosong, perbarui plan Coros persis seperti **ADJUST.md langkah 3**. Sebutkan penyesuaian yang dibatalkan di ringkasan.
+
 ## 5. Build & publish
 `python3 src/plan.py` lalu `python3 build.py`. Tidak ada perubahan di git status → jangan commit. Ada → commit `Sinkron realisasi (tombol web): +N aktivitas, M dilengkapi`, push ke main (`git pull --rebase` dulu kalau ditolak). Kalau konektor Vercel ada: cek deployment SHA itu di project `prj_UaQEUSuk833L3NnaRb8bx5i0VaG7` sampai READY.
 
