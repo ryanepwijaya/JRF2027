@@ -1,1 +1,10 @@
-{"note": "Penyesuaian otomatis sesi terlewat (src/adjust.py, dijalankan tiap pagi). date = hari yang diubah, from = sesi asli yang terlewat.", "items": []}
+{
+ "note": "Penyesuaian otomatis sesi terlewat (src/adjust.py, dijalankan tiap pagi). date = hari yang diubah, from = sesi asli yang terlewat.",
+ "items": [
+  {
+   "date": "2026-12-11",
+   "r": "upper",
+   "from": "2026-12-10"
+  }
+ ]
+}
