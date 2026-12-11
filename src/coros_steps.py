@@ -34,6 +34,8 @@ def _strides(n, rec_m=None):
 
 def _main(s):
     t = s["title"]; mk = s["main"]["km"]; st = s["main"]["steps"] or []
+    if s.get("free"):  # lari bebas (mis. lari sosial): satu step, tanpa target
+        return [_s("run", mk * 1000, ("feel", None, None))]
     base = _base(s)
     if t.startswith("Progression Run 5 km"):
         return [_s("run", 2000, _hr(140, 148)), _s("run", 2000, _pace(380, 395)), _s("run", 1000, _pace(355, 365))]
@@ -74,7 +76,7 @@ def _main(s):
 def _tree(s):
     wu = s["wu"]; cd = s["cd"]
     wuh = _hr(105, 130) if "≤ 130" in wu["desc"] else (_hr(100, 125) if "≤ 125" in wu["desc"] else WUH)
-    out = [_s("wu", wu["km"] * 1000, wuh)] + _main(s)
+    out = ([_s("wu", wu["km"] * 1000, wuh)] if wu["km"] > 0 else []) + _main(s)
     if cd["km"] > 0: out.append(_s("cd", cd["km"] * 1000, CDR if s["kind"] == "recovery" else CDH))
     return out
 

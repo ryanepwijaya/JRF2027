@@ -617,6 +617,22 @@ def gym_session(label, phase, stage, dow, variant, ramadan):
     return dict(kind="gym", focus=g["focus"], variant=variant, title=f"{g['focus']} · Menu {variant}",
                 items=items, note=GYM_NOTES[mode][dow], sets=sum(i["sets"] for i in items), mode=mode)
 
+# ---------------- Perubahan jadwal manual per tanggal (permintaan Ryan) ----------------
+# Beda dengan data/adjust.json (otomatis untuk sesi terlewat): ini perubahan yang diminta langsung.
+# Nilai: ("gym", dow_menu) = gym dengan menu hari dow itu (0 lower, 3 upper, 4 shoulder & core) · ("run", sesi).
+def free_run(title, km, desc, notes=""):
+    """Lari tanpa menu (tanpa WU/CD & tanpa workout Coros), mis. lari sosial."""
+    s = sess("long", title, W(0.0, ""), M(km, desc), W(0.0, ""),
+             dict(mode="Feel", range="Santai, ikut grup", note="Tanpa menu dan tanpa target pace/HR. Nikmati larinya."), notes)
+    s["free"] = True
+    return s
+
+MANUAL = {
+  D(2026,12,12): ("gym", 4, "Jadwal diubah: Sabtu tidak bisa lari, jadi hari ini gym. Long run diganti lari sosial Minggu."),
+  D(2026,12,13): ("run", free_run("Lari Sosial 12 km", 12.0, "Lari bareng, santai, tanpa menu.",
+                     notes="Pengganti long run Sabtu 12 Des (Sabtu diganti gym)."), None),
+}
+
 def build_week(start, wk, phase, label, num):
     days = []
     total = 0.0
@@ -625,7 +641,19 @@ def build_week(start, wk, phase, label, num):
         hol = HOLIDAYS.get(d)
         ram = RAMADAN[0] <= d <= RAMADAN[1]
         entry = dict(date=d.isoformat(), dow=i, holiday=hol, ramadan=ram)
-        if phase == 1 and d < PROGRAM_START:
+        man = MANUAL.get(d)
+        if man and man[0] == "gym":
+            entry["type"] = "gym"
+            variant = VARIANTS[(len(weeks) + 1) % len(VARIANTS)]
+            entry["session"] = gym_session(label, phase, wk["block"], man[1], variant, ram)
+            entry["session"]["note"] = man[2] + " " + entry["session"]["note"]
+            entry["manual"] = True
+        elif man and man[0] == "run":
+            entry["type"] = "run"
+            entry["session"] = man[1]
+            entry["manual"] = True
+            total += man[1]["km"]
+        elif phase == 1 and d < PROGRAM_START:
             entry["type"] = "none"
         elif i in (0,3,4):
             if hol:

@@ -2385,7 +2385,7 @@ function detailHTML(w, d, o){
   const steps = s.main.steps && s.main.steps.length ? `<ul class="hsteps">${s.main.steps.map(x => `<li class="${isRec(x) ? "rec" : ""}">${esc(x)}</li>`).join("")}</ul>` : "";
   const seg = (cls, tag, km) => km > 0 ? `<div class="${cls}" style="flex:${km}"><i></i><span>${tag} ${fmt(km)}</span></div>` : "";
   const when = `${o.lbl ? o.lbl + " · " : ""}${DAYS[d.dow].slice(0,3)} ${fd(d.date)}${WSUF(w)}`;
-  const ph = (cls, tag, p) => `<li class="${cls}"><span class="tg">${tag}</span><div class="ds">${esc(p.desc)}${cls === "m" ? steps : ""}</div><span class="kk">${fmt(p.km)}<small> km</small></span></li>`;
+  const ph = (cls, tag, p) => cls !== "m" && !p.km && !p.desc ? "" : `<li class="${cls}"><span class="tg">${tag}</span><div class="ds">${esc(p.desc)}${cls === "m" ? steps : ""}</div><span class="kk">${fmt(p.km)}<small> km</small></span></li>`;
   const k = dayState(d);
   if (k === "done" || k === "part" || k === "miss") {
     const route = `<svg class="hroute" viewBox="0 0 150 120" aria-hidden="true"><path d="M10 112 C 40 80, 30 50, 80 42 S 140 26, 144 4"/><circle cx="144" cy="4" r="4"/><circle cx="10" cy="112" r="3"/></svg>`;
@@ -2839,7 +2839,7 @@ function stepEval(p, a){
   if (c === "ok" && m && m >= 400 && km * 1000 < m * 0.88) c = "short";
   return c;
 }
-const tgtTxt = p => !p ? "" : p[2] === "hr" ? (isMain(p[0]) ? `HR ${p[3]}–${p[4]}` : `HR ≤ ${p[4]}`) : `${fmtPace(p[3]).replace("/km", "")}–${fmtPace(p[4])}`;
+const tgtTxt = p => !p ? "" : p[2] === "feel" ? L("bebas", "free") : p[2] === "hr" ? (isMain(p[0]) ? `HR ${p[3]}–${p[4]}` : `HR ≤ ${p[4]}`) : `${fmtPace(p[3]).replace("/km", "")}–${fmtPace(p[4])}`;
 function execRows(s, a){
   const rows = pairSteps(s, a); let nRun = 0, nRep = 0;
   const totRun = rows.filter(r => r.p && r.p[0] === "run").length;
