@@ -17,6 +17,21 @@
       "whr": 0.88,
       "bmr_kj": 5895,
       "score": 63
+    },
+    {
+      "date": "2026-12-12",
+      "source": "InBody",
+      "device": "InBody H30",
+      "weight": 70.4,
+      "bodyfat": 30.7,
+      "fat_kg": 21.6,
+      "smm": 27.4,
+      "slm": 46.0,
+      "bmi": 25.9,
+      "visceral": 8,
+      "whr": 0.91,
+      "bmr_kj": 5954,
+      "score": 65
     }
   ]
 }
