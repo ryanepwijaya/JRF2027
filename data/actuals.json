@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-12",
  "note": "Realisasi latihan dari Coros/Strava. Lari: tanggal, jarak, durasi, HR rata-rata/maks, cadence, elevasi, training load, aerobic TE, perceived effort, step workout (km, detik, HR rata-rata, HR maks, cadence) dan split per km (km, detik, HR rata-rata, HR maks). Gym: gerakan + set. Rute hanya bentuk garis ternormalisasi (0–1000, tanpa koordinat GPS) di routes/<tanggal>.json. Tanpa koordinat, jam mulai, nama/catatan aktivitas.",
  "activities": [
   {
@@ -503,6 +503,78 @@
      139,
      159
     ]
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "type": "gym",
+   "km": 0,
+   "dur": 2993,
+   "hr": null,
+   "ex": [
+    {
+     "n": "Warm Up",
+     "sets": [
+      "1:00"
+     ]
+    },
+    {
+     "n": "Incline Bench Press (Dumbbell)",
+     "sets": [
+      "25 kg × 12",
+      "25 kg × 10",
+      "25 kg × 12",
+      "25 kg × 12"
+     ]
+    },
+    {
+     "n": "Chest Fly (Machine)",
+     "sets": [
+      "30 kg × 12",
+      "30 kg × 12",
+      "30 kg × 12"
+     ]
+    },
+    {
+     "n": "Seated Cable Row - V Grip (Cable)",
+     "sets": [
+      "36 kg × 12",
+      "36 kg × 12",
+      "36 kg × 12"
+     ]
+    },
+    {
+     "n": "Triceps Rope Pushdown",
+     "sets": [
+      "12 kg × 12",
+      "12 kg × 12",
+      "12 kg × 12",
+      "12 kg × 12"
+     ]
+    },
+    {
+     "n": "Lateral Raise (Dumbbell)",
+     "sets": [
+      "15 kg × 12",
+      "15 kg × 12",
+      "15 kg × 12",
+      "15 kg × 12"
+     ]
+    },
+    {
+     "n": "Sit Up",
+     "sets": [
+      "× 12",
+      "× 12",
+      "× 12"
+     ]
+    },
+    {
+     "n": "Stretching",
+     "sets": [
+      "1:30"
+     ]
+    }
    ]
   }
  ]
