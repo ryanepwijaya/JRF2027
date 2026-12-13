@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "note": "Realisasi latihan dari Coros/Strava. Lari: tanggal, jarak, durasi, HR rata-rata/maks, cadence, elevasi, training load, aerobic TE, perceived effort, step workout (km, detik, HR rata-rata, HR maks, cadence) dan split per km (km, detik, HR rata-rata, HR maks). Gym: gerakan + set. Rute hanya bentuk garis ternormalisasi (0–1000, tanpa koordinat GPS) di routes/<tanggal>.json. Tanpa koordinat, jam mulai, nama/catatan aktivitas.",
  "activities": [
   {
@@ -575,6 +575,88 @@
       "1:30"
      ]
     }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "type": "run",
+   "km": 10.02,
+   "dur": 4222,
+   "hr": 162,
+   "hrmax": 184,
+   "cad": 183,
+   "elev": 27,
+   "load": 180,
+   "te": 3.7,
+   "feel": null,
+   "route": true,
+   "splits": [
+    [
+     1.0,
+     446,
+     144,
+     155
+    ],
+    [
+     1.0,
+     443,
+     147,
+     154
+    ],
+    [
+     1.0,
+     453,
+     154,
+     163
+    ],
+    [
+     1.0,
+     436,
+     156,
+     163
+    ],
+    [
+     1.0,
+     401,
+     163,
+     168
+    ],
+    [
+     1.0,
+     400,
+     164,
+     176
+    ],
+    [
+     1.0,
+     400,
+     170,
+     176
+    ],
+    [
+     1.0,
+     395,
+     176,
+     184
+    ],
+    [
+     1.0,
+     423,
+     176,
+     181
+    ],
+    [
+     1.0,
+     418,
+     173,
+     176
+    ],
+    [
+     0.02,
+     8,
+     173,
+     173
+    ]
    ]
   }
  ]
