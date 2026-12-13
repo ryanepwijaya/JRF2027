@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "note": "Realisasi latihan dari Coros/Strava. Lari: tanggal, jarak, durasi, HR rata-rata/maks, cadence, elevasi, training load, aerobic TE, perceived effort, step workout (km, detik, HR rata-rata, HR maks, cadence) dan split per km (km, detik, HR rata-rata, HR maks). Gym: gerakan + set. Rute hanya bentuk garis ternormalisasi (0–1000, tanpa koordinat GPS) di routes/<tanggal>.json. Tanpa koordinat, jam mulai, nama/catatan aktivitas.",
  "activities": [
   {
@@ -657,6 +657,69 @@
      173,
      173
     ]
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "type": "gym",
+   "km": 0,
+   "dur": 3288,
+   "hr": null,
+   "ex": [
+    {
+     "n": "Warm Up",
+     "sets": [
+      "1:00"
+     ]
+    },
+    {
+     "n": "Squat (Smith Machine)",
+     "sets": [
+      "20 kg × 12",
+      "30 kg × 12",
+      "30 kg × 12",
+      "40 kg × 12"
+     ]
+    },
+    {
+     "n": "Leg Extension (Machine)",
+     "sets": [
+      "40 kg × 12",
+      "40 kg × 12",
+      "40 kg × 12"
+     ]
+    },
+    {
+     "n": "Romanian Deadlift (Dumbbell)",
+     "sets": [
+      "20 kg × 12",
+      "20 kg × 12",
+      "20 kg × 12",
+      "20 kg × 12"
+     ]
+    },
+    {
+     "n": "Hip Thrust (Machine)",
+     "sets": [
+      "30 kg × 12",
+      "30 kg × 12",
+      "30 kg × 12"
+     ]
+    },
+    {
+     "n": "Standing Calf Raise (Machine)",
+     "sets": [
+      "60 kg × 12",
+      "60 kg × 12",
+      "60 kg × 12"
+     ]
+    },
+    {
+     "n": "Stretching",
+     "sets": [
+      "1:30"
+     ]
+    }
    ]
   }
  ]
