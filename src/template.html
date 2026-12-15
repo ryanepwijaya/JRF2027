@@ -2842,6 +2842,7 @@ function stepEval(p, a){
 }
 const tgtTxt = p => !p ? "" : p[2] === "feel" ? L("bebas", "free") : p[2] === "hr" ? (isMain(p[0]) ? `HR ${p[3]}–${p[4]}` : `HR ≤ ${p[4]}`) : `${fmtPace(p[3]).replace("/km", "")}–${fmtPace(p[4])}`;
 function execRows(s, a){
+  if (s.free) return a.steps.map((x, i) => ({a: x, p: null, k: "run", tag: `LAP ${i + 1}`, c: "na"}));  // lari di luar menu: tanpa target
   const rows = pairSteps(s, a); let nRun = 0, nRep = 0;
   const totRun = rows.filter(r => r.p && r.p[0] === "run").length;
   return rows.map(r => {
@@ -2877,12 +2878,12 @@ function execHTML(d){
     return `<div class="ex-s"><span class="k">${km && Math.abs(km - 1) > 0.02 ? fmt(Math.round(km * 100) / 100) + " km" : "km " + (i + 1)}</span><span>${fmtPace(pc).replace("/km", "")}</span>
       <span class="bar">${band ? `<span class="band" style="left:${pos(band[3])}%;width:${pos(band[4]) - pos(band[3])}%"></span>` : ""}${hr ? `<i class="${band && hr > band[4] + 2 ? "hot" : ""}" style="left:${pos(hr)}%"></i>` : ""}</span><span class="h">${hr || "–"}</span></div>`;
   }).join("");
-  return `<div class="ex"><h4><span>${L("Rencana vs realisasi", "Plan vs actual")}</span><span>${rows.some(r => r.loose) ? L("lap tidak sama persis", "laps don't match exactly") : "Coros"}</span></h4>
-    <div class="ex-vd">${execVerdict(rows, a)}</div>
+  return `<div class="ex"><h4><span>${s.free ? L("Lap", "Laps") : L("Rencana vs realisasi", "Plan vs actual")}</span><span>${!s.free && rows.some(r => r.loose) ? L("lap tidak sama persis", "laps don't match exactly") : "Coros"}</span></h4>
+    <div class="ex-vd">${s.free ? L("Lari di luar menu program: lap ditampilkan apa adanya, tanpa penilaian target.", "Run outside the program menu: laps shown as recorded, not scored against a target.") : execVerdict(rows, a)}</div>
     <div class="ex-rows">${rows.map(r => {
       const x = r.a, pace = x[0] ? x[1] / x[0] : null;
       return `<div class="ex-r ${isMain(r.k) ? "m" : ""}"><span class="tg">${r.tag}</span><div><div class="pl">${r.p && r.p[1] ? fmt(r.p[1] / 1000) + " km" : r.p && r.p[5] ? r.p[5] + " " + L("dtk", "s") : ""}${r.p ? " · " + tgtTxt(r.p) : ""}</div>
-        <div class="ac">${fmt(Math.round(x[0] * 100) / 100)}<small> km</small> · ${fmtPace(pace)} · HR ${x[2] || "–"}${x[3] ? `<small> (${L("maks", "max")} ${x[3]})</small>` : ""}</div></div><span class="ex-st ${r.c}">${L(ST_TXT[r.c][0], ST_TXT[r.c][1])}</span></div>`;
+        <div class="ac">${fmt(Math.round(x[0] * 100) / 100)}<small> km</small> · ${fmtPace(pace)} · HR ${x[2] || "–"}${x[3] ? `<small> (${L("maks", "max")} ${x[3]})</small>` : ""}</div></div>${s.free ? "" : `<span class="ex-st ${r.c}">${L(ST_TXT[r.c][0], ST_TXT[r.c][1])}</span>`}</div>`;
     }).join("")}</div>
     <div class="ex-m">${a.load ? `<span>Training load <b>${a.load}</b></span>` : ""}${a.te ? `<span>Aerobic TE <b>${fmt(a.te)}</b></span>` : ""}${a.cad ? `<span>Cadence <b>${a.cad}</b></span>` : ""}${a.elev != null ? `<span>${L("Elevasi", "Elevation")} <b>+${a.elev} m</b></span>` : ""}${feel ? `<span>${L("Rasa", "Felt")} <b>${esc(feel)}</b></span>` : ""}</div>
     ${sp ? `<details class="ex-sp"><summary>${L("Split per km", "Per-km splits")} (${a.splits.length})</summary><div class="ex-spl">${sp}</div></details>` : ""}

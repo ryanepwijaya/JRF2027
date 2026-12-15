@@ -19,7 +19,7 @@ CLI (dipakai scheduled task, lihat ADJUST.md):
   python3 src/adjust.py [--today YYYY-MM-DD] [--revert-only] [--dry-run]
 Mencetak JSON {"added": [...], "reverted": [...], "coros": [...]} — "coros" = hari lari yang harus diubah di plan Coros.
 """
-import copy, datetime as dt, json, os, sys
+import copy, datetime as dt, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -71,15 +71,25 @@ def gym_focus(act):
     return f if n / tot >= 0.5 else None
 
 
-def _norm(t): return " ".join((t or "").lower().replace("—", "-").split())
+def _norm(t): return "".join((t or "").lower().replace("—", "-").split())  # tanpa spasi: nama Coros kadang terpotong/berspasi aneh
+
+
+GENERIC = re.compile(r"^(\S+\s+){0,2}(run|running|lari|jog|workout)$", re.I)  # "Morning Run", "Jakarta Run", "Lari Pagi"…
+QUALITY_WORDS = ("tes ", "test", "ambang", "threshold", "tempo", "interval", "fartlek", "time trial", "progression", "repeat", "cruise")
+
+
+def wname_of(a):
+    wn = (a.get("wname") or "").strip()
+    return None if not wn or GENERIC.match(wn) or wn.lower().startswith("lari ") and len(wn.split()) <= 2 else wn
 
 
 def _fmtkm(x): return f"{x:.1f}".rstrip("0").rstrip(".").replace(".", ",")
 
 
 def free_session(km, title=None):
-    km = round(km, 1)
-    return dict(kind="long" if km >= 10 else "easy", title=title or "Lari Bebas",
+    km = round(km, 1); t = (title or "").lower() + " "
+    kind = "quality" if any(w in t for w in QUALITY_WORDS) else "long" if km >= 10 else "easy"
+    return dict(kind=kind, title=title or "Lari Bebas",
                 wu=dict(km=0.0, desc=""), main=dict(km=km, desc="Lari tanpa menu dari program.", steps=[]), cd=dict(km=0.0, desc=""),
                 target=dict(mode="Feel", range="Tanpa target", note=""), notes="", km=km, tag=None, free=True)
 
@@ -93,7 +103,7 @@ def gym_session_from(act, mode):
 def _same_run(s, a, titles):
     """(sama?, sesi pengganti). Nama workout Coros (wname) dipakai kalau ada; tanpa itu hanya quality tanpa step yang dianggap beda."""
     if s.get("free"): return True, None
-    wn = a.get("wname")
+    wn = wname_of(a)
     if wn:
         if _norm(wn) == _norm(s["title"]): return True, None
         other = titles.get(_norm(wn))
@@ -127,8 +137,8 @@ def substitute(weeks, acts):
                 f = gym_focus(gyms[0])
                 if f and f != s.get("focus"): new = gym_session_from(gyms[0], s.get("mode"))
             elif runs:
-                a = runs[0]; other = titles.get(_norm(a.get("wname")))
-                new = copy.deepcopy(other) if other else free_session(a["km"], a.get("wname"))
+                a = runs[0]; wn = wname_of(a); other = titles.get(_norm(wn)) if wn else None
+                new = copy.deepcopy(other) if other else free_session(a["km"], wn)
         if not new: continue
         d["sub"] = dict(type=d["type"], title=s.get("title", ""), km=s.get("km") if d["type"] == "run" else None)
         d["type"] = "gym" if new.get("kind") == "gym" else "run"

@@ -67,6 +67,7 @@
    "load": 72,
    "te": 2.5,
    "feel": "Very Easy",
+   "wname": "Easy Konstan Pulang Kantor",
    "steps": [
     [
      1.0,
@@ -148,6 +149,7 @@
    "load": 113,
    "te": 3.1,
    "feel": "Moderate",
+   "wname": "Progression Run 5 km",
    "route": true,
    "steps": [
     [
@@ -400,6 +402,7 @@
    "load": 137,
    "te": 3.3,
    "feel": "Easy",
+   "wname": "Long Run Steady — Rute Sudirman–Thamrin",
    "route": true,
    "steps": [
     [
@@ -734,6 +737,7 @@
    "load": 58,
    "te": 2.4,
    "feel": "Easy",
+   "wname": "Easy Progresif Ringan",
    "route": true,
    "steps": [
     [
@@ -835,6 +839,7 @@
    "load": 154,
    "te": 3.3,
    "feel": "Somewhat Tired",
+   "wname": "Tes Ambang HR 30 Menit",
    "route": true,
    "steps": [
     [

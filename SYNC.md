@@ -23,7 +23,7 @@ Gym: tambah `"ex": [{"n": nama gerakan, "sets": [...]}]`. **Sumber utama: deskri
 
 Lari dari Coros: untuk tiap lari panggil `getActivityDetail` **dan** `queryActivityLapData` (labelId + sportType), lalu tambah:
 - dari `getActivityDetail`: `cad` (Average Cadence, int), `elev` (Elevation Gain m, int), `load` (Training Load, int), `te` (Aerobic TE, 1 desimal), `feel` (Perceived Effort persis teks Coros, mis. "Very Easy"; null kalau tidak ada).
-- `wname`: nama **workout terstruktur** Coros yang dijalankan (nama course dari plan, mis. "Tempo Terkontrol 2 × 2 km"), kalau detail Coros menyebutkannya. Ini nama menu program, bukan nama aktivitas: nama generik ("Morning Run", "Lari Pagi", dsb.) atau lari bebas → jangan isi. Dipakai untuk mendeteksi menu yang diganti (`src/adjust.py`).
+- `wname`: nama workout yang dijalankan. Sumbernya `querySportRecords` (rentang tanggal lari itu): nama aktivitas Coros muncul di baris **"Location:"** dan sama dengan nama workout kalau lari dijalankan dari workout (mis. "Easy Progresif Ringan", "Tes Ambang HR 30 Menit"). Salin persis apa adanya. Nama generik kota/waktu ("Jakarta Run", "Morning Run") → jangan isi. Dipakai `src/adjust.py` untuk mendeteksi menu yang diganti.
 - dari `queryActivityLapData` (distance dalam **cm** → km = distance / 100000; time dalam detik):
   - lapGroup `type -1` (total): `hrmax` = maxHr.
   - lapGroup `type 2` (lap per step workout: WU, inti, tiap repetisi & recovery, CD, berurutan): `"steps": [[km 2 desimal, detik int, avgHr, maxHr, avgCadence], ...]` urut lapIndex.
