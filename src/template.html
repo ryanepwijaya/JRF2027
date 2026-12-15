@@ -2351,6 +2351,7 @@ function adjHTML(d){
     legs_light: L("Kemarin long run pengganti. Turunkan beban leg day sedikit.", "Yesterday was a make-up long run. Go a bit lighter on leg day."),
     legs_wed: L("Kemarin lower body pengganti. Kalau kaki masih pegal, jalankan sebagai easy run.", "Yesterday was a make-up lower-body session. If your legs are still sore, run it as an easy run.")}[n.r]));
   if (d.moved) out.push(L(`Dipindah ke ${dn(d.moved.to)}.`, `Moved to ${dn(d.moved.to)}.`));
+  if (d.sub) { const t = `${d.sub.title}${d.sub.km ? ` (${fmt(d.sub.km)} km)` : ""}`; out.push(L(`Diganti sesuai realisasi. Rencana awal: ${t}.`, `Replaced to match what you did. Original plan: ${t}.`)); }
   return out.filter(Boolean).map(t => `<div class="dnotes">↻ ${esc(t)}</div>`).join("");
 }
 function gymDetailHTML(w, d){
@@ -4136,8 +4137,9 @@ function consistHTML(){
     if (t === "run") c.km[1] += d.session.km;
   }));
   const n = c.run[0] + c.gym[0], t = c.run[1] + c.gym[1];
+  const nSub = weeks.reduce((x, w) => x + w.days.filter(d => d.sub && d.date >= START && hasData(d.date)).length, 0);
   const mini = (k, x, y) => `<div><div class="k">${k}</div><b>${fmt(x)}<small>/ ${fmt(y)}</small></b></div>`;
-  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Sesi dijalankan", "Sessions done")}</div><div class="pr-big">${n}<small>/ ${t}</small></div></div>${t >= 3 ? `<div class="pr-pc">${Math.round(n / t * 100)}%</div>` : ""}</div>
+  return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Sesi dijalankan", "Sessions done")}</div><div class="pr-big">${n}<small>/ ${t}</small></div>${nSub ? `<div class="pr-rd">↻ ${nSub} ${L("diganti dari rencana", "changed from the plan")}</div>` : ""}</div>${t >= 3 ? `<div class="pr-pc">${Math.round(n / t * 100)}%</div>` : ""}</div>
     <div class="pr-mini">${mini(L("Lari", "Runs"), c.run[0], c.run[1])}${mini("Gym", c.gym[0], c.gym[1])}${mini("km", Math.round(c.km[0]), Math.round(c.km[1]))}</div>
     ${consistExtra()}
     ${calHTML()}</div>`;

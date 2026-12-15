@@ -48,7 +48,7 @@ Pengaman: salah PIN 5× → terkunci 15 menit; jeda 3 menit antar-sinkron; routi
 
 ### Penyesuaian otomatis sesi terlewat (tiap pagi)
 
-Scheduled task **"Training Block · Sesuaikan sesi terlewat"** (± 03:00 WIB) mengikuti `ADJUST.md`: sinkron realisasi → `src/adjust.py` cek sesi 2 hari terakhir → kalau kosong, terapkan aturan "sesi terlewat bukan utang" ke `data/adjust.json` (lapisan di atas program; `plan.py` memanggil `adjust.apply`) → perbarui plan Coros → build, commit, push. Penyesuaian dibatalkan otomatis kalau sesi aslinya ternyata tercatat belakangan (juga dicek saat tombol Sinkronkan, `SYNC.md` 4b). Di web tampil sebagai catatan ↻ di card sesi.
+Scheduled task **"Training Block · Sesuaikan sesi terlewat"** (± 03:00 WIB) mengikuti `ADJUST.md`: sinkron realisasi → `src/adjust.py` cek sesi 2 hari terakhir → kalau kosong, terapkan aturan "sesi terlewat bukan utang" ke `data/adjust.json` (lapisan di atas program; `plan.py` memanggil `adjust.apply`) → perbarui plan Coros → build, commit, push. Penyesuaian dibatalkan otomatis kalau sesi aslinya ternyata tercatat belakangan (juga dicek saat tombol Sinkronkan, `SYNC.md` 4b). Di web tampil sebagai catatan ↻ di card sesi. Selain itu, kalau realisasi beda total dari menu (lari ↔ gym, workout Coros lain lewat `wname`, quality yang dijalankan sebagai lari bebas, atau gym bagian lain menurut gerakan di Hevy), `adjust.substitute` mengganti menu hari itu dengan realisasinya saat build; rencana awal disimpan di `sub` dan ditampilkan sebagai catatan, dan Progres menghitung jumlah sesi yang diganti. Realisasi kurang (menu sama) tidak diganti.
 
 
 ## Races (riwayat race)

@@ -23,6 +23,7 @@ Gym: tambah `"ex": [{"n": nama gerakan, "sets": [...]}]`. **Sumber utama: deskri
 
 Lari dari Coros: untuk tiap lari panggil `getActivityDetail` **dan** `queryActivityLapData` (labelId + sportType), lalu tambah:
 - dari `getActivityDetail`: `cad` (Average Cadence, int), `elev` (Elevation Gain m, int), `load` (Training Load, int), `te` (Aerobic TE, 1 desimal), `feel` (Perceived Effort persis teks Coros, mis. "Very Easy"; null kalau tidak ada).
+- `wname`: nama **workout terstruktur** Coros yang dijalankan (nama course dari plan, mis. "Tempo Terkontrol 2 × 2 km"), kalau detail Coros menyebutkannya. Ini nama menu program, bukan nama aktivitas: nama generik ("Morning Run", "Lari Pagi", dsb.) atau lari bebas → jangan isi. Dipakai untuk mendeteksi menu yang diganti (`src/adjust.py`).
 - dari `queryActivityLapData` (distance dalam **cm** → km = distance / 100000; time dalam detik):
   - lapGroup `type -1` (total): `hrmax` = maxHr.
   - lapGroup `type 2` (lap per step workout: WU, inti, tiap repetisi & recovery, CD, berurutan): `"steps": [[km 2 desimal, detik int, avgHr, maxHr, avgCadence], ...]` urut lapIndex.
@@ -38,13 +39,13 @@ Contoh:
 
 Benchmark: kalau di program (`python3 src/plan.py` lalu baca `src/plan.json`, cari sesi di tanggal itu) judulnya mengandung "Time Trial" atau jenisnya "race", tambah `"tt": {"km": jarak segmen utama, "dur": detik segmen utama}` dari gabungan step inti (tanpa WU/CD). Tidak yakin → jangan isi dan sebutkan.
 
-**Privasi** — JANGAN simpan: polyline mentah/koordinat GPS (rute hanya lewat `src/route_shape.py`), lokasi, jam mulai/timestamp, nama/deskripsi aktivitas, Workout Note/catatan, ID/labelId, foto, gear, power, atau field lain di luar skema ini. Repo ini publik.
+**Privasi** — JANGAN simpan: polyline mentah/koordinat GPS (rute hanya lewat `src/route_shape.py`), lokasi, jam mulai/timestamp, nama/deskripsi aktivitas (kecuali `wname` di atas), Workout Note/catatan, ID/labelId, foto, gear, power, atau field lain di luar skema ini. Repo ini publik.
 
 ## 4. Gabungkan
 - Sudah ada entri dengan date & type sama (lari: juga km selisih ≤ 5%):
   - gym → lewati.
   - lari yang sudah punya `steps` atau `splits` → lewati, kecuali belum punya `route`: tambahkan bentuk rutenya saja.
-  - lari yang belum punya field detail dan Coros berhasil → **lengkapi** field detail (hrmax, cad, elev, load, te, feel, steps, splits, tt bila relevan) tanpa mengubah date/type/km/dur/hr. Hitung sebagai "dilengkapi".
+  - lari yang belum punya field detail dan Coros berhasil → **lengkapi** field detail (hrmax, cad, elev, load, te, feel, wname, steps, splits, tt bila relevan) tanpa mengubah date/type/km/dur/hr. Hitung sebagai "dilengkapi".
 - Belum ada → tambahkan.
 - Urutkan `activities` menurut date. Set `updated` = hari ini (Asia/Jakarta). Pertahankan `note`. Jangan sentuh `data/body.json`.
 
