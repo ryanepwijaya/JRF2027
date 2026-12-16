@@ -4,9 +4,11 @@ Lapisan di atas program asli: perubahan disimpan di data/adjust.json, program di
 plan.py memanggil apply() supaya src/plan.json (web, app Me) sudah memuat penyesuaian.
 
 Aturan (urutan nilai: long run > lower body > quality > upper > shoulder & core > easy):
-  lr     long run terlewat      → besoknya (Minggu) jadi long run; leg day sesudahnya diberi catatan "beban turunkan sedikit"
-  lower  lower body terlewat    → besoknya (easy run Selasa) diganti lower body; quality sesudahnya diberi catatan
-  upper  upper body terlewat    → besoknya (shoulder & core) diganti upper body + core 10 menit
+  lr     long run terlewat      → besoknya (Minggu) jadi long run. Jadwal baru (Minggu leg day): leg day ikut geser ke Senin
+         menggantikan core (r="lower_mon"). Jadwal lama: leg day Senin diberi catatan "beban turunkan sedikit"
+  lower  lower body Senin terlewat (jadwal lama) → easy run Selasa diganti lower body; quality sesudahnya diberi catatan
+  upper  upper body Kamis terlewat (jadwal lama) → shoulder & core Jumat diganti upper body + core 10 menit
+  Jadwal baru (21 Des – 14 Mar: Sen core · Kam shoulder · Jum upper · Min lower): gym terlewat tidak dikejar.
   tt     time trial terlewat    → menggantikan sesi kualitas minggu berikutnya (hari yang sama)
   lainnya (easy, quality biasa, shoulder & core, sesi pengganti) → tidak diganti.
 Sesi pengganti yang terlewat tidak dikejar lagi (tidak berantai).
@@ -40,9 +42,11 @@ def _days(weeks):
 # ---------------- menu diganti: realisasi beda total dari rencana ----------------
 # Urutan cek penting: "Lying Leg Raise" = core, bukan kaki; "Leg Curl" = kaki, bukan lengan.
 GYM_KEYS = [
-    ("Shoulder & Core", ("lateral raise", "front raise", "shoulder", "overhead press", "military press", "arnold", "face pull", "rear delt",
-                         "reverse fly", "shrug", "plank", "crunch", "sit up", "leg raise", "knee raise", "russian twist", "superman", "dead bug",
-                         "hollow", "bird dog", "side bend", "woodchop", "ab wheel", "mountain climber", "v up", "flutter")),
+    ("Shoulder", ("lateral raise", "front raise", "shoulder", "overhead press", "military press", "arnold", "face pull", "rear delt",
+                  "reverse fly", "shrug", "upright row")),
+    ("Core", ("plank", "crunch", "sit up", "leg raise", "knee raise", "russian twist", "superman", "dead bug", "hollow", "bird dog",
+              "side bend", "woodchop", "ab wheel", "mountain climber", "v up", "flutter", "pallof", "back extension", "hyperextension",
+              "toes to bar")),
     ("Lower Body", ("squat", "leg ", "lunge", "deadlift", "hip thrust", "glute", "calf", "tibialis", "step up", "hamstring", "adductor",
                     "abductor", "hip abduction", "hip adduction", "good morning", "box jump")),
     ("Upper Body", ("bench", "chest", "pull up", "chin up", "pulldown", "pull down", "lat ", "row", "dip", "curl", "tricep", "push up",
@@ -68,7 +72,18 @@ def gym_focus(act):
     tot = sum(cnt.values())
     if not tot: return None
     f, n = max(cnt.items(), key=lambda x: x[1])
-    return f if n / tot >= 0.5 else None
+    if n / tot >= 0.5: return f
+    sc = cnt.get("Shoulder", 0) + cnt.get("Core", 0)
+    return "Shoulder & Core" if sc / tot >= 0.5 else None
+
+
+# bagian yang dianggap sama dengan rencana (bukan "berubah total")
+COMPAT = {"Shoulder & Core": {"Shoulder", "Core", "Shoulder & Core"}, "Shoulder": {"Shoulder", "Shoulder & Core"},
+          "Core": {"Core", "Shoulder & Core"}}
+
+
+def focus_ok(plan_focus, act_focus):
+    return act_focus is None or act_focus == plan_focus or act_focus in COMPAT.get(plan_focus, ())
 
 
 def _norm(t): return "".join((t or "").lower().replace("—", "-").split())  # tanpa spasi: nama Coros kadang terpotong/berspasi aneh
@@ -134,8 +149,7 @@ def substitute(weeks, acts):
                 new = gym_session_from(gyms[0], None)
         else:
             if gyms:
-                f = gym_focus(gyms[0])
-                if f and f != s.get("focus"): new = gym_session_from(gyms[0], s.get("mode"))
+                if not focus_ok(s.get("focus"), gym_focus(gyms[0])): new = gym_session_from(gyms[0], s.get("mode"))
             elif runs:
                 a = runs[0]; wn = wname_of(a); other = titles.get(_norm(wn)) if wn else None
                 new = copy.deepcopy(other) if other else free_session(a["km"], wn)
@@ -146,7 +160,7 @@ def substitute(weeks, acts):
         touched.add(id(w))
     for w in weeks:
         if id(w) in touched:
-            w["total"] = round(sum(d["session"]["km"] for d in w["days"] if d["type"] == "run" and not d.get("moved")), 1)
+            w["total"] = round(sum(d["session"]["km"] for d in w["days"] if d["type"] == "run" and not (d.get("moved") and not d.get("adj"))), 1)
     return weeks
 
 
@@ -161,15 +175,16 @@ def apply(weeks, adj=None, acts=None):
         if it.get("mode") == "note":
             d.setdefault("adjn", []).append(dict(r=it["r"], frm=it["from"]))
             continue
+        orig = src.get("base") or dict(type=src["type"], session=src.get("session"))  # sumber yang sudah diganti → pakai sesi aslinya
         d["base"] = dict(type=d["type"], session=d.get("session"))
-        d["type"] = src["type"]; d["session"] = copy.deepcopy(src["session"])
+        d["type"] = orig["type"]; d["session"] = copy.deepcopy(orig["session"])
         if it["r"] == "upper": d["session"]["items"] = d["session"]["items"] + [dict(CORE_ITEM)]
         d["adj"] = dict(r=it["r"], frm=it["from"])
-        src["moved"] = dict(r=it["r"], to=it["date"])
+        src["moved"] = dict(r=it["r"], to=it["date"], title=(orig["session"] or {}).get("title", ""))
         touched.add(id(w)); touched.add(id(idx[it["from"]][0]))
     for w in weeks:  # km rencana: sesi yang dipindah dihitung sekali (di hari pengganti)
         if id(w) in touched:
-            w["total"] = round(sum(d["session"]["km"] for d in w["days"] if d["type"] == "run" and not d.get("moved")), 1)
+            w["total"] = round(sum(d["session"]["km"] for d in w["days"] if d["type"] == "run" and not (d.get("moved") and not d.get("adj"))), 1)
     if acts is None and os.path.exists(ACT): acts = json.load(open(ACT, encoding="utf-8"))["activities"]
     return substitute(weeks, acts or [])
 
@@ -179,48 +194,53 @@ def _rule(d):
     s = d.get("session") or {}
     if d["type"] == "run" and s.get("kind") == "long": return "lr"
     if d["type"] == "run" and "Time Trial" in s.get("title", ""): return "tt"
-    if d["type"] == "gym" and s.get("focus", "").startswith("Lower"): return "lower"
-    if d["type"] == "gym" and s.get("focus", "").startswith("Upper"): return "upper"
+    # pengganti gym hanya di jadwal lama (Senin lower → Selasa, Kamis upper → Jumat); di jadwal baru (Minggu lower) tidak dikejar
+    if d["type"] == "gym" and s.get("focus", "").startswith("Lower") and d.get("dow") == 0: return "lower"
+    if d["type"] == "gym" and s.get("focus", "").startswith("Upper") and d.get("dow") == 3: return "upper"
     return None
+
+
+def _is_lower(d): return d["type"] == "gym" and (d.get("session") or {}).get("focus", "").startswith("Lower")
 
 
 def _free(d): return d["type"] in ("off", "none", "holiday")
 
 
 def _target(rule, D, idx):
-    """Tanggal pengganti (atau None) + catatan untuk hari sesudahnya."""
+    """(tanggal pengganti atau None, item tambahan). Item tambahan: catatan ("mode": "note") atau sesi yang ikut tergeser."""
     nxt = lambda n: idx.get((dt.date.fromisoformat(D) + dt.timedelta(days=n)).isoformat())
     if rule == "lr":
         t = nxt(1)
         if t and (_free(t[1]) or (t[1]["type"] == "run" and t[1]["session"]["kind"] in ("easy", "recovery"))):
-            n2 = nxt(2); note = n2[1]["date"] if n2 and n2[1]["type"] == "gym" and _rule(n2[1]) == "lower" else None
-            return t[1]["date"], note
+            n2 = nxt(2)
+            ex = [dict(date=n2[1]["date"], r="legs_light", mode="note")] if n2 and n2[1]["type"] == "gym" and _rule(n2[1]) == "lower" else []
+            return t[1]["date"], ex
+        if t and _is_lower(t[1]):  # jadwal baru: Minggu leg day → Minggu jadi long run, leg day geser ke Senin (ganti core)
+            n2 = nxt(2)
+            ex = [dict(date=n2[1]["date"], r="lower_mon", src=t[1]["date"])] if n2 and (_free(n2[1]) or (n2[1]["type"] == "gym" and not _is_lower(n2[1]))) else []
+            return t[1]["date"], ex
     if rule == "lower":
         t = nxt(1)
         if t and (_free(t[1]) or (t[1]["type"] == "run" and t[1]["session"]["kind"] in ("easy", "recovery"))):
-            n2 = nxt(2); note = n2[1]["date"] if n2 and n2[1]["type"] == "run" and n2[1]["session"]["kind"] == "quality" else None
-            return t[1]["date"], note
+            n2 = nxt(2)
+            ex = [dict(date=n2[1]["date"], r="legs_wed", mode="note")] if n2 and n2[1]["type"] == "run" and n2[1]["session"]["kind"] == "quality" else []
+            return t[1]["date"], ex
     if rule == "upper":
         t = nxt(1)
         if t and (_free(t[1]) or (t[1]["type"] == "gym" and _rule(t[1]) is None)):
-            return t[1]["date"], None
+            return t[1]["date"], []
     if rule == "tt":
         t = nxt(7)
         if t and t[1]["type"] == "run" and t[1]["session"]["kind"] == "quality" and _rule(t[1]) != "tt":
-            return t[1]["date"], None
-    return None, None
-
-
-NOTE_RULE = dict(lr="legs_light", lower="legs_wed")
+            return t[1]["date"], []
+    return None, []
 
 
 def _done(acts, date, typ, focus=None):
     """Sesi dianggap dijalankan kalau ada aktivitas jenis sama; gym lower/upper juga harus bagian yang sama (kalau bisa dikenali)."""
     for a in acts:
         if a["date"] != date or a["type"] != typ: continue
-        if typ == "gym" and focus in ("Lower Body", "Upper Body"):
-            f = gym_focus(a)
-            if f and f != focus: continue
+        if typ == "gym" and focus in ("Lower Body", "Upper Body") and not focus_ok(focus, gym_focus(a)): continue
         return True
     return False
 
@@ -256,13 +276,14 @@ def run(today, revert_only=False):
         src = idx[D][1]
         if not _done(acts, D, src["type"], _foc(src)): continue
         grp = [it for it in items if it["from"] == D]
+        grp += [it for it in items if it not in grp and it["from"] in {g["date"] for g in grp if g.get("mode") != "note"}]  # ikut tergeser
         main = [it for it in grp if it.get("mode") != "note"]
         if any(it["date"] < T or _done(acts, it["date"], src["type"], _foc(src)) for it in main): continue
         for it in grp:
             items.remove(it); reverted.append(it)
             if it.get("mode") != "note":
                 base = idx[it["date"]][1]
-                if base["type"] == "run" or src["type"] == "run": coros_day(it["date"], base)
+                if base["type"] == "run" or idx[it["from"]][1]["type"] == "run": coros_day(it["date"], base)
 
     # 2) cari sesi terlewat 2 hari terakhir
     if not revert_only:
@@ -275,10 +296,14 @@ def run(today, revert_only=False):
             if d["type"] not in ("run", "gym") or _done(acts, D, d["type"], _foc(d)): continue
             r = _rule(d)
             if not r: continue
-            tgt, note = _target(r, D, idx)
+            tgt, extra = _target(r, D, idx)
             if not tgt or tgt < T or tgt in taken: continue
             it = dict(date=tgt, r=r, **{"from": D}); items.append(it); added.append(it); taken.add(tgt)
-            if note: n = dict(date=note, r=NOTE_RULE[r], mode="note", **{"from": D}); items.append(n); added.append(n)
+            for e in extra:
+                if e["date"] in taken and e.get("mode") != "note": continue
+                n = dict(date=e["date"], r=e["r"], **{"from": e.pop("src", D)}, **({"mode": "note"} if e.get("mode") == "note" else {}))
+                items.append(n); added.append(n)
+                if n.get("mode") != "note": taken.add(n["date"])
             base = idx[tgt][1]
             if d["type"] == "run": coros.append(dict(date=tgt, course=course_for(d["session"])))
             elif base["type"] == "run": coros_day(tgt, dict(type="gym"))

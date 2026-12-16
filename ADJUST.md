@@ -4,7 +4,7 @@ Scheduled task "Training Block · Sesuaikan sesi terlewat" membaca file ini dan 
 
 Tidak ada orang yang menunggu: JANGAN bertanya, kerjakan sampai selesai dengan keputusan paling wajar, catat keputusan itu di ringkasan akhir.
 
-Aturan (sudah ada di kode `src/adjust.py`, jangan diputuskan ulang secara manual): sesi terlewat bukan utang. Yang dikejar hanya long run (→ hari berikutnya), lower body (→ ganti easy run besoknya), upper body (→ ganti shoulder & core besoknya + core 10 menit), dan time trial (→ ganti sesi kualitas minggu berikutnya). Sisanya tidak diganti. Penyesuaian disimpan di `data/adjust.json` sebagai lapisan; program asli di `src/plan.py` tidak diubah.
+Aturan (sudah ada di kode `src/adjust.py`, jangan diputuskan ulang secara manual): sesi terlewat bukan utang. Yang dikejar hanya long run (→ hari berikutnya; kalau hari itu leg day, leg day ikut geser ke Senin), time trial (→ ganti sesi kualitas minggu berikutnya), dan — hanya di jadwal gym lama (Senin lower/Kamis upper) — lower body (→ ganti easy run besoknya) dan upper body (→ ganti shoulder & core besoknya). Sisanya tidak diganti. Realisasi yang beda total dari menu membuat menu ikut realisasi (`substitute`). Penyesuaian disimpan di `data/adjust.json` sebagai lapisan; program asli di `src/plan.py` tidak diubah.
 
 ## 1. Sinkron realisasi dulu
 Jalankan semua langkah **SYNC.md bagian 1–4** (tarik aktivitas, skema, gabungkan) supaya data kemarin sudah masuk. Jangan commit dulu; commit digabung di langkah 4. (Langkah 5 SYNC.md diganti langkah 4 di sini; langkah 4b SYNC.md tidak perlu karena penyesuaian dijalankan di bawah.)

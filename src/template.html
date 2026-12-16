@@ -2057,8 +2057,8 @@ body[data-view="archive"] #v-archive{display:block}
         <div class="rule"><h4>❤️ HR menang atas pace</h4><p>Di easy, recovery & long run, patokannya HR. Jakarta panas; kalau HR naik, pelankan.</p></div>
         <div class="rule"><h4>🏃 WU & CD itu lari</h4><p>Warm up & cool down sudah termasuk total km. Dynamic stretching di luar program.</p></div>
         <div class="rule"><h4>📅 Libur = kosong</h4><p>Libur & cuti bersama di hari lari dikosongkan, isi sendiri kalau mau. Sabtu–Minggu tetap latihan.</p></div>
-        <div class="rule"><h4>🏋️ Gym 3×/minggu</h4><p>Senin lower, Kamis upper, Jumat shoulder & core. Senin & Kamis hari puasa, jadi gym malam setelah Isya. 10 menu (A–J) bergiliran tiap minggu supaya tidak bosan; jumlah set menyesuaikan fase. Karena Senin leg day, Selasa selalu easy dan leg day jangan sampai gagal (Rabu ada sesi kualitas).</p></div>
-        <div class="rule"><h4>↻ Sesi terlewat bukan utang</h4><p>Tidak dibayar dengan menumpuk dua sesi. Yang dikejar hanya: long run (pindah ke Minggu), lower body (ganti easy Selasa), upper body (ganti shoulder & core Jumat, + core 10 menit), dan time trial (ganti sesi kualitas minggu berikutnya). Sisanya dihapus. Jadwal disesuaikan otomatis tiap pagi dari data Coros & Strava.</p></div>
+        <div class="rule"><h4>🏋️ Gym</h4><p>21 Des – 14 Mar (4×/minggu): Senin core, Kamis shoulder, Jumat upper, Minggu lower. Senin & Kamis hari puasa dan gym pagi setelah Subuh, jadi sesi berat (upper, lower) ditaruh di hari tidak puasa; leg day Minggu memberi kaki 72 jam sebelum sesi kualitas Rabu. Di luar rentang itu (Minggu ada lari): Senin lower, Kamis upper, Jumat shoulder & core. 10 menu (A–J) bergiliran tiap minggu supaya tidak bosan; jumlah set menyesuaikan fase.</p></div>
+        <div class="rule"><h4>↻ Sesi terlewat bukan utang</h4><p>Tidak dibayar dengan menumpuk dua sesi. Yang dikejar hanya long run (pindah ke Minggu; kalau Minggu leg day, leg day ikut geser ke Senin menggantikan core) dan time trial (ganti sesi kualitas minggu berikutnya). Sesi gym lain yang terlewat dihapus. Kalau realisasi beda total dari menu, menu ikut realisasi dan rencana awal tetap dicatat. Jadwal disesuaikan otomatis tiap pagi dari data Coros & Strava.</p></div>
         <div class="rule"><h4>🌙 Ramadhan ± 8 Feb – 9 Mar</h4><p>Deload. Lari setelah tarawih atau ngabuburun pendek. Tanpa sesi berat saat puasa.</p></div>
         <div class="rule"><h4>🕌 Latih jeda sholat</h4><p>Long run panjang di tahap Peak dimulai sebelum Subuh, biasakan ritme berhenti–lanjut seperti race.</p></div>
         <div class="rule"><h4>⚡ Asupan saat long run</h4><p>≥ 18 km: gel/karbo tiap ± 45 menit. Mulai W7: simulasi WS tiap 2,5–3 km seperti JRF.</p></div>
@@ -2346,11 +2346,12 @@ function adjHTML(d){
     lr: L(`Pengganti long run ${f} yang terlewat.`, `Makes up the missed long run from ${f}.`),
     lower: L(`Pengganti lower body ${f} yang terlewat. Easy run hari ini dihapus.`, `Makes up the missed lower-body session from ${f}. Today's easy run is dropped.`),
     upper: L(`Pengganti upper body ${f} yang terlewat, ditambah core 10 menit. Shoulder & core hari ini dihapus.`, `Makes up the missed upper-body session from ${f}, plus 10 min of core. Today's shoulder & core is dropped.`),
-    tt: L(`Benchmark ${f} yang terlewat dipindah ke sini, menggantikan sesi kualitas minggu ini.`, `The missed benchmark from ${f} moves here, replacing this week's quality session.`)}[d.adj.r]); }
+    tt: L(`Benchmark ${f} yang terlewat dipindah ke sini, menggantikan sesi kualitas minggu ini.`, `The missed benchmark from ${f} moves here, replacing this week's quality session.`),
+    lower_mon: L(`Lower body ${f} pindah ke sini karena Minggu dipakai long run pengganti. Core hari ini dihapus.`, `Lower body from ${f} moves here because Sunday became the make-up long run. Today's core session is dropped.`)}[d.adj.r]); }
   (d.adjn || []).forEach(n => out.push({
     legs_light: L("Kemarin long run pengganti. Turunkan beban leg day sedikit.", "Yesterday was a make-up long run. Go a bit lighter on leg day."),
     legs_wed: L("Kemarin lower body pengganti. Kalau kaki masih pegal, jalankan sebagai easy run.", "Yesterday was a make-up lower-body session. If your legs are still sore, run it as an easy run.")}[n.r]));
-  if (d.moved) out.push(L(`Dipindah ke ${dn(d.moved.to)}.`, `Moved to ${dn(d.moved.to)}.`));
+  if (d.moved) out.push(d.adj && d.moved.title ? L(`${d.moved.title} dipindah ke ${dn(d.moved.to)}.`, `${d.moved.title} moved to ${dn(d.moved.to)}.`) : L(`Dipindah ke ${dn(d.moved.to)}.`, `Moved to ${dn(d.moved.to)}.`));
   if (d.sub) { const t = `${d.sub.title}${d.sub.km ? ` (${fmt(d.sub.km)} km)` : ""}`; out.push(L(`Diganti sesuai realisasi. Rencana awal: ${t}.`, `Replaced to match what you did. Original plan: ${t}.`)); }
   return out.filter(Boolean).map(t => `<div class="dnotes">↻ ${esc(t)}</div>`).join("");
 }
@@ -4100,7 +4101,7 @@ function gymVolCard(){
   const ws = progWeeks(), codeOn = {};
   weeks.forEach(w => w.days.forEach(d => { if (d.type === "gym" && d.session) codeOn[d.date] = gymCode(d.session); }));
   const ORD = ["L", "U", "SC", "X"], vals = ws.map(w => { if (!hasData(w.start)) return null; const v = [0, 0, 0, 0];
-    ACT.filter(a => a.type === "gym" && a.date >= w.start && a.date <= w.end && hasData(a.date)).forEach(a => { const ix = ORD.indexOf(codeOn[a.date] || "X"), i = ix < 0 ? 3 : ix; (a.ex || []).forEach(e => (e.sets || []).map(gymSet).forEach(x => { if (x.w && x.r) v[i] += kgOf(x) * x.r; })); });
+    ACT.filter(a => a.type === "gym" && a.date >= w.start && a.date <= w.end && hasData(a.date)).forEach(a => { const cd = codeOn[a.date] || "X", ix = ORD.indexOf(cd === "S" || cd === "C" ? "SC" : cd), i = ix < 0 ? 3 : ix; (a.ex || []).forEach(e => (e.sets || []).map(gymSet).forEach(x => { if (x.w && x.r) v[i] += kgOf(x) * x.r; })); });
     return v; });
   const cw = ws.find(w => w === cur) ? vals[ws.indexOf(cur)] : null, now = cw ? Math.round(cw.reduce((t, x) => t + x, 0)) : 0;
   const setsWk = cur ? ACT.filter(a => a.type === "gym" && a.date >= cur.start && a.date <= cur.end && hasData(a.date)).reduce((t, a) => t + (a.ex || []).reduce((u, e) => u + (/^(warm ?up|stretch|cool ?down)/i.test(e.n) ? 0 : (e.sets || []).length), 0), 0) : 0;
@@ -4108,7 +4109,7 @@ function gymVolCard(){
   return `<div class="pg-card pr-hero"><div class="pr-h"><div><div class="k">${L("Volume minggu ini", "Volume this week")}</div><div class="pr-big">${now ? fmt(now) : prNA()}${now ? "<small>kg</small>" : ""}</div></div>
       <div class="pr-side"><div class="k">${L("set minggu ini", "sets this week")}</div><b>${setsWk || prNA()}</b></div></div>
     ${prBars(vals, {part: true, styles: ST, labels: ws.map(w => WL(w).split(" ")[0]), aria: L("Volume gym per minggu", "Gym volume per week")})}
-    <div class="pr-key"><span><i style="background:var(--gym)"></i>Lower</span><span><i style="background:var(--gym);opacity:.62"></i>Upper</span><span><i style="background:var(--gym);opacity:.34"></i>SC</span></div></div>`;
+    <div class="pr-key"><span><i style="background:var(--gym)"></i>Lower</span><span><i style="background:var(--gym);opacity:.62"></i>Upper</span><span><i style="background:var(--gym);opacity:.34"></i>Shoulder · Core</span></div></div>`;
 }
 // ----- Tubuh: laju & perkiraan tanggal target -----
 function bodyProj(E, tgt){
@@ -4588,7 +4589,7 @@ function openSession(label, dow){ if (isMobile()) openSheet(label, dow); else { 
 function gymCode(s){
   if (s.mode === "skip") return "M";
   const f = (s.focus || "").toLowerCase();
-  return f.includes("lower") ? "L" : f.includes("upper") ? "U" : f.includes("shoulder") ? "SC" : "G";
+  return f.includes("lower") ? "L" : f.includes("upper") ? "U" : f.includes("shoulder") && f.includes("core") ? "SC" : f.includes("shoulder") ? "S" : f.includes("core") ? "C" : "G";
 }
 
 // ===== Cuaca latihan (Open-Meteo, tanpa API key) =====
@@ -4667,7 +4668,8 @@ function weekStripHTML(wk, sel){
       const ds = dayState(d), cls = ["wd", k ? "k-" + k : "", d.session ? "tap" : "", d.date === sel ? "today" : "", ds && ds !== "today" ? "st-" + ds : d.date < isoToday ? "past" : ""].join(" ");
       return `<button class="${cls}" ${d.session ? `data-w="${wk.label}" data-dow="${d.dow}"` : "tabindex=-1"}><span class="wn">${DAYS[d.dow].slice(0,3)}</span><span class="wb"></span><span class="wv${d.type === "run" ? "" : d.type === "gym" ? " gym" : " dim"}">${val}</span>${ds === "done" || ds === "part" ? '<span class="wck" aria-label="selesai">✓</span>' : ""}</button>`;
     }).join("")}</div>
-    ${wk.days.some(d => d.type === "gym") ? `<div class="wleg">${L("Gym", "Gym")}: <b>L</b> Lower · <b>U</b> Upper · <b>SC</b> Shoulder & Core${wk.days.some(d => d.type === "gym" && d.session.mode === "skip") ? " · <b>M</b> Mobility" : ""}</div>` : ""}`;
+    ${wk.days.some(d => d.type === "gym") ? `<div class="wleg">${L("Gym", "Gym")}: ${(() => { const has = new Set(wk.days.filter(d => d.type === "gym").map(d => gymCode(d.session)));
+      return [["L", "Lower"], ["U", "Upper"], ["S", "Shoulder"], ["C", "Core"], ["SC", "Shoulder & Core"], ["M", "Mobility"]].filter(x => has.has(x[0])).map(x => `<b>${x[0]}</b> ${x[1]}`).join(" · "); })()}</div>` : ""}`;
 }
 function bindStrip(root){ root.querySelectorAll(".wd.tap").forEach(b => b.addEventListener("click", () => openSession(b.dataset.w, +b.dataset.dow))); }
 const stripWeek = () => cur || weeks.find(w => w.days.filter(d => d.type === "run").length >= 3) || weeks[0];

@@ -515,7 +515,9 @@ DAYNAMES = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"]
 KEYS = {1:"tue",2:"wed",5:"sat",6:"sun"}
 
 
-# ---------------- GYM (Senin lower, Kamis upper, Jumat shoulder & core; Senin & Kamis = hari puasa, gym malam setelah Isya) ----------------
+# ---------------- GYM ----------------
+# Sampai 20 Des 2026 & mulai 22 Mar 2027: Senin lower, Kamis upper, Jumat shoulder & core.
+# 21 Des 2026 – 21 Mar 2027 (Minggu tanpa lari): Senin core, Kamis shoulder, Jumat upper, Minggu lower — Senin & Kamis puasa, gym pagi setelah Subuh.
 # Gerakan diambil dari log Hevy/Strava Ryan (alat yang tersedia di gym-nya).
 # 10 menu (A–J) per hari, bergiliran tiap minggu. Tiap menu disusun dari slot yang sama supaya seimbang:
 #  Lower: squat/press · hinge · unilateral/isolasi · glute · betis · tibialis (+ aksesori pinggul)
@@ -524,7 +526,7 @@ KEYS = {1:"tue",2:"wed",5:"sat",6:"sun"}
 TIB = ("Weighted Tibialis",3)
 L_ = lambda *x: list(x)
 GYM_MENU = {
-  0: dict(focus="Lower Body", menus={
+  "lower": dict(focus="Lower Body", menus={
       "A": L_(("Squat (Machine)",4),("Romanian Deadlift (Barbell)",4),("Bulgarian Split Squat (Dumbbell)",3),("Hip Thrust (Smith Machine)",3),("Standing Calf Raise (Machine)",4),TIB),
       "B": L_(("Leg Press (Machine)",4),("Romanian Deadlift (Dumbbell)",4),("Lying Leg Curl (Machine)",3),("Hip Thrust (Dumbbell)",3),("Calf Press (Machine)",4),TIB,("Hip Abduction (Machine)",2)),
       "C": L_(("Squat (Smith Machine)",4),("Deadlift (Smith Machine)",4),("Lying Leg Curl (Machine)",3),("Hip Abduction (Machine)",3),("Standing Calf Raise (Smith)",4),TIB,("Hip Adduction (Machine)",2)),
@@ -535,7 +537,7 @@ GYM_MENU = {
       "H": L_(("Squat (Machine)",4),("Deadlift (Smith Machine)",4),("Bulgarian Split Squat (Dumbbell)",3),("Hip Thrust (Dumbbell)",3),("Standing Calf Raise (Smith)",4),TIB),
       "I": L_(("Leg Press (Machine)",4),("Deadlift (Dumbbell)",4),("Leg Extension (Machine)",3),("Hip Thrust (Smith Machine)",3),("Standing Calf Raise (Machine)",4),TIB,("Hip Abduction (Machine)",2)),
       "J": L_(("Bulgarian Split Squat (Dumbbell)",4),("Romanian Deadlift (Barbell)",4),("Lying Leg Curl (Machine)",3),("Hip Abduction (Machine)",3),("Calf Press (Machine)",4),TIB,("Hip Adduction (Machine)",2))}),
-  3: dict(focus="Upper Body", menus={
+  "upper": dict(focus="Upper Body", menus={
       "A": L_(("Incline Chest Press (Machine)",4),("Lat Pulldown (Cable)",4),("Seated Cable Row - V Grip (Cable)",4),("Chest Fly (Machine)",3),("Bicep Curl (Dumbbell)",3),("Triceps Rope Pushdown",3)),
       "B": L_(("Incline Bench Press (Dumbbell)",4),("Pull Up (Assisted)",4),("Bent Over Row (Barbell)",4),("Chest Dip (Assisted)",3),("Bicep Curl (Cable)",3),("Triceps Extension (Dumbbell)",3)),
       "C": L_(("Chest Press (Machine)",4),("Single Arm Lat Pulldown",4),("Dumbbell Row",4),("Cable Fly Crossovers",3),("Bicep Curl (Barbell)",3),("Skullcrusher (Dumbbell)",3)),
@@ -546,7 +548,7 @@ GYM_MENU = {
       "H": L_(("Bench Press (Dumbbell)",4),("Pull Up (Assisted)",4),("Seated Cable Row - V Grip (Cable)",4),("Chest Fly (Machine)",3),("Bicep Curl (Cable)",3),("Skullcrusher (Dumbbell)",3)),
       "I": L_(("Incline Chest Press (Machine)",4),("Single Arm Lat Pulldown",4),("Bent Over Row (Dumbbell)",4),("Chest Dip (Assisted)",3),("Bicep Curl (Dumbbell)",3),("Triceps Extension (Dumbbell)",3)),
       "J": L_(("Incline Bench Press (Dumbbell)",4),("Lat Pulldown (Cable)",4),("Bent Over Row (Barbell)",4),("Pullover (Dumbbell)",3),("Bicep Curl (Cable)",3),("Triceps Rope Pushdown",3))}),
-  4: dict(focus="Shoulder & Core", menus={
+  "sc": dict(focus="Shoulder & Core", menus={
       "A": L_(("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Plank",3),("Dead Bug",3),("Side Plank",3),("Standing Calf Raise (Machine) — ringan",3)),
       "B": L_(("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Lying Leg Raise",3),("Russian Twist (Bodyweight)",3),("Superman",3),("Weighted Tibialis — ringan",2)),
       "C": L_(("Shoulder Press (Dumbbell)",3),("Lateral Raise (Dumbbell)",3),("Plank",3),("Flutter Kicks",3),("Superman",3),("Weighted Tibialis — ringan",2)),
@@ -558,68 +560,109 @@ GYM_MENU = {
       "I": L_(("Seated Shoulder Press (Machine)",3),("Lateral Raise (Dumbbell)",3),("Side Plank",3),("Sit Up",3),("Plank",3),("Weighted Tibialis — ringan",2)),
       "J": L_(("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Flutter Kicks",3),("Russian Twist (Bodyweight)",3),("Dead Bug",3),("Standing Calf Raise (Machine) — ringan",3))}),
 }
+# Mulai 21 Des 2026 (minggu pra-blok tanpa lari Minggu): Senin core · Kamis shoulder · Jumat upper · Minggu lower.
+# Senin & Kamis hari puasa dan gym pagi setelah Subuh → sesi berat (lower, upper) di hari tidak puasa.
+GYM_MENU["core"] = dict(focus="Core", menus={
+  "A": L_(("Plank",3),("Dead Bug",3),("Cable Crunch",3),("Hanging Knee Raise",3),("Russian Twist (Bodyweight)",3),("Side Plank",3),("Back Extension (Hyperextension)",3)),
+  "B": L_(("Ab Wheel",3),("Bird Dog",3),("Crunch (Machine)",3),("Lying Leg Raise",3),("Pallof Press (Cable)",3),("Side Plank",3),("Superman",3)),
+  "C": L_(("Plank",3),("Hollow Hold",3),("Cable Woodchop",3),("Hanging Knee Raise",3),("Bicycle Crunch",3),("Dead Bug",3),("Back Extension (Hyperextension)",3)),
+  "D": L_(("Ab Wheel",3),("Side Plank",3),("Cable Crunch",3),("Flutter Kicks",3),("Russian Twist (Bodyweight)",3),("Bird Dog",3),("Superman",3)),
+  "E": L_(("Plank",3),("Pallof Press (Cable)",3),("Crunch (Machine)",3),("Lying Leg Raise",3),("Mountain Climber",3),("Dead Bug",3),("Back Extension (Hyperextension)",3)),
+  "F": L_(("Hollow Hold",3),("Side Plank",3),("Cable Woodchop",3),("Hanging Knee Raise",3),("Sit Up",3),("Bird Dog",3),("Superman",3)),
+  "G": L_(("Ab Wheel",3),("Dead Bug",3),("Cable Crunch",3),("V Up",3),("Russian Twist (Bodyweight)",3),("Side Plank",3),("Back Extension (Hyperextension)",3)),
+  "H": L_(("Plank",3),("Pallof Press (Cable)",3),("Bicycle Crunch",3),("Lying Leg Raise",3),("Flutter Kicks",3),("Bird Dog",3),("Superman",3)),
+  "I": L_(("Hollow Hold",3),("Side Plank",3),("Crunch (Machine)",3),("Hanging Knee Raise",3),("Cable Woodchop",3),("Dead Bug",3),("Back Extension (Hyperextension)",3)),
+  "J": L_(("Ab Wheel",3),("Bird Dog",3),("Cable Crunch",3),("Mountain Climber",3),("Russian Twist (Bodyweight)",3),("Side Plank",3),("Superman",3))})
+GYM_MENU["shoulder"] = dict(focus="Shoulder", menus={
+  "A": L_(("Shoulder Press (Dumbbell)",4),("Lateral Raise (Dumbbell)",4),("Face Pull",3),("Front Raise (Dumbbell)",3),("Rear Delt Reverse Fly (Machine)",3),("Shrug (Dumbbell)",3)),
+  "B": L_(("Seated Shoulder Press (Machine)",4),("Lateral Raise (Cable)",4),("Reverse Fly (Dumbbell)",3),("Arnold Press (Dumbbell)",3),("Face Pull",3),("Shrug (Dumbbell)",3)),
+  "C": L_(("Overhead Press (Barbell)",4),("Lateral Raise (Dumbbell)",4),("Rear Delt Reverse Fly (Machine)",3),("Front Raise (Cable)",3),("Upright Row (Cable)",3),("Shrug (Dumbbell)",3)),
+  "D": L_(("Arnold Press (Dumbbell)",4),("Lateral Raise (Machine)",4),("Face Pull",3),("Front Raise (Dumbbell)",3),("Reverse Fly (Dumbbell)",3),("Shrug (Barbell)",3)),
+  "E": L_(("Shoulder Press (Dumbbell)",4),("Lateral Raise (Cable)",4),("Rear Delt Reverse Fly (Machine)",3),("Front Raise (Dumbbell)",3),("Face Pull",3),("Shrug (Dumbbell)",3)),
+  "F": L_(("Seated Shoulder Press (Machine)",4),("Lateral Raise (Dumbbell)",4),("Reverse Fly (Dumbbell)",3),("Upright Row (Cable)",3),("Face Pull",3),("Shrug (Barbell)",3)),
+  "G": L_(("Overhead Press (Barbell)",4),("Lateral Raise (Machine)",4),("Face Pull",3),("Arnold Press (Dumbbell)",3),("Rear Delt Reverse Fly (Machine)",3),("Shrug (Dumbbell)",3)),
+  "H": L_(("Arnold Press (Dumbbell)",4),("Lateral Raise (Dumbbell)",4),("Rear Delt Reverse Fly (Machine)",3),("Front Raise (Cable)",3),("Face Pull",3),("Shrug (Dumbbell)",3)),
+  "I": L_(("Shoulder Press (Dumbbell)",4),("Lateral Raise (Cable)",4),("Reverse Fly (Dumbbell)",3),("Front Raise (Dumbbell)",3),("Upright Row (Cable)",3),("Shrug (Barbell)",3)),
+  "J": L_(("Seated Shoulder Press (Machine)",4),("Lateral Raise (Machine)",4),("Face Pull",3),("Arnold Press (Dumbbell)",3),("Rear Delt Reverse Fly (Machine)",3),("Shrug (Dumbbell)",3))})
+OLD_SPLIT = {0: "lower", 3: "upper", 4: "sc"}
+NEW_SPLIT = {0: "core", 3: "shoulder", 4: "upper", 6: "lower"}
+
 VARIANTS = "ABCDEFGHIJ"
 GYM_NOTES = {
-  "f1":      {0:"Fase bangun kekuatan: 8–12 rep, beban naik bertahap, sisakan 1–2 rep.",
-              3:"8–12 rep, beban naik bertahap. Fokus dada & punggung (bahu dilatih Jumat).",
-              4:"Bahu 12–15 rep. Core terkontrol. Aksesori kaki ringan saja, besok long run."},
-  "ramadan": {0:"Ramadhan: beban turun ± 20%, jangan sampai gagal. Gym setelah berbuka/tarawih.",
-              3:"Ramadhan: beban turun ± 20%, jangan sampai gagal.",
-              4:"Ramadhan: ringan & terkontrol."},
-  "f2":      {0:"Maintenance kekuatan: 5–8 rep berat, sisakan 2–3 rep. Jangan sampai gagal.",
-              3:"Pertahankan, jangan kejar PR. Sisakan 2 rep.",
-              4:"Ringan & terkontrol. Besok long run, kaki jangan capek."},
-  "peak":    {0:"Tahap Peak: volume dipangkas, beban tetap. Kaki harus segar untuk Rabu & long run.",
-              3:"Volume dipangkas, beban tetap.",
-              4:"Ringan. Besok long run terpanjang."},
-  "pasca":   {0:"Pasca-marathon: beban ± 50–60%, jangan sampai gagal. Otot kaki masih pulih.",
-              3:"Mulai lagi pelan: beban ± 70%, sisakan 3 rep.",
-              4:"Ringan, fokus core & mobilitas."},
-  "light":   {0:"Ringan: beban ± 60%, fokus gerak. Ada race/benchmark dekat.",
-              3:"Ringan: beban ± 60%.",
-              4:"Ringan: fokus core & mobilitas."},
+  "f1":      {"lower":"Fase bangun kekuatan: 8–12 rep, beban naik bertahap, sisakan 1–2 rep.",
+              "upper":"8–12 rep, beban naik bertahap. Fokus dada & punggung (bahu dilatih Jumat).",
+              "sc":"Bahu 12–15 rep. Core terkontrol. Aksesori kaki ringan saja, besok long run.",
+              "core":"Hari puasa, gym pagi setelah Subuh. Gerak terkontrol, napas teratur, jangan sampai gagal rep.",
+              "shoulder":"Hari puasa, gym pagi setelah Subuh. Bahu 10–15 rep, sisakan 2 rep. Besok upper body, bahu depan jangan dihabiskan.",
+              "upper_n":"8–12 rep, beban naik bertahap, sisakan 1–2 rep. Fokus dada & punggung (bahu sudah dilatih Kamis).",
+              "lower_n":"Fase bangun kekuatan: 8–12 rep, beban naik bertahap, sisakan 1–2 rep. Kemarin long run: kalau kaki masih berat, turunkan beban sedikit."},
+  "ramadan": {"lower":"Ramadhan: beban turun ± 20%, jangan sampai gagal. Gym setelah berbuka/tarawih.",
+              "upper":"Ramadhan: beban turun ± 20%, jangan sampai gagal.",
+              "sc":"Ramadhan: ringan & terkontrol.",
+              "core":"Ramadhan: ringan & terkontrol.",
+              "shoulder":"Ramadhan: beban turun ± 20%, jangan sampai gagal.",
+              "upper_n":"Ramadhan: beban turun ± 20%, jangan sampai gagal.",
+              "lower_n":"Ramadhan: beban turun ± 20%, jangan sampai gagal. Gym setelah berbuka/tarawih."},
+  "f2":      {"lower":"Maintenance kekuatan: 5–8 rep berat, sisakan 2–3 rep. Jangan sampai gagal.",
+              "upper":"Pertahankan, jangan kejar PR. Sisakan 2 rep.",
+              "sc":"Ringan & terkontrol. Besok long run, kaki jangan capek."},
+  "peak":    {"lower":"Tahap Peak: volume dipangkas, beban tetap. Kaki harus segar untuk Rabu & long run.",
+              "upper":"Volume dipangkas, beban tetap.",
+              "sc":"Ringan. Besok long run terpanjang."},
+  "pasca":   {"lower":"Pasca-marathon: beban ± 50–60%, jangan sampai gagal. Otot kaki masih pulih.",
+              "upper":"Mulai lagi pelan: beban ± 70%, sisakan 3 rep.",
+              "sc":"Ringan, fokus core & mobilitas."},
+  "light":   {"lower":"Ringan: beban ± 60%, fokus gerak. Ada race/benchmark dekat.",
+              "upper":"Ringan: beban ± 60%.",
+              "sc":"Ringan: fokus core & mobilitas.",
+              "core":"Ringan: fokus gerak.",
+              "shoulder":"Ringan: beban ± 60%.",
+              "upper_n":"Ringan: beban ± 60%.",
+              "lower_n":"Ringan: beban ± 60%, fokus gerak. Ada race/benchmark dekat."},
 }
 MOBILITY = [("Foam roll kaki (betis, paha, glute)","10 mnt"),("Mobility pinggul & ankle","10 mnt"),("Stretching ringan","5 mnt")]
 
-def gym_sets(base, mode, dow):
+def gym_sets(base, mode, slot):
     if mode == "f1": return base
     if mode == "ramadan": return max(2, min(base, 4) - 1)
-    if mode == "f2": return 3 if dow == 0 else (base if dow == 4 else max(3, base - 1))
-    if mode == "peak": return 2 if dow == 0 else max(2, base - 1)
+    if mode == "f2": return 3 if slot == "lower" else (base if slot == "sc" else max(3, base - 1))
+    if mode == "peak": return 2 if slot == "lower" else max(2, base - 1)
     if mode == "light": return 2
-    if mode == "pasca": return 2 if dow == 0 else max(2, base - 1)
+    if mode == "pasca": return 2 if slot == "lower" else max(2, base - 1)
     return base
 
-# override per minggu-blok (label, dow) -> mode
+# override per minggu-blok (label, slot) -> mode
 GYM_OVERRIDE = {
-  ("pre-2027-01-25",0):"light", ("pre-2027-04-19",0):"light",                     # Senin sebelum TT 5K / TT 10K (Rabu)
-  ("W1",0):"light", ("W1",3):"f2", ("W1",4):"light",      # minggu JAKIM
-  ("W2",0):"skip",                                         # sehari setelah JAKIM HM
-  ("W13",0):"light", ("W13",4):"light",                     # minggu HM Time Trial
-  ("W14",0):"light",                                        # pasca HM TT
-  ("W19",0):"light", ("W19",3):"light", ("W19",4):"light",
-  ("W20",0):"skip",  ("W20",3):"light", ("W20",4):"skip",   # race week
+  ("pre-2027-01-18","lower"):"light",                     # Minggu 24 Jan, 3 hari sebelum TT 5K (Rabu 27 Jan)
+  ("pre-2027-04-19","lower"):"light",                     # Senin sebelum TT 10K (Rabu)
+  ("W1","lower"):"light", ("W1","upper"):"f2", ("W1","sc"):"light",      # minggu JAKIM
+  ("W2","lower"):"skip",                                         # sehari setelah JAKIM HM
+  ("W13","lower"):"light", ("W13","sc"):"light",                 # minggu HM Time Trial
+  ("W14","lower"):"light",                                       # pasca HM TT
+  ("W19","lower"):"light", ("W19","upper"):"light", ("W19","sc"):"light",
+  ("W20","lower"):"skip",  ("W20","upper"):"light", ("W20","sc"):"skip",   # race week
 }
 
-def gym_session(label, phase, stage, dow, variant, ramadan):
-    mode = GYM_OVERRIDE.get((label, dow))
+def gym_session(label, phase, stage, slot, variant, ramadan, new_split=False):
+    mode = GYM_OVERRIDE.get((label, slot))
     if mode is None:
         if phase == 1: mode = "ramadan" if (ramadan or stage == "ramadan") else "f1"
         elif stage in ("peak",) or label in ("W15","W16","W17","W18"): mode = "peak"
         else: mode = "f2"
-    g = GYM_MENU[dow]
+    g = GYM_MENU[slot]
+    nk = slot + "_n" if new_split and slot in ("upper", "lower") else slot   # catatan versi jadwal baru
     if mode == "skip":
         return dict(kind="gym", focus=g["focus"], variant="—", title="Mobility & Pemulihan",
                     items=[dict(name=n, sets=v) for n, v in MOBILITY],
                     note="Tanpa beban. " + ("Pemulihan setelah race." if label == "W2" else "Race week: kaki disimpan untuk JRF."),
                     sets=0, mode=mode)
-    items = [dict(name=n, sets=gym_sets(b, mode, dow)) for n, b in g["menus"][variant]]
+    items = [dict(name=n, sets=gym_sets(b, mode, slot)) for n, b in g["menus"][variant]]
     return dict(kind="gym", focus=g["focus"], variant=variant, title=f"{g['focus']} · Menu {variant}",
-                items=items, note=GYM_NOTES[mode][dow], sets=sum(i["sets"] for i in items), mode=mode)
+                items=items, note=GYM_NOTES[mode][nk], sets=sum(i["sets"] for i in items), mode=mode)
 
 # ---------------- Perubahan jadwal manual per tanggal (permintaan Ryan) ----------------
 # Beda dengan data/adjust.json (otomatis untuk sesi terlewat): ini perubahan yang diminta langsung.
-# Nilai: ("gym", dow_menu) = gym dengan menu hari dow itu (0 lower, 3 upper, 4 shoulder & core) · ("run", sesi).
+# Nilai: ("gym", slot) = gym dengan menu slot itu ("lower", "upper", "sc", "core", "shoulder") · ("run", sesi).
 def free_run(title, km, desc, notes=""):
     """Lari tanpa menu (tanpa WU/CD & tanpa workout Coros), mis. lari sosial."""
     s = sess("long", title, W(0.0, ""), M(km, desc), W(0.0, ""),
@@ -628,7 +671,7 @@ def free_run(title, km, desc, notes=""):
     return s
 
 MANUAL = {
-  D(2026,12,12): ("gym", 4, "Jadwal diubah: Sabtu tidak bisa lari, jadi hari ini gym. Long run diganti lari sosial Minggu."),
+  D(2026,12,12): ("gym", "sc", "Jadwal diubah: Sabtu tidak bisa lari, jadi hari ini gym. Long run diganti lari sosial Minggu."),
   D(2026,12,13): ("run", free_run("Lari Sosial 12 km", 12.0, "Lari bareng, santai, tanpa menu.",
                      notes="Pengganti long run Sabtu 12 Des (Sabtu diganti gym)."), None),
 }
@@ -636,6 +679,8 @@ MANUAL = {
 def build_week(start, wk, phase, label, num):
     days = []
     total = 0.0
+    new_split = phase == 1 and start >= D(2026,12,21) and wk.get("sun") is None   # minggu tanpa lari Minggu
+    split = NEW_SPLIT if new_split else OLD_SPLIT
     for i in range(7):
         d = start + dt.timedelta(days=i)
         hol = HOLIDAYS.get(d)
@@ -655,13 +700,13 @@ def build_week(start, wk, phase, label, num):
             total += man[1]["km"]
         elif phase == 1 and d < PROGRAM_START:
             entry["type"] = "none"
-        elif i in (0,3,4):
-            if hol:
+        elif i in split:
+            if hol and i != 6:
                 entry["type"] = "holiday"
             else:
                 entry["type"] = "gym"
                 variant = VARIANTS[(len(weeks) + 1) % len(VARIANTS)]   # minggu ini (W pertama) = B, lalu C, D, … J, A
-                entry["session"] = gym_session(label, phase, wk["block"], i, variant, ram)
+                entry["session"] = gym_session(label, phase, wk["block"], split[i], variant, ram, new_split)
         else:
             key = KEYS[i]
             s = wk.get(key)
