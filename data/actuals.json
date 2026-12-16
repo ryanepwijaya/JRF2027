@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "note": "Realisasi latihan dari Coros/Strava. Lari: tanggal, jarak, durasi, HR rata-rata/maks, cadence, elevasi, training load, aerobic TE, perceived effort, step workout (km, detik, HR rata-rata, HR maks, cadence) dan split per km (km, detik, HR rata-rata, HR maks). Gym: gerakan + set. Rute hanya bentuk garis ternormalisasi (0–1000, tanpa koordinat GPS) di routes/<tanggal>.json. Tanpa koordinat, jam mulai, nama/catatan aktivitas.",
  "activities": [
   {
@@ -1030,6 +1030,71 @@
      138,
      187
     ]
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "type": "gym",
+   "km": 0,
+   "dur": 2905,
+   "hr": null,
+   "ex": [
+    {
+     "n": "Shoulder Press (Dumbbell)",
+     "sets": [
+      "15 kg × 12",
+      "15 kg × 12",
+      "20 kg × 12"
+     ]
+    },
+    {
+     "n": "Lateral Raise (Dumbbell)",
+     "sets": [
+      "15 kg × 12",
+      "15 kg × 12",
+      "15 kg × 12"
+     ]
+    },
+    {
+     "n": "Front Raise (Dumbbell)",
+     "sets": [
+      "10 kg × 12",
+      "10 kg × 12",
+      "10 kg × 12"
+     ]
+    },
+    {
+     "n": "Face Pull",
+     "sets": [
+      "36 kg × 12",
+      "36 kg × 12",
+      "42 kg × 12"
+     ]
+    },
+    {
+     "n": "Sit Up (Weighted)",
+     "sets": [
+      "10 kg × 12",
+      "10 kg × 12",
+      "10 kg × 12",
+      "10 kg × 12"
+     ]
+    },
+    {
+     "n": "Lying Leg Raise",
+     "sets": [
+      "× 12",
+      "× 12",
+      "× 12",
+      "× 12"
+     ]
+    },
+    {
+     "n": "Stretching",
+     "sets": [
+      "1:30"
+     ]
+    }
    ]
   }
  ]
