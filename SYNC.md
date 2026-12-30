@@ -23,12 +23,12 @@ Gym: tambah `"ex": [{"n": nama gerakan, "sets": [...]}]`. **Sumber utama: deskri
 
 Lari dari Coros: untuk tiap lari panggil `getActivityDetail` **dan** `queryActivityLapData` (labelId + sportType), lalu tambah:
 - dari `getActivityDetail`: `cad` (Average Cadence, int), `elev` (Elevation Gain m, int), `load` (Training Load, int), `te` (Aerobic TE, 1 desimal), `feel` (Perceived Effort persis teks Coros, mis. "Very Easy"; null kalau tidak ada).
-- `wname`: nama workout yang dijalankan. Sumbernya `querySportRecords` (rentang tanggal lari itu): nama aktivitas Coros muncul di baris **"Location:"** dan sama dengan nama workout kalau lari dijalankan dari workout (mis. "Easy Progresif Ringan", "Tes Ambang HR 30 Menit"). Salin persis apa adanya. Nama generik kota/waktu ("Jakarta Run", "Morning Run") → jangan isi. Dipakai `src/adjust.py` untuk mendeteksi menu yang diganti.
+- `wname`: nama workout yang dijalankan. Sumbernya `querySportRecords` (rentang tanggal lari itu): nama aktivitas Coros muncul di baris **"Location:"** dan sama dengan nama workout kalau lari dijalankan dari workout (mis. "Easy Progresif Ringan", "Tes Ambang HR 30 Menit"). Salin persis apa adanya. Nama generik kota/wilayah/waktu ("Jakarta Run", "Jakarta Special Capital Region Run", "Morning Run") berarti lari bebas tanpa workout → jangan isi, dan jangan ditebak dari jadwal. Dipakai `src/adjust.py` untuk mendeteksi menu yang diganti.
 - dari `queryActivityLapData` (distance dalam **cm** → km = distance / 100000; time dalam detik):
   - lapGroup `type -1` (total): `hrmax` = maxHr.
   - lapGroup `type 2` (lap per step workout: WU, inti, tiap repetisi & recovery, CD, berurutan): `"steps": [[km 2 desimal, detik int, avgHr, maxHr, avgCadence], ...]` urut lapIndex.
   - lapGroup `type 10` (lap per km): `"splits": [[km 2 desimal, detik int, avgHr, maxHr], ...]` urut lapIndex.
-  - Tidak ada group type 2 (lari bebas tanpa workout) → jangan isi `steps` (isi `splits` saja) dan sebutkan di ringkasan. avgHr/maxHr 0 → null.
+  - Tidak ada group type 2, atau nama aktivitasnya generik dan type 2 cuma lap otomatis per 1 km (lari bebas tanpa workout) → jangan isi `steps` (isi `splits` saja) dan sebutkan di ringkasan. avgHr/maxHr 0 → null.
 
 Contoh:
 ```json

@@ -89,7 +89,7 @@ def focus_ok(plan_focus, act_focus):
 def _norm(t): return "".join((t or "").lower().replace("—", "-").split())  # tanpa spasi: nama Coros kadang terpotong/berspasi aneh
 
 
-GENERIC = re.compile(r"^(\S+\s+){0,2}(run|running|lari|jog|workout)$", re.I)  # "Morning Run", "Jakarta Run", "Lari Pagi"…
+GENERIC = re.compile(r"^((\S+\s+){0,2}|.*\bregion\b.*\s)(run|running|lari|jog|workout)$", re.I)  # "Morning Run", "Jakarta Run", "Jakarta Special Capital Region Run"…
 QUALITY_WORDS = ("tes ", "test", "ambang", "threshold", "tempo", "interval", "fartlek", "time trial", "progression", "repeat", "cruise")
 
 
