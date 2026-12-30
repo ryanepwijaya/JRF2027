@@ -10,7 +10,7 @@ sections_for(session) -> sections format Coros (createTrainingPlan / updateTrain
 """
 import re
 
-EZ = ("hr", 135, 148); WUH = ("hr", 110, 140); CDH = ("hr", 100, 145); CDR = ("hr", 100, 135); JOG = ("hr", 110, 148); STR = ("pace", 270, 310)
+EZ = ("hr", 140, 153); WUH = ("hr", 110, 140); CDH = ("hr", 100, 145); CDR = ("hr", 100, 135); JOG = ("hr", 110, 153); STR = ("pace", 270, 310)
 
 
 def _hr(a, b): return ("hr", a, b)
@@ -62,14 +62,18 @@ def _main(s):
     if t == "Easy Progresif Ringan" and mk == 5.0 and len(st) == 3:
         return [_s("run", 2000, _hr(135, 140)), _s("run", 2000, _hr(141, 145)), _s("run", 1000, _hr(145, 148))]
     if t == "Easy Progresif Ringan" and len(st) == 2:
-        return [_s("run", 3000, _hr(135, 142)), _s("run", 2000, _hr(143, 148))]
+        return [_s("run", 3000, _hr(140, 147)), _s("run", 2000, _hr(147, 153))]
     if t == "Easy Progresif Ringan (Malam)":
-        return [_s("run", 2000, _hr(135, 142)), _s("run", 1000, _hr(142, 146))]
+        return [_s("run", 2000, _hr(140, 147)), _s("run", 1000, _hr(147, 151))]
     if any("strides" in x or "pickup" in x for x in st):
         m = re.match(r"([\d,]+) km", st[0]); easy = float(m.group(1).replace(",", ".")) if m else mk - 0.6
         n = int(re.search(r"(\d+) × 100", next(x for x in st if "100 m" in x)).group(1))
         rec_m = 100 if "jog 100 m" in " ".join(st) else None
         return [_s("run", easy * 1000, base or EZ), _strides(n, rec_m)]
+    m = re.match(r"([\d,]+) km terakhir: HR boleh sampai (\d+)", st[1]) if s["kind"] == "long" and len(st) == 2 else None
+    if m and base:  # long run: seperempat akhir boleh sedikit lebih tinggi
+        tail = float(m.group(1).replace(",", "."))
+        return [_s("run", (mk - tail) * 1000, base), _s("run", tail * 1000, _hr(base[1], int(m.group(2))))]
     return [_s("run", mk * 1000, base or EZ)]
 
 

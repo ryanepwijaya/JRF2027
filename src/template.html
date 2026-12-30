@@ -2867,11 +2867,16 @@ function execVerdict(rows, a){
   if (side.length) out.push(L(`${side.map(r => r.tag).join(" & ")}: HR di atas batas. Wajar kalau HR belum turun setelah inti, cukup jaga tetap santai.`, `${side.map(r => r.tag).join(" & ")}: HR above the cap. Normal right after the main set; just keep it relaxed.`));
   return out.join(" ");
 }
+// rentang HR inti untuk split per km: batas atas diambil dari step tertinggi (long run: akhir boleh lebih tinggi)
+function hrBand(s){
+  const M = (s.cs || []).filter(x => isMain(x[0]) && x[2] === "hr");
+  return M.length ? [...M[0].slice(0, 4), Math.max(...M.map(x => x[4]))] : null;
+}
 function execHTML(d){
   if (d.type !== "run") return "";
   const a = runAct(d.date); if (!a) return "";
   const s = d.session, rows = execRows(s, a);
-  const band = (s.cs || []).find(x => isMain(x[0]) && x[2] === "hr");
+  const band = hrBand(s);
   const H0 = 110, H1 = 190, pos = v => Math.max(0, Math.min(100, (v - H0) / (H1 - H0) * 100));
   const feel = a.feel ? (FEEL[a.feel] ? L(FEEL[a.feel][0], FEEL[a.feel][1]) : a.feel) : null;
   const sp = (a.splits || []).map((x, i) => {
@@ -3380,7 +3385,7 @@ function shTable(c, D){
   const top = shHead(c, D, L("DATA PER KM", "PER-KM DATA"), acc);
   const ends = []; if (D.rows) { let t = 0; D.rows.forEach(r => { t += r.a[0]; ends.push([t, r.k]); }); }
   const stepAt = km => { const e = ends.find(x => km <= x[0] + .05); return e ? e[1] : "run"; };
-  const band = D.s && (D.s.cs || []).find(x => isMain(x[0]) && x[2] === "hr"), cap = band ? band[4] : null;
+  const band = D.s && hrBand(D.s), cap = band ? band[4] : null;
   const sp = S.map(v => v[0] ? v[1] / v[0] : null), ok = sp.filter(Boolean), fast = Math.min(...ok), slow = Math.max(...ok);
   const sY = SH.BOT - 250, n = S.length, two = n > 14, per = two ? Math.ceil(n / 2) : n, avail = sY - 80 - (top + 66) - 20;
   const rh = Math.min(two ? 76 : 96, avail / per), f = two ? Math.max(.6, Math.min(1, rh / 64)) : Math.max(.55, Math.min(1.2, rh / 72)), y0 = top + 66 + Math.max(0, (avail - rh * per) * .4);

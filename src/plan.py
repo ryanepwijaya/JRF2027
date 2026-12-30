@@ -48,17 +48,19 @@ def M(km, desc, steps=None): return dict(km=km, desc=desc, steps=steps or [])
 HR_T = lambda rng, note="": dict(mode="HR", range=rng, note=note)
 PACE_T = lambda rng, note="": dict(mode="Pace", range=rng, note=note)
 
-EZ_HR = "135–148 bpm"
+EZ_HR = "135–148 bpm"      # sampai 29 Des 2026; mulai 30 Des → EZ_HR baru di bawah (setelah Tahap 0)
+EZ_OLD = EZ_HR
 REC_HR = "≤ 135 bpm"
-LR1_HR = "140–152 bpm"
+LR1_HR = "140–152 bpm"     # sampai 27 Des 2026; mulai 2 Jan → 143–155, seperempat akhir sampai 160
 LR2_HR = "145–155 bpm"
+LR_TAIL_HR, LR_TAIL_MAX = "143–155 bpm", 160
 
 WU_EASY = W(1.0, "Jog sangat pelan, HR ≤ 135. Biarkan badan panas pelan-pelan.")
 CD_EASY = W(1.0, "Turunkan tempo, jog santai HR ≤ 145 (3 menit pertama abaikan HR, biarkan turun sendiri).")
 
-def easy(title, main_km, desc, steps=None, notes="", wu=None, cd=None, hr=EZ_HR):
+def easy(title, main_km, desc, steps=None, notes="", wu=None, cd=None, hr=None):
     return sess("easy", title, wu or WU_EASY, M(main_km, desc, steps), cd or CD_EASY,
-                HR_T(hr, "Pace ikut HR. Kalau panas dan HR naik, pelankan, jangan dipaksa."), notes)
+                HR_T(hr or EZ_HR, "Pace ikut HR. Kalau panas dan HR naik, pelankan, jangan dipaksa."), notes)
 
 def recovery(title, main_km, desc, notes="", steps=None):
     return sess("recovery", title, W(0.5, "Jog super pelan, hampir jalan, HR ≤ 125."),
@@ -67,6 +69,9 @@ def recovery(title, main_km, desc, notes="", steps=None):
 
 def longrun(title, total_km, desc, hr, notes="", steps=None, wu_km=1.5, cd_km=1.0):
     main_km = r1(total_km - wu_km - cd_km)
+    if hr == LR_TAIL_HR and not steps:  # seperempat akhir (dibulatkan 0,5 km) boleh sampai LR_TAIL_MAX
+        tail = max(0.5, int(main_km * 0.25 * 2 + 0.5) / 2); f = lambda x: f"{x:g}".replace(".", ",")
+        steps = [f"{f(r1(main_km - tail))} km pertama: HR 143–155", f"{f(tail)} km terakhir: HR boleh sampai {LR_TAIL_MAX}"]
     return sess("long", title,
                 W(wu_km, "Jog pelan HR ≤ 140, mulai lebih lambat dari pace steady."),
                 M(main_km, desc, steps),
@@ -143,11 +148,13 @@ p0("reset",
    note="Minggu lebih ringan. Kamis cuti bersama dan Jumat Natal dikosongkan (sesuai aturan libur).")
 
 # W0 (1–3 Jan)
+# Zona HR baru mulai 30 Des 2026 (kalibrasi tes ambang 16 Des + tes ngobrol): easy 140–153, long run 143–155 (akhir sampai 160).
+EZ_HR, LR1_HR = "140–153 bpm", LR_TAIL_HR
 p1("pembuka",
-   tue=easy("Easy Penutup Tahun", 4.0, "Easy rata, santai. Refleksi setahun lari sambil jalan.",
+   tue=easy("Easy Penutup Tahun", 4.0, hr=EZ_OLD, desc="Easy rata, santai. Refleksi setahun lari sambil jalan.",
             notes="Kalau lembur akhir tahun, treadmill juga oke."),
    wed=easy("Easy Malam Tahun Baru + Pickup", 4.0, "Easy dengan 4 pickup pendek di km terakhir supaya kaki tetap ringan.",
-            ["3,4 km easy (HR 135–148)", "4 × 100 m pickup ringan, jog 100 m di antaranya"]),
+            ["3,4 km easy (HR 140–153)", "4 × 100 m pickup ringan, jog 100 m di antaranya"]),
    sat=longrun("Long Run Pembuka 2027", 12,
    "Steady santai, rute favorit. Long run pertama di tahun 2027.", LR1_HR),
    note="Minggu pergantian tahun. Jumat 1 Jan libur Tahun Baru.")
@@ -156,7 +163,7 @@ p1("pembuka",
 p1("base_maint",
    wed=quality("Strides & Form", W(1.0, "Jog pelan HR ≤ 135."), 5.0,
         "Easy run dengan sisipan strides untuk menjaga kelincahan kaki.",
-        ["4 km easy (HR 135–148)", "6 × 100 m strides (± 85% effort, rileks, bukan sprint)", "Recovery: jalan/jog 100 m tiap strides"],
+        ["4 km easy (HR 140–153)", "6 × 100 m strides (± 85% effort, rileks, bukan sprint)", "Recovery: jalan/jog 100 m tiap strides"],
         W(1.0, "Jog santai HR ≤ 145 (3 menit pertama abaikan HR, biarkan turun sendiri)."), HR_T(EZ_HR, "Strides dirasakan, bukan dikejar angka pace."), "Selasa libur (Isra Mikraj), jadi minggu ini 2 sesi saja."),
    sat=longrun("Long Run Steady — Rute Sudirman–Thamrin", 14,
         "Steady konstan. Jalur lurus dan rata, nikmati kotanya pagi-pagi.", LR1_HR))
@@ -167,8 +174,8 @@ p1("base_maint",
         CD_Q, PACE_T("6:00–6:15 /km (bagian cepat)", "HR ≤ 170 di bagian cepat.")),
    sat=longrun("Long Run Steady — Loop GBK", 15, "Steady konstan, loop luar GBK (± 2,3 km/putaran). Gampang cari minum.", LR1_HR))
 p1("base_maint",
-   tue=easy("Easy Progresif Ringan", 5.0, "Mulai di HR 135, naik pelan. 1 km terakhir di HR 145–148.",
-            ["Km 1–3: HR 135–142", "Km 4–5: HR 143–148"]),
+   tue=easy("Easy Progresif Ringan", 5.0, "Mulai di HR 140, naik pelan. 1 km terakhir di HR 150–153.",
+            ["Km 1–3: HR 140–147", "Km 4–5: HR 147–153"]),
    wed=quality("Cruise Interval Terkontrol 3 × 1 km", WU_Q, 3.8, "Sedikit di bawah threshold dalam potongan pendek. Kontrol, bukan kejar.",
         ["3 × 1 km @ 6:00–6:10 /km", "Recovery: 400 m jog easy di antara repetisi"],
         CD_Q, PACE_T("6:00–6:10 /km", "HR ≤ 172. Rep terakhir sama cepat dengan rep pertama, tanpa memaksa.")),
@@ -183,7 +190,7 @@ p1("base_maint",
    sat=longrun("Long Run Steady Pendek — Recovery Week", 12, "Steady santai, pemulihan setelah time trial.", LR1_HR))
 p1("base_maint",
    tue=easy("Easy + Drills Lari", 5.0, "Drills di km pertama main set, lalu easy biasa.",
-            ["2 × 30 m A-skip, B-skip, high knees, butt kicks (jalan balik sebagai recovery)", "Sisanya easy HR 135–148"]),
+            ["2 × 30 m A-skip, B-skip, high knees, butt kicks (jalan balik sebagai recovery)", "Sisanya easy HR 140–153"]),
    wed=quality("Hill Repeats Flyover 5 × 200 m", WU_Q25, 2.0, "Tanjakan pendek untuk kekuatan kaki (ramp flyover/parkir).",
         ["5 × 200 m tanjakan, effort kuat tapi terkontrol, form tegak", "Turun 200 m jog pelan sebagai recovery"],
         CD_Q2, PACE_T("Effort kuat terkontrol (pace abaikan di tanjakan)", "Fokus dorongan pinggul & lengan. HR ≤ 172 di puncak.")),
@@ -195,24 +202,24 @@ p1("ramadan",
    tue=easy("Easy Pasca-Tarawih (Treadmill)", 3.0, "Treadmill 0–1% incline, easy rata. Minum cukup setelah berbuka.", notes=RN),
    wed=quality("Easy + 4 Strides", W(1.0, "Jog pelan HR ≤ 135."), 3.0, "Easy pendek, strides untuk jaga 'rasa cepat'.",
         ["2,6 km easy", "4 × 100 m strides rileks"], W(1.0, "Jog santai."), HR_T(EZ_HR, "Lakukan setelah tarawih."), RN),
-   sat=longrun("Steady Malam Pasca-Tarawih", 10, "Steady ringan, treadmill atau outdoor malam. Ini menjaga base, bukan membangun.", "135–148 bpm", RN))
+   sat=longrun("Steady Malam Pasca-Tarawih", 10, "Steady ringan, treadmill atau outdoor malam. Ini menjaga base, bukan membangun.", EZ_HR, RN))
 p1("ramadan",
    tue=easy("Ngabuburun Pre-Buka", 2.0, "Super santai, selesai pas azan Magrib. Bawa air untuk berbuka.",
             wu=W(1.0, "Jog super pelan HR ≤ 130."), cd=W(1.0, "Jog/jalan pelan."), hr="≤ 140 bpm", notes=RN),
-   wed=easy("Easy Progresif Ringan (Malam)", 3.0, "Pasca-tarawih. Mulai HR 135, 1 km terakhir HR 145.", notes=RN),
-   sat=longrun("Steady Malam — Treadmill Incline 1%", 11, "Steady konstan di treadmill 1%, nonton kajian/podcast biar nggak bosan.", "135–148 bpm", RN))
+   wed=easy("Easy Progresif Ringan (Malam)", 3.0, "Pasca-tarawih. Mulai HR 140, 1 km terakhir HR 150.", notes=RN),
+   sat=longrun("Steady Malam — Treadmill Incline 1%", 11, "Steady konstan di treadmill 1%, nonton kajian/podcast biar nggak bosan.", EZ_HR, RN))
 p1("ramadan",
    tue=easy("Easy Treadmill Incline 1%", 3.0, "Easy rata di incline 1%, cadence ringan.", notes=RN),
    wed=quality("Pickup Ringan 6 × 200 m", W(1.0, "Jog pelan HR ≤ 135."), 3.5, "Sentuhan kecepatan ringan, bukan sesi berat.",
         ["6 × 200 m pickup @ ± 5:45 /km", "Recovery: 200 m jog easy", "Sisa jarak easy"],
         W(1.0, "Jog santai."), PACE_T("± 5:45 /km (pickup)", "Hanya setelah tarawih, perut sudah terisi."), RN),
-   sat=longrun("Steady Malam — Rute Taman", 12, "Steady santai, rute taman/komplek yang aman malam hari.", "135–148 bpm", RN + " Bawa minum."))
+   sat=longrun("Steady Malam — Rute Taman", 12, "Steady santai, rute taman/komplek yang aman malam hari.", EZ_HR, RN + " Bawa minum."))
 p1("ramadan",
    tue=easy("Ngabuburun Pre-Buka", 2.0, "Super santai menjelang Magrib.", wu=W(1.0, "Jog super pelan HR ≤ 130."),
             cd=W(1.0, "Jog/jalan pelan."), hr="≤ 140 bpm", notes=RN),
    wed=quality("Easy + 4 Strides (Malam)", W(1.0, "Jog pelan HR ≤ 135."), 3.0, "Easy pendek + strides.",
         ["2,6 km easy", "4 × 100 m strides rileks"], W(1.0, "Jog santai."), HR_T(EZ_HR, "Setelah tarawih."), RN),
-   sat=longrun("Steady Malam Penutup Ramadhan", 10, "Steady santai. Persiapan mudik/Lebaran.", "135–148 bpm", RN))
+   sat=longrun("Steady Malam Penutup Ramadhan", 10, "Steady santai. Persiapan mudik/Lebaran.", EZ_HR, RN))
 
 # --- Lebaran W10
 p1("lebaran",
@@ -259,7 +266,7 @@ p1("aerobic",
    sat=longrun("Long Run Steady — Sudirman CFD Vibes", 18, "Steady konstan, rute protokol. Long run 18K pertama fase ini.", LR1_HR, LONG_FUEL),
    sun=sun_easy(6.0, "Easy Minggu — CFD", "Easy pendek pasca long run. Kalau sempat, lari di Car Free Day Sudirman."))
 p1("aerobic",
-   tue=easy("Easy Negative Split", 6.0, "3 km pertama HR 135–140, 3 km kedua HR 142–148."),
+   tue=easy("Easy Negative Split", 6.0, "3 km pertama HR 140–145, 3 km kedua HR 147–153."),
    wed=quality("Time Trial 10K (Benchmark)", WU_Q, 10.0, "Tes 10K terkontrol di tengah Aerobic Rebuild. Hasilnya dipakai untuk menyetel pace HM menjelang JAKIM.",
         ["Km 1–2: 5–10 dtk lebih lambat dari target, jangan meledak", "Km 3–8: tahan ritme rata", "Km 9–10: habiskan"],
         CD_Q, PACE_T("All-out terkontrol", "Catat waktu & HR rata-rata. Pace HM ≈ pace 10K + 15–20 dtk/km; MP ≈ pace 10K + 45–50 dtk/km (sudah koreksi panas Jakarta)."),
@@ -283,9 +290,9 @@ p1("aerobic",
    sun=sun_easy(6.0),
    note="Kamis libur Kenaikan Yesus Kristus. Lari kualitas tetap Rabu.")
 p1("aerobic",
-   tue=easy("Easy Progresif", 6.0, "Mulai HR 135, akhiri HR 148.", ["Km 1–3: HR 135–140", "Km 4–6: HR 142–148"]),
+   tue=easy("Easy Progresif", 6.0, "Mulai HR 140, akhiri HR 153.", ["Km 1–3: HR 140–145", "Km 4–6: HR 147–153"]),
    wed=quality("Progression Run 8 km", W(1.0, "Jog pelan HR ≤ 135."), 8.0, "Naik bertahap dari easy ke threshold.",
-        ["3 km easy (HR 140–148)", "3 km steady @ 6:25–6:35 /km", "2 km @ T " + T1],
+        ["3 km easy (HR 140–153)", "3 km steady @ 6:25–6:35 /km", "2 km @ T " + T1],
         W(1.0, "Jog santai HR ≤ 145 (3 menit pertama abaikan HR, biarkan turun sendiri)."), PACE_T("6:35 → 5:55 /km", "HR guard ≤ 176.")),
    sat=longrun("Long Run Steady — Rute Pesisir", 21, "Steady konstan. Long run terpanjang fase diet.", LR1_HR, LONG_FUEL),
    sun=sun_easy(5.0, "Easy Minggu — Pasca 21K", "Sehari setelah long run terpanjang. Super santai, boleh lebih pendek kalau kaki berat."))
@@ -347,7 +354,7 @@ p2("base",
    sat=longrun("Long Run Steady — Loop GBK", 20, "Steady konstan.", LR2_HR, LONG_FUEL),
    sun=recovery("Recovery Treadmill 0%", 4.0, "Treadmill 0%, sambil nonton. Santai total."))
 p2("base",
-   tue=easy("Easy Progresif", 7.0, "Mulai HR 135, akhiri HR 148.", ["Km 1–4: HR 135–142", "Km 5–7: HR 143–148"]),
+   tue=easy("Easy Progresif", 7.0, "Mulai HR 140, akhiri HR 153.", ["Km 1–4: HR 140–147", "Km 5–7: HR 147–153"]),
    wed=quality("Hill Repeats 8 × 200 m + Easy", WU_Q25, 4.2, "Kekuatan tanjakan untuk betis & glute.",
         ["8 × 200 m tanjakan, effort kuat, form tegak", "Turun 200 m jog pelan", "Setelah set: 1 km easy datar"],
         CD_Q2, PACE_T("Effort ± 5K di tanjakan", "Pace abaikan di tanjakan. HR boleh sampai 182.")),
@@ -355,7 +362,7 @@ p2("base",
    sun=recovery("Recovery Taman Kota", 5.0, "Rute taman, permukaan lembut kalau ada."))
 p2("base",
    tue=easy("Easy + Drills", 7.0, "Drills di awal, lalu easy.",
-            ["2 × 30 m A-skip, B-skip, high knees, butt kicks", "Sisanya easy HR 135–148"]),
+            ["2 × 30 m A-skip, B-skip, high knees, butt kicks", "Sisanya easy HR 140–153"]),
    wed=quality("Threshold Kontinu 5 km", WU_Q, 5.0, "Tempo kontinu, belajar 'nyaman-tidak-nyaman'.",
         ["5 km kontinu @ T (5:35–5:50 /km)"], CD_Q, PACE_T(T2, "HR guard ≤ 178. Pace rata, bukan makin cepat.")),
    sat=longrun("Long Run Steady — Eksplorasi Rute Baru", 24, "Steady, coba rute yang belum pernah. Pecah bosan.", LR2_HR, LONG_FUEL),
@@ -425,7 +432,7 @@ p2("build",
 p2("peak",
    tue=easy("Easy Pemulihan Pasca-TT", 7.0, "Easy pelan, di bawah HR 145.", hr="135–145 bpm"),
    wed=quality("Progression Run 10 km", W(1.0, "Jog pelan HR ≤ 135."), 10.0, "Easy → MP → threshold.",
-        ["4 km easy (HR 140–148)", "3 km @ MP (6:25–6:35 /km)", "3 km @ T (5:35–5:50 /km)"],
+        ["4 km easy (HR 140–153)", "3 km @ MP (6:25–6:35 /km)", "3 km @ T (5:35–5:50 /km)"],
         W(1.0, "Jog santai."), PACE_T("Easy → 6:30 → 5:40 /km", "HR guard ≤ 178.")),
    sat=longrun("Long Run Steady — 30K", 30, "Steady konstan.", LR2_HR, LONG_FUEL_RACE),
    sun=recovery("Recovery Taman", 6.0, "Santai."))
@@ -772,8 +779,8 @@ RACES = [
 
 ZONES = [
   dict(name="Recovery", mode="HR", f1="≤ 135 bpm", f2="≤ 135 bpm", use="Recovery run Minggu (training block) & WU. CD: HR ≤ 145, 3 menit pertama abaikan HR", color="#94a3b8"),
-  dict(name="Easy (Z2)", mode="HR", f1="135–148 bpm", f2="135–148 bpm", use="Easy run Selasa. Pace saat ini ± 7:20–7:50 /km (data Okt–Nov 2026: HR 145 ≈ 7:29/km), akan makin cepat seiring BB turun", color="#22c55e"),
-  dict(name="Steady / Long Run", mode="HR", f1="140–152 bpm", f2="145–155 bpm", use="Long run Sabtu. Konstan, enjoy the view", color="#0ea5e9"),
+  dict(name="Easy (Z2)", mode="HR", f1="140–153 bpm", f2="140–153 bpm", use="Easy run Selasa. Pace saat ini ± 6:50–7:30 /km (data Des 2026: HR 147–153 ≈ 7:00/km), akan makin cepat seiring BB turun", color="#22c55e"),
+  dict(name="Steady / Long Run", mode="HR", f1="143–155 bpm", f2="145–155 bpm", use="Long run Sabtu. Konstan, enjoy the view. Pra-blok: seperempat akhir boleh sampai HR 160", color="#0ea5e9"),
   dict(name="Marathon Pace (MP)", mode="Pace", f1="—", f2="6:55 → 6:24 /km (naik bertahap)", use="Sesi MP Rabu. HR guard 155–163. Saat ini HR 155–158 ≈ 7:00–7:10/km. Dikalibrasi ulang setelah JAKIM & HM TT", color="#6366f1"),
   dict(name="HM Pace", mode="Pace", f1="6:00–6:10 /km", f2="5:50–6:00 /km", use="Persiapan JAKIM & HM time trial", color="#a855f7"),
   dict(name="Threshold (T)", mode="Pace", f1="5:50–6:05 /km", f2="5:35–5:50 /km", use="Cruise interval, tempo. HR guard ≤ 178. Disetel ulang dari TT 5K", color="#f97316"),
