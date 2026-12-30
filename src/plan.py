@@ -178,7 +178,7 @@ p1("base_maint",
             ["3,5 km easy", "4 × 100 m strides di 500 m terakhir"]),
    wed=quality("Time Trial 5K (Benchmark #1)", WU_Q, 5.0, "Tes 5K all-out tapi terkontrol. Hasilnya jadi patokan pace fase ini.",
         ["Km 1: sedikit di bawah target, jangan meledak", "Km 2–4: tahan ritme", "Km 5: habiskan"],
-        CD_Q, PACE_T("All-out terkontrol", "Catat waktu & HR rata-rata. Patokan pace T dari hasil 5K: ≤ 25:00 → 5:35–5:50; 25:01–26:00 → 5:45–6:00; 26:01–27:00 → tetap 5:50–6:05; > 27:00 → 5:55–6:10."),
+        CD_Q, PACE_T("All-out terkontrol", "Catat waktu & HR rata-rata. Patokan pace T dari hasil 5K: ≤ 25:00 → 5:35–5:50; 25:01–26:00 → 5:45–6:00; 26:01–27:00 → tetap 5:50–6:05; 27:01–28:00 → 5:55–6:10; > 28:00 → 6:00–6:15."),
         "Minggu cutback: volume turun, satu tes kualitas."),
    sat=longrun("Long Run Steady Pendek — Recovery Week", 12, "Steady santai, pemulihan setelah time trial.", LR1_HR))
 p1("base_maint",
